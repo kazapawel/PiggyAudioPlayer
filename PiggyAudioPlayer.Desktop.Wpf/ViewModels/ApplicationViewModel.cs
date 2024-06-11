@@ -1,4 +1,6 @@
-﻿namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
+﻿using System.Windows;
+
+namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class ApplicationViewModel : ViewModelBase
     {
@@ -8,6 +10,7 @@
         public ApplicationViewModel()
         {
             AudioPlayerViewModel = new AudioPlayerViewModel();
+            MessageBox.Show("HIt");
         }
     }
 }

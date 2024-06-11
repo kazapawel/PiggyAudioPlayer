@@ -3,7 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf"
+        xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf" 
+        xmlns:viewModels="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.ViewModels"
         mc:Ignorable="d"
         Title="MainWindow"         
         MinWidth="370"
@@ -11,6 +12,10 @@
         Width="320"
         Height="450"
         AllowDrop="True">
+    <Window.DataContext>
+        <viewModels:ApplicationViewModel/>
+    </Window.DataContext>
+    
     <Grid>
         <Grid.RowDefinitions>
             
@@ -92,7 +97,8 @@
                     Width="45"
                     Height="45"
                     x:Name="playButton"
-                    Content="PLAY"/>
+                    Content="PLAY"
+                    Command="{Binding AudioPlayerViewModel.PlayPauseAudioCommand}"/>
                     <!--Style="{StaticResource ModernImageButton}"
                     Tag="{Binding AudioPlayerVM.IsPlaying, Converter={StaticResource BoolToImageConverter }, Mode=OneWay}"
                     Command="{Binding AudioPlayerVM.PlayPauseAudioCommand}"-->
