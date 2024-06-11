@@ -173,6 +173,7 @@
 
 
         
+        
         <!--#region POSITION SLIDER / TIME-->
         <Grid 
             Grid.Row="1">
@@ -195,7 +196,7 @@
                 Grid.Column="0"
                 Text="--:--"/>
             <!--Style="{StaticResource TimeTextblock}" 
-                Text="{Binding TimeCurrent, Mode=OneWay}"-->    
+                Text="{Binding TimeCurrent, Mode=OneWay}"-->
 
             <!-- Time and position slider-->
             <Slider 
@@ -212,15 +213,24 @@
                     Style="{StaticResource TimeSliderStyle}" 
                     MouseMove="PositionSlider_MouseMove"
                     MouseLeftButtonUp="PositionSlider_MouseLeftButtonUp"-->
-                    
+
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
                 Grid.Column="2"
                 Text="--:--"/>
-                       <!--Style="{StaticResource TimeTextblock}" 
-                       Text="{Binding TimeTotal, Mode=OneWay}"-->                           
+            <!--Style="{StaticResource TimeTextblock}" 
+                       Text="{Binding TimeTotal, Mode=OneWay}"-->
         </Grid>
-
+        <!--#endregion-->
+        
+        
+        
+        <!--#region  PLAYLIST -->
+        <!--<ListBox
+            Grid.Row="2">
+            
+        </ListBox>-->
+        <!--#endregion-->
     </Grid>
 </Window>
