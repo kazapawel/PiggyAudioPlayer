@@ -5,8 +5,222 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow"         
+        MinWidth="370"
+        MinHeight="203"
+        Width="320"
+        Height="450"
+        AllowDrop="True">
     <Grid>
+        <Grid.RowDefinitions>
+            
+            <!-- Transport buttons -->
+            <RowDefinition Height="auto"/>
+
+            <!-- -->
+            <RowDefinition Height="auto"/>
+
+            <!-- Playlist -->
+            <RowDefinition Height="*"/>
+
+            <!-- File info -->
+            <RowDefinition Height="auto"/>
+            
+        </Grid.RowDefinitions>
+
+        
+        
+        <!--#region TRANSPORT BUTTONS -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <!--Transport buttons-->
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!--#region TRANSPORT BUTTONS-->
+            <Grid Grid.Column="0"
+                  Margin="5,0,0,5"
+                  HorizontalAlignment="Center">
+
+                <Grid.ColumnDefinitions>
+
+                    <!-- Shuffle button-->
+                    <ColumnDefinition Width="auto"/>
+
+                    <!--Previous track button-->
+                    <ColumnDefinition Width="auto"/>
+
+                    <!--Play/pause button-->
+                    <ColumnDefinition Width="auto"/>
+
+                    <!--Next track button-->
+                    <ColumnDefinition Width="auto"/>
+
+                    <!--Stop button-->
+                    <ColumnDefinition Width="auto"/>
+
+                    <!-- Loop button -->
+
+                    <ColumnDefinition Width="auto"/>
+                    <!-- Volume button -->
+                    <ColumnDefinition Width="auto"/>
+
+                </Grid.ColumnDefinitions>
+
+                <!-- LOOP BUTTON -->
+                <CheckBox 
+                    Grid.Column="0"
+                    Width="26"
+                    Height="26"
+                    Content="Loop"/>
+                    <!--Style="{StaticResource LoopCheckbox}"
+                    IsChecked="{Binding PlaylistVM.LoopOn, Mode=OneWayToSource}"-->
+
+                <!--PREVIOUS TRACK button-->
+                <Button 
+                    Grid.Column="1"
+                    Height="45"
+                    Width="45"
+                    Content="prev"/>
+                    <!--Tag="pack://application:,,,/Images/Modern/Transport/previoustrack_modern.png"                   
+                    Style="{StaticResource ModernImageButton}" 
+                    Command="{Binding PlaylistVM.PreviousTrackCommand}"-->
+
+                <!--PLAY-->
+                <Button 
+                    Grid.Column="2"
+                    Width="45"
+                    Height="45"
+                    x:Name="playButton"
+                    Content="PLAY"/>
+                    <!--Style="{StaticResource ModernImageButton}"
+                    Tag="{Binding AudioPlayerVM.IsPlaying, Converter={StaticResource BoolToImageConverter }, Mode=OneWay}"
+                    Command="{Binding AudioPlayerVM.PlayPauseAudioCommand}"-->
+
+                <!--STOP button-->
+                <Button 
+                    Grid.Column="3"
+                    Width="45"
+                    Height="45"
+                    x:Name="stopButton"
+                    Content="STOP"/>
+                    <!--Style="{StaticResource ModernImageButton}" 
+                    Tag="pack://application:,,,/Images/Modern/Transport/stop_modern.png"
+                    Command="{Binding AudioPlayerVM.StopAudioCommand}"-->
+
+                <!--NEXT TRACK button-->
+                <Button 
+                    Grid.Column="4"
+                    Width="45"
+                    Height="45"
+                    x:Name="nextTrackButton"
+                    Content="next"/>
+                    <!--Style="{StaticResource ModernImageButton}" 
+                    Tag="pack://application:,,,/Images/Modern/Transport/nexttrack_modern.png"
+                    Command="{Binding PlaylistVM.NextTrackCommand}"-->
+
+                <!-- LOOP BUTTON -->
+                <CheckBox 
+                    Grid.Column="5"
+                    Width="26"
+                    Height="26"
+                    Content="S"/>
+                    <!--Style="{StaticResource ShuffleCheckbox}"
+                    IsChecked="{Binding PlaylistVM.ShuffleOn, Mode=OneWayToSource}"-->
+
+                <Slider
+                    Grid.Column="6"
+                    MinWidth="90"
+                    VerticalAlignment="Center"
+                    IsMoveToPointEnabled="True"
+                    />
+                <!--VOLUME SLIDER-->
+                <!--<local:VolumeSliderControl Grid.Column="6"
+                                       x:Name="volumeSliderControl"
+                                       DataContext="{Binding AudioPlayerVM}"/>-->
+                <!-- VOLUME Button -->
+                <!--<Button Grid.Column="6"
+                        x:Name="volumeButon"
+                        Style="{StaticResource ModernImageButton}"
+                        Width="45"
+                        Height="45"
+                        Tag="pack://application:,,,/Images/Modern/Volume/volume_modern.png"
+                        Background="LightPink"
+                        PreviewMouseDown="volumeButon_MouseLeftButtonDown"
+                        >-->
+                <!--<Button.ContextMenu>
+                        <ContextMenu Background="Transparent"
+                                     BorderThickness="0"
+                                     HasDropShadow="False"
+                                     HorizontalContentAlignment="Stretch">
+                            <Border Background="Transparent"
+                                    Width="200"
+                                    Height="40">
+                                <local:VolumeSliderControl Grid.Column="2"
+                                                       x:Name="volumeSliderControl"
+                                                       DataContext="{Binding AudioPlayerVM}"/>
+                            </Border>
+                        </ContextMenu>
+                    </Button.ContextMenu>-->
+
+                <!--</Button>-->
+
+            </Grid>
+
+
+
+        </Grid>
+
+
+        
+        <!--#region POSITION SLIDER / TIME-->
+        <Grid 
+            Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+
+                <!-- Actual time -->
+                <ColumnDefinition Width="auto"/>
+
+                <!-- Time slider -->
+                <ColumnDefinition Width="*"/>
+
+                <!-- Remaining time -->
+                <ColumnDefinition Width="auto"/>
+
+            </Grid.ColumnDefinitions>
+
+            <!-- ACTUAL TIME textblock -->
+            <TextBlock 
+                Grid.Column="0"
+                Text="--:--"/>
+            <!--Style="{StaticResource TimeTextblock}" 
+                Text="{Binding TimeCurrent, Mode=OneWay}"-->    
+
+            <!-- Time and position slider-->
+            <Slider 
+                x:Name="PositionSlider"
+                    FocusVisualStyle="{x:Null}"
+                    Grid.Column="1"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center"
+                    Minimum="0"
+                    Maximum="100"
+                    IsMoveToPointEnabled="True"
+                    SmallChange="0.2"/>
+            <!--Value="{Binding Position, Mode=TwoWay}"
+                    Style="{StaticResource TimeSliderStyle}" 
+                    MouseMove="PositionSlider_MouseMove"
+                    MouseLeftButtonUp="PositionSlider_MouseLeftButtonUp"-->
+                    
+
+            <!-- TOTAL TIME textblock -->
+            <TextBlock 
+                Grid.Column="2"
+                Text="--:--"/>
+                       <!--Style="{StaticResource TimeTextblock}" 
+                       Text="{Binding TimeTotal, Mode=OneWay}"-->                           
+        </Grid>
 
     </Grid>
 </Window>
