@@ -10,7 +10,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public ApplicationViewModel()
         {
             AudioPlayerViewModel = new AudioPlayerViewModel();
-            MessageBox.Show("HIt");
         }
     }
 }

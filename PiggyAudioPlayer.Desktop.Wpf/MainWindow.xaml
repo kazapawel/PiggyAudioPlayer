@@ -109,8 +109,9 @@
                     Width="45"
                     Height="45"
                     x:Name="stopButton"
-                    Content="STOP"/>
-                    <!--Style="{StaticResource ModernImageButton}" 
+                    Content="STOP"
+                    Command="{Binding AudioPlayerViewModel.StopAudioCommand}"/>
+                <!--Style="{StaticResource ModernImageButton}" 
                     Tag="pack://application:,,,/Images/Modern/Transport/stop_modern.png"
                     Command="{Binding AudioPlayerVM.StopAudioCommand}"-->
 
