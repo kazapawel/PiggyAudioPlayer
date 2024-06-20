@@ -1,12 +1,16 @@
 ﻿using NAudio.Wave;
+using System.Diagnostics;
 
 namespace AudioPlayerEngine
 {
+    // This is a service which is going to implement an interface
+    // and implement different audio libraries
     public class AudioPlayer
     {
         private WaveOutEvent outputDevice;
-        private MediaFoundationReader audioFile;
+        private MediaFoundationReader audioFileReader; // wave stream
 
+        public long StreamPosition { get; set; }
         public void PlayAudio()
         {
             // for test here
@@ -16,18 +20,19 @@ namespace AudioPlayerEngine
                 return;
             }
 
-            // NAudio.MM.Exception: 'NoDriver calling waveOutRestart'
-            // if audio is paused resumes audio 
+            // if audio is paused resumes audio // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' 
             if (outputDevice?.PlaybackState == PlaybackState.Paused)
                 outputDevice.Play();
             else
             {
+                // creates device
                 outputDevice = new WaveOutEvent();
                 outputDevice.PlaybackStopped += OnPlaybackStopped;
 
+                // creates file reader
                 try
                 {
-                    audioFile = new MediaFoundationReader("C:/mos.mp3");
+                    audioFileReader = new MediaFoundationReader("C:/mos.mp3");
                     //System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 }
                 catch (Exception e)
@@ -36,7 +41,7 @@ namespace AudioPlayerEngine
                     return;
                 }
 
-                outputDevice.Init(audioFile);
+                outputDevice.Init(audioFileReader);
                 outputDevice.Play();
             }
         }
@@ -50,6 +55,25 @@ namespace AudioPlayerEngine
         public void StopAudio()
         {
             outputDevice?.Stop();
+        }
+
+        public double GetStreamPosition()
+        {
+            var t = audioFileReader.
+            var position = audioFileReader != null 
+                ? audioFileReader.Position : 
+                0;
+        }
+        public void SetStreamPosition(double value)
+        {
+            Debug.WriteLine($"double value is: {value}");
+
+            if (outputDevice != null && audioFileReader != null)
+            {
+                // convert double to long first
+
+                audioFileReader.Position = 0;
+            }
         }
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
@@ -71,8 +95,8 @@ namespace AudioPlayerEngine
         {
             outputDevice?.Dispose();
             outputDevice = null;
-            audioFile?.Dispose();
-            audioFile = null;
+            audioFileReader?.Dispose();
+            audioFileReader = null;
         }
     }
 }

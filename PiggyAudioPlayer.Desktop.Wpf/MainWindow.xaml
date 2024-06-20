@@ -205,17 +205,18 @@
             <!--Style="{StaticResource TimeTextblock}" 
                 Text="{Binding TimeCurrent, Mode=OneWay}"-->
 
-            <!-- Time and position slider-->
+            <!-- SLIDER Position -->
             <Slider 
                 x:Name="PositionSlider"
-                    FocusVisualStyle="{x:Null}"
-                    Grid.Column="1"
-                    Orientation="Horizontal"
-                    VerticalAlignment="Center"
-                    Minimum="0"
-                    Maximum="100"
-                    IsMoveToPointEnabled="True"
-                    SmallChange="0.2"/>
+                FocusVisualStyle="{x:Null}"
+                Grid.Column="1"
+                Orientation="Horizontal"
+                VerticalAlignment="Center"
+                Minimum="0"
+                Maximum="100"
+                IsMoveToPointEnabled="True"
+                SmallChange="0.1"
+                Value="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"/>
             <!--Value="{Binding Position, Mode=TwoWay}"
                     Style="{StaticResource TimeSliderStyle}" 
                     MouseMove="PositionSlider_MouseMove"
