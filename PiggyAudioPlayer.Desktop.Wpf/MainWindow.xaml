@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf" 
-        xmlns:viewModels="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.ViewModels"
+        xmlns:viewModels="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.ViewModels" xmlns:controls="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.Controls"
         mc:Ignorable="d"
         Title="MainWindow"         
         MinWidth="370"
@@ -206,21 +206,10 @@
                 Text="{Binding TimeCurrent, Mode=OneWay}"-->
 
             <!-- SLIDER Position -->
-            <Slider 
-                x:Name="PositionSlider"
-                FocusVisualStyle="{x:Null}"
+            <controls:PositionSlider
                 Grid.Column="1"
-                Orientation="Horizontal"
-                VerticalAlignment="Center"
-                Minimum="0"
-                Maximum="100"
-                IsMoveToPointEnabled="True"
-                SmallChange="0.1"
-                Value="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"/>
-            <!--Value="{Binding Position, Mode=TwoWay}"
-                    Style="{StaticResource TimeSliderStyle}" 
-                    MouseMove="PositionSlider_MouseMove"
-                    MouseLeftButtonUp="PositionSlider_MouseLeftButtonUp"-->
+                SliderValue="{Binding AudioPlayerViewModel.Positon}"
+                />
 
 
             <!-- TOTAL TIME textblock -->

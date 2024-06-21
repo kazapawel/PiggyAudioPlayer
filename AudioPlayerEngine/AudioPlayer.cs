@@ -59,10 +59,12 @@ namespace AudioPlayerEngine
 
         public double GetStreamPosition()
         {
-            var t = audioFileReader.
-            var position = audioFileReader != null 
-                ? audioFileReader.Position : 
-                0;
+            //var t = audioFileReader.
+            //var position = audioFileReader != null 
+            //    ? audioFileReader.Position : 
+            //    0;
+
+            return 0;
         }
         public void SetStreamPosition(double value)
         {
