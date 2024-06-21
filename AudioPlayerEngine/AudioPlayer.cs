@@ -9,7 +9,7 @@ namespace AudioPlayerEngine
     {
         private WaveOutEvent outputDevice;
         private MediaFoundationReader audioFileReader; // wave stream
-
+        private double position;
         public long StreamPosition { get; set; }
         public void PlayAudio()
         {
@@ -63,13 +63,13 @@ namespace AudioPlayerEngine
             //var position = audioFileReader != null 
             //    ? audioFileReader.Position : 
             //    0;
-
-            return 0;
+            Debug.WriteLine($"Get poisiton {audioFileReader?.Position}");
+            return position;
         }
         public void SetStreamPosition(double value)
         {
-            Debug.WriteLine($"double value is: {value}");
-
+            Debug.WriteLine($"SET: double value is: {value}");
+            position = value;
             if (outputDevice != null && audioFileReader != null)
             {
                 // convert double to long first

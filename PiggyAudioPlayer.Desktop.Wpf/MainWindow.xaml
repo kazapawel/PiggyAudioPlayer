@@ -208,7 +208,7 @@
             <!-- SLIDER Position -->
             <controls:PositionSlider
                 Grid.Column="1"
-                SliderValue="{Binding AudioPlayerViewModel.Positon}"
+                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"
                 />
 
 

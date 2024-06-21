@@ -17,7 +17,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
 
         public static readonly DependencyProperty SliderValueProperty =
-            DependencyProperty.Register("SliderValue", typeof(double), typeof(PositionSlider), new PropertyMetadata());
+            DependencyProperty.Register("SliderValue", typeof(double), typeof(PositionSlider), new PropertyMetadata((double)0));
 
         public PositionSlider()
         {

@@ -6,8 +6,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class AudioPlayerViewModel : ViewModelBase
     {
-        public double Positon
+        public double Position
         {
+            get => AudioPlayer.GetStreamPosition();
             set
             {
                 AudioPlayer.SetStreamPosition(value);
