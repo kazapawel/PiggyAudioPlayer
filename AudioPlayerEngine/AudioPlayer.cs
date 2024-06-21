@@ -9,7 +9,6 @@ namespace AudioPlayerEngine
     {
         private WaveOutEvent outputDevice;
         private MediaFoundationReader audioFileReader; // wave stream
-        private double position;
         public long StreamPosition { get; set; }
         public void PlayAudio()
         {
@@ -57,24 +56,26 @@ namespace AudioPlayerEngine
             outputDevice?.Stop();
         }
 
+        /// <summary>
+        /// Returns stream position as a percentage (ex: 25,98/100)
+        /// </summary>
         public double GetStreamPosition()
         {
-            //var t = audioFileReader.
-            //var position = audioFileReader != null 
-            //    ? audioFileReader.Position : 
-            //    0;
-            Debug.WriteLine($"Get poisiton {audioFileReader?.Position}");
-            return position;
+            if (outputDevice == null && audioFileReader == null)
+                return 0;
+
+            double result = (double)(audioFileReader.Position*100) / (audioFileReader.Length);
+            Debug.WriteLine($"GET: stream position {audioFileReader?.Position}");
+            return result;
         }
         public void SetStreamPosition(double value)
         {
-            Debug.WriteLine($"SET: double value is: {value}");
-            position = value;
             if (outputDevice != null && audioFileReader != null)
             {
-                // convert double to long first
+                var position = (long) value * (audioFileReader.Length/100);
+                audioFileReader.Position = position;
 
-                audioFileReader.Position = 0;
+                Debug.WriteLine($"SET [position]: double value: {value}, stream position:{position}");
             }
         }
 
