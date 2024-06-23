@@ -1,21 +1,89 @@
 ﻿using AudioPlayerEngine;
 using PiggyAudioPlayer.Desktop.Wpf.Commands;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class AudioPlayerViewModel : ViewModelBase
     {
+        #region Private Fields
+
+        private readonly DispatcherTimer _timer;
+
+        #endregion
+
+
+        /// <summary>
+        /// Current time of loaded audio content.
+        /// </summary>
+        public string TimeCurrent => AudioPlayer.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
+        
+        /// <summary>
+        /// Total time of loaded audio content.
+        /// </summary>
+        public string TimeTotal => AudioPlayer.GetAudioTotalTime().ToString(@"h\:mm\:ss");
+        
+        /// <summary>
+        /// Audio position relative to audio's length. Represented as "percentage".
+        /// </summary>
         public double Position
         {
-            get => AudioPlayer.GetStreamPosition();
+            get => AudioPlayer.GetAudioPosition();
             set
             {
-                AudioPlayer.SetStreamPosition(value);
+                AudioPlayer.SetAudioPosition(value);
             }
         }
+
         public AudioPlayer AudioPlayer { get; set; } = new AudioPlayer();
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
+
+        public AudioPlayerViewModel()
+        {
+            _timer = new DispatcherTimer();
+            _timer.Tick += new EventHandler(TimerTick);
+            _timer.Interval = new TimeSpan(0, 0, 1);
+        }
+
+        #region TIMER METHODS - this should probably be 'service'
+
+
+        internal void StartTimer()
+        {
+            _timer.Start();
+
+            // updates total time on startup
+            OnPropertyChanged(nameof(TimeTotal));
+
+            // updates current time on startup - shows 00:00;
+            OnPropertyChanged(nameof(TimeCurrent));
+        }
+
+        internal void StopTimer()
+        {
+            _timer?.Stop();
+
+            // updates current time
+            OnPropertyChanged(nameof(TimeCurrent));
+
+            // updates total time
+            OnPropertyChanged(nameof(TimeTotal));
+
+            // updates audio position
+            OnPropertyChanged(nameof(Position));
+        }
+
+        internal void TimerTick(object? sender, EventArgs e)
+        {
+            // updates current time
+            OnPropertyChanged(nameof(TimeCurrent));
+
+            // updates position
+            OnPropertyChanged(nameof(Position));
+        }
+
+        #endregion
     }
 }

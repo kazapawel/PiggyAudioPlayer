@@ -4,22 +4,20 @@ using System.Diagnostics;
 namespace AudioPlayerEngine
 {
     // This is a service which is going to implement an interface
-    // and implement different audio libraries
+    // and implement different audio libraries // rename stream to track
     public class AudioPlayer
     {
         private WaveOutEvent outputDevice;
         private MediaFoundationReader audioFileReader; // wave stream
-        public long StreamPosition { get; set; }
+
+        public string AudioPath { get; set; } = "C:/mos.mp3";
+
         public void PlayAudio()
         {
-            // for test here
-            if (outputDevice?.PlaybackState == PlaybackState.Playing)
-            {
-                outputDevice.Pause();
+            if (String.IsNullOrWhiteSpace(AudioPath))
                 return;
-            }
 
-            // if audio is paused resumes audio // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' 
+            // unpause audio    // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' 
             if (outputDevice?.PlaybackState == PlaybackState.Paused)
                 outputDevice.Play();
             else
@@ -59,7 +57,7 @@ namespace AudioPlayerEngine
         /// <summary>
         /// Returns stream position as a percentage (ex: 25,98/100)
         /// </summary>
-        public double GetStreamPosition()
+        public double GetAudioPosition()
         {
             if (outputDevice == null && audioFileReader == null)
                 return 0;
@@ -68,7 +66,11 @@ namespace AudioPlayerEngine
             Debug.WriteLine($"GET: stream position {audioFileReader?.Position}");
             return result;
         }
-        public void SetStreamPosition(double value)
+
+        /// <summary>
+        /// Sets stream position as percentage.
+        /// </summary>
+        public void SetAudioPosition(double value)
         {
             if (outputDevice != null && audioFileReader != null)
             {
@@ -77,6 +79,16 @@ namespace AudioPlayerEngine
 
                 Debug.WriteLine($"SET [position]: double value: {value}, stream position:{position}");
             }
+        }
+
+        public TimeSpan GetAudioCurrentTime()
+        {
+            return audioFileReader.CurrentTime;
+        }
+
+        public TimeSpan GetAudioTotalTime()
+        {
+            return audioFileReader.TotalTime;
         }
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
