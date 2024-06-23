@@ -17,6 +17,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
         public override void Execute(object parameter)
         {
             _viewModel.AudioPlayer.PlayAudio();
+            _viewModel.StartTimer();
+
             Debug.WriteLine("Playing");
         }
     }

@@ -13,17 +13,35 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         #endregion
 
-
         /// <summary>
         /// Current time of loaded audio content.
         /// </summary>
-        public string TimeCurrent => AudioPlayer.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
-        
+        public string TimeCurrent
+        {
+            get
+            {
+                var time = AudioPlayer.GetAudioCurrentTime();
+                return time != TimeSpan.Zero
+                    ? time.ToString(@"h\:mm\:ss")
+                    : "--:--";
+            }
+        }
+
+
         /// <summary>
         /// Total time of loaded audio content.
         /// </summary>
-        public string TimeTotal => AudioPlayer.GetAudioTotalTime().ToString(@"h\:mm\:ss");
-        
+        public string TimeTotal
+        {
+            get
+            {
+                var time = AudioPlayer.GetAudioTotalTime();
+                return time != TimeSpan.Zero
+                    ? time.ToString(@"h\:mm\:ss")
+                    : "--:--";
+            }
+        }
+
         /// <summary>
         /// Audio position relative to audio's length. Represented as "percentage".
         /// </summary>

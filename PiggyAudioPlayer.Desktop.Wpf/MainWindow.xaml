@@ -181,43 +181,32 @@
 
         
         
-        <!--#region POSITION SLIDER / TIME-->
-        <Grid 
-            Grid.Row="1">
-
+        <!--#region POSITION SLIDER / TIME -->
+        <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-
-                <!-- Actual time -->
+                <!-- Current time -->
                 <ColumnDefinition Width="auto"/>
-
                 <!-- Time slider -->
                 <ColumnDefinition Width="*"/>
-
                 <!-- Remaining time -->
                 <ColumnDefinition Width="auto"/>
-
             </Grid.ColumnDefinitions>
 
-            <!-- ACTUAL TIME textblock -->
+            <!-- CURRENT TIME textblock -->
             <TextBlock 
                 Grid.Column="0"
-                Text="--:--"/>
-            <!--Style="{StaticResource TimeTextblock}" 
-                Text="{Binding TimeCurrent, Mode=OneWay}"-->
+                Text="{Binding AudioPlayerViewModel.TimeCurrent}"/>
 
-            <!-- SLIDER Position -->
+            <!-- POSITION slider-->
             <controls:PositionSlider
                 Grid.Column="1"
-                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"
-                />
-
+                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
                 Grid.Column="2"
-                Text="--:--"/>
-            <!--Style="{StaticResource TimeTextblock}" 
-                       Text="{Binding TimeTotal, Mode=OneWay}"-->
+                Text="{Binding AudioPlayerViewModel.TimeTotal}"/>
+            
         </Grid>
         <!--#endregion-->
         

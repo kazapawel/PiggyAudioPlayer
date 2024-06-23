@@ -52,6 +52,7 @@ namespace AudioPlayerEngine
         public void StopAudio()
         {
             outputDevice?.Stop();
+            DisposeDevices();
         }
 
         /// <summary>
@@ -83,12 +84,20 @@ namespace AudioPlayerEngine
 
         public TimeSpan GetAudioCurrentTime()
         {
-            return audioFileReader.CurrentTime;
+            var time = audioFileReader != null
+                ? audioFileReader.CurrentTime
+                : TimeSpan.Zero;
+
+            return time;
         }
 
         public TimeSpan GetAudioTotalTime()
         {
-            return audioFileReader.TotalTime;
+            var time = audioFileReader != null
+                ? audioFileReader.TotalTime
+                : TimeSpan.Zero;
+            
+            return time;
         }
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
@@ -108,6 +117,9 @@ namespace AudioPlayerEngine
 
         private void DisposeDevices()
         {
+            if (outputDevice is null && audioFileReader is null)
+                return;
+
             outputDevice?.Dispose();
             outputDevice = null;
             audioFileReader?.Dispose();
