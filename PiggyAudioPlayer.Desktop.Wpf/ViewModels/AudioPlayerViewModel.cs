@@ -5,6 +5,16 @@ using System.Windows.Threading;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
+    /// <summary>
+    /// Temporary solution for state.
+    /// </summary>
+    public enum AudioPlayerState
+    {
+        Stopped = 0,
+        Playing = 1,
+        Paused = 2,
+    }
+
     public class AudioPlayerViewModel : ViewModelBase
     {
         #region Private Fields
@@ -12,6 +22,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly DispatcherTimer _timer;
 
         #endregion
+
+        /// <summary>
+        /// Temporary solution for state.
+        /// </summary>
+        public AudioPlayerState AudioPlayerState { get; set; }
 
         /// <summary>
         /// Current time of loaded audio content.
@@ -27,7 +42,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 //    : "--:--";
             }
         }
-
 
         /// <summary>
         /// Total time of loaded audio content.
@@ -60,6 +74,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
 
+        /// <summary>
+        /// Default constructor.
+        /// </summary>
         public AudioPlayerViewModel()
         {
             _timer = new DispatcherTimer();
@@ -69,7 +86,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         #region TIMER METHODS - this should probably be 'service'
 
-
         internal void StartTimer()
         {
             _timer.Start();
@@ -78,7 +94,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             OnPropertyChanged(nameof(TimeTotal));
 
             // updates current time on startup - shows 00:00;
-            //TimeCurrent = new TimeSpan().ToString();
             OnPropertyChanged(nameof(TimeCurrent));
         }
 

@@ -1,6 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using System.Diagnostics;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands
 {
@@ -15,10 +14,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
 
         public override void Execute(object parameter)
         {
+            if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
+                return;
+
+            _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
             _viewModel.AudioPlayer.StopAudio();
             _viewModel.StopTimer();
-
-            Debug.WriteLine("Stopped");
         }
     }
 }
