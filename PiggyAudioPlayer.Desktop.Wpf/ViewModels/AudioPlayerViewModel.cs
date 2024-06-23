@@ -20,10 +20,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             get
             {
-                var time = AudioPlayer.GetAudioCurrentTime();
-                return time != TimeSpan.Zero
-                    ? time.ToString(@"h\:mm\:ss")
-                    : "--:--";
+                return AudioPlayer.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
+                //var time = AudioPlayer.GetAudioCurrentTime();
+                //return time != TimeSpan.Zero
+                //    ? time.ToString(@"h\:mm\:ss")
+                //    : "--:--";
             }
         }
 
@@ -35,10 +36,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             get
             {
-                var time = AudioPlayer.GetAudioTotalTime();
-                return time != TimeSpan.Zero
-                    ? time.ToString(@"h\:mm\:ss")
-                    : "--:--";
+                return AudioPlayer.GetAudioTotalTime().ToString(@"h\:mm\:ss");
+                //var time = AudioPlayer.GetAudioTotalTime();
+                //return time != TimeSpan.Zero
+                //    ? time.ToString(@"h\:mm\:ss")
+                //    : "--:--";
             }
         }
 
@@ -76,6 +78,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             OnPropertyChanged(nameof(TimeTotal));
 
             // updates current time on startup - shows 00:00;
+            //TimeCurrent = new TimeSpan().ToString();
             OnPropertyChanged(nameof(TimeCurrent));
         }
 
