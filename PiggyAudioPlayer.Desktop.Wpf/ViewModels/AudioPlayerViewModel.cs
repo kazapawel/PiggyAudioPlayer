@@ -84,7 +84,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _timer.Interval = new TimeSpan(0, 0, 1);
         }
 
-        #region TIMER METHODS - this should probably be 'service'
+        #region TIMER METHODS
 
         internal void StartTimer()
         {

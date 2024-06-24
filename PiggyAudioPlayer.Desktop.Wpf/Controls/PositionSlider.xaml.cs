@@ -49,5 +49,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 slider.ReleaseMouseCapture();
             }
         }
+
+        private void sliderDefault_DragEnter(object sender, DragEventArgs e)
+        {
+            Debug
+        }
+
+        private void sliderDefault_DragLeave(object sender, DragEventArgs e)
+        {
+
+        }
+
+        private void sliderDefault_Drop(object sender, DragEventArgs e)
+        {
+
+        }
     }
 }

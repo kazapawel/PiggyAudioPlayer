@@ -1,5 +1,4 @@
 ﻿using NAudio.Wave;
-using System.Diagnostics;
 
 namespace AudioPlayerEngine
 {
@@ -7,8 +6,8 @@ namespace AudioPlayerEngine
     // and implement different audio libraries // rename stream to track
     public class AudioPlayer
     {
-        private WaveOutEvent outputDevice;
-        private MediaFoundationReader audioFileReader; // wave stream
+        private WaveOutEvent? outputDevice;
+        private MediaFoundationReader? audioFileReader; // wave stream
 
         public string AudioPath { get; set; } = "C:/mos.mp3";
 
@@ -60,44 +59,33 @@ namespace AudioPlayerEngine
         /// </summary>
         public double GetAudioPosition()
         {
-            if (outputDevice == null && audioFileReader == null)
+            if (outputDevice is null && audioFileReader is null)
                 return 0;
 
-            double result = (double)(audioFileReader.Position*100) / (audioFileReader.Length);
-            Debug.WriteLine($"GET: stream position {audioFileReader?.Position}");
-            return result;
+            return (double)(audioFileReader.Position*100) / audioFileReader.Length;
         }
 
         /// <summary>
-        /// Sets stream position as percentage.
+        /// Sets stream position from 'percentage'.
         /// </summary>
         public void SetAudioPosition(double value)
         {
             if (outputDevice != null && audioFileReader != null)
-            {
-                var position = (long) value * (audioFileReader.Length/100);
-                audioFileReader.Position = position;
-
-                Debug.WriteLine($"SET [position]: double value: {value}, stream position:{position}");
-            }
+                audioFileReader.Position = (long)value * (audioFileReader.Length / 100);
         }
 
         public TimeSpan GetAudioCurrentTime()
         {
-            var time = audioFileReader != null
+            return audioFileReader != null
                 ? audioFileReader.CurrentTime
                 : TimeSpan.Zero;
-
-            return time;
         }
 
         public TimeSpan GetAudioTotalTime()
         {
-            var time = audioFileReader != null
+            return audioFileReader != null
                 ? audioFileReader.TotalTime
                 : TimeSpan.Zero;
-            
-            return time;
         }
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
