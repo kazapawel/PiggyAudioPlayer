@@ -74,6 +74,10 @@ namespace AudioPlayerEngine
                 audioFileReader.Position = (long)value * (audioFileReader.Length / 100);
         }
 
+        /// <summary>
+        /// Gets current time of stream which is playing.
+        /// </summary>
+        /// <returns></returns>
         public TimeSpan GetAudioCurrentTime()
         {
             return audioFileReader != null
@@ -81,11 +85,23 @@ namespace AudioPlayerEngine
                 : TimeSpan.Zero;
         }
 
+        /// <summary>
+        /// Gets total time of stream which is playing.
+        /// </summary>
+        /// <returns></returns>
         public TimeSpan GetAudioTotalTime()
         {
             return audioFileReader != null
                 ? audioFileReader.TotalTime
                 : TimeSpan.Zero;
+        }
+        
+        public void SetAudioVolume(double volume)
+        {
+            if (outputDevice is null)
+                return;
+
+            outputDevice.Volume = (float)(volume / 100);
         }
 
         private void OnPlaybackStopped(object? sender, EventArgs e)

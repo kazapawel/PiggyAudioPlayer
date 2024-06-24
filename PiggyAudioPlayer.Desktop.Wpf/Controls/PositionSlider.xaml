@@ -19,11 +19,7 @@
             SmallChange="0.1"
             Value="{Binding SliderValue, ElementName=root}"
             MouseMove="slider_MouseMove"
-            MouseLeftButtonUp="slider_MouseLeftButtonUp"
-            DragEnter="sliderDefault_DragEnter"
-            DragLeave="sliderDefault_DragLeave"
-            Drop="sliderDefault_Drop"
-            />
+            MouseLeftButtonUp="slider_MouseLeftButtonUp"/>
         <!--Value="{Binding Position, Mode=TwoWay}"
             Style="{StaticResource TimeSliderStyle}" 
             MouseMove="PositionSlider_MouseMove"
