@@ -2,7 +2,6 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using System.Windows.Forms;
 using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Controls
@@ -10,20 +9,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     /// <summary>
     /// Interaction logic for PositionSlider.xaml
     /// </summary>
-    public partial class PositionSlider : System.Windows.Controls.UserControl
+    public partial class PositionSlider : UserControl
     {
-        //static PositionSlider()
-        //{
-        //    DefaultStyleKeyProperty.OverrideMetadata(typeof(PositionSlider), new FrameworkPropertyMetadata(typeof(PositionSlider)));
-
-        //}
         public double SliderValue
         {
-            get { return (double)GetValue(SliderValueProperty); }
-            set 
-            { 
-                SetValue(SliderValueProperty, value);
-            }
+            get => (double)GetValue(SliderValueProperty);
+            set => SetValue(SliderValueProperty, value);
         }
 
         public static readonly DependencyProperty SliderValueProperty = DependencyProperty.Register(
@@ -33,13 +24,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             new FrameworkPropertyMetadata(
                 (double)0,
                 FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
-                SliderValueChanged
-            )
+                SliderValueChanged)
         );
-            
-            //new PropertyMetadata((double)0),
-            //SliderValueChanged
-        
+
+
+
+
+
+        public double Value
+        {
+            get { return (double)GetValue(ValueProperty); }
+            set { SetValue(ValueProperty, value); }
+        }
+
+        public static readonly DependencyProperty ValueProperty =
+            DependencyProperty.Register("Value", typeof(double), typeof(PositionSlider), new PropertyMetadata((double)0));
+
+        //new PropertyMetadata((double)0),
+        //SliderValueChanged
+
         public PositionSlider()
         {
             InitializeComponent();
@@ -47,8 +50,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 
         private static void SliderValueChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
-
+            var a = sender as PositionSlider;
+            a.Value = a.SliderValue;
         }
+
         private void slider_MouseMove(object sender, System.Windows.Input.MouseEventArgs e)
         {
             var slider = sender as Slider;

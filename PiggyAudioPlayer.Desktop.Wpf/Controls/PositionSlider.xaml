@@ -24,6 +24,7 @@
         <!--Value="{Binding Position, Mode=TwoWay}"
             Style="{StaticResource TimeSliderStyle}" 
             MouseMove="PositionSlider_MouseMove"
-            MouseLeftButtonUp="PositionSlider_MouseLeftButtonUp"-->
+            MouseLeftButtonUp="PositionSlider_MouseLeftButtonUp"
+         Value="{Binding SliderValue, ElementName=root}"-->
     </Grid>
 </UserControl>
