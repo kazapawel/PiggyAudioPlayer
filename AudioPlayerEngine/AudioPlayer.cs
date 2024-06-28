@@ -77,7 +77,6 @@ namespace AudioPlayerEngine
         /// <summary>
         /// Gets current time of stream which is playing.
         /// </summary>
-        /// <returns></returns>
         public TimeSpan GetAudioCurrentTime()
         {
             return audioFileReader != null
@@ -88,7 +87,6 @@ namespace AudioPlayerEngine
         /// <summary>
         /// Gets total time of stream which is playing.
         /// </summary>
-        /// <returns></returns>
         public TimeSpan GetAudioTotalTime()
         {
             return audioFileReader != null

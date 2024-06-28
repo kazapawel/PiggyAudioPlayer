@@ -67,6 +67,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             set
             {
                 AudioPlayer.SetAudioPosition(value);
+                OnPropertyChanged(nameof(TimeCurrent));
             }
         }
 
