@@ -20,7 +20,8 @@
             Value="{Binding SliderValue, ElementName=root}"
             MouseMove="slider_MouseMove"
             MouseLeftButtonUp="slider_MouseLeftButtonUp"
-            Thumb.DragStarted="sliderDefault_DragStarted"/>
+            Thumb.DragStarted="sliderDefault_DragStarted"
+            Thumb.DragCompleted="sliderDefault_DragCompleted"/>
         <!--Value="{Binding Position, Mode=TwoWay}"
             Style="{StaticResource TimeSliderStyle}" 
             MouseMove="PositionSlider_MouseMove"

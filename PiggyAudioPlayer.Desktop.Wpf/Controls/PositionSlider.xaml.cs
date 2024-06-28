@@ -11,6 +11,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     /// </summary>
     public partial class PositionSlider : UserControl
     {
+        private bool isDragging;
+
         public double SliderValue
         {
             get => (double)GetValue(SliderValueProperty);
@@ -50,6 +52,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 
         private static void SliderValueChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
+
+            var isLeftButtonPressed = System.Windows.Input.Mouse.LeftButton == MouseButtonState.Pressed;
             var a = sender as PositionSlider;
             a.Value = a.SliderValue;
         }
@@ -79,10 +83,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             var slider = sender as Slider;
             slider.ReleaseMouseCapture();
         }
+
         private void sliderDefault_DragStarted(object sender, DragStartedEventArgs e)
         {
             var thumb = sender as Thumb;
+            isDragging = true;
             Debug.WriteLine("drag started");
+        }
+
+        private void sliderDefault_DragCompleted(object sender, DragCompletedEventArgs e)
+        {
+            var thumb = sender as Thumb;
+            isDragging = false;
         }
     }
 }
