@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -11,7 +10,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     /// </summary>
     public partial class PositionSlider : UserControl
     {
-        private double _internalValue;
+        /// <summary>
+        /// Property for child slider binding - but binding is not working...
+        /// </summary>
         public double Value
         {
             get { return (double)GetValue(ValueProperty); }
@@ -26,6 +27,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             DependencyProperty.Register("Value", typeof(double), typeof(PositionSlider), new PropertyMetadata((double)0));
 
 
+        /// <summary>
+        /// Property for viewmodel binding.
+        /// </summary>
         public double SliderValue
         {
             get => (double)GetValue(SliderValueProperty);
@@ -42,6 +46,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 SliderValueChanged)
         );
 
+        /// <summary>
+        /// Sets SliderValue with Value.
+        /// </summary>
         private static void SliderValueChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
             if (sender is null)
@@ -49,15 +56,19 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 
             var positionSlider = sender as PositionSlider;
             positionSlider.Value = positionSlider.SliderValue;
-            var isLeftButtonPressed = System.Windows.Input.Mouse.LeftButton == MouseButtonState.Pressed;
         }
 
-
+        /// <summary>
+        /// Default constructor.
+        /// </summary>
         public PositionSlider()
         {
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Sets child slider value based on mouse/track position.
+        /// </summary>
         private void OnMouseMove(object sender, System.Windows.Input.MouseEventArgs e)
         {
             var slider = sender as Slider;
@@ -75,14 +86,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             }
         }
 
-        private void OnMouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        {
-            //if (sender is null)
-            //    return;
-
-            //(sender as Slider).ReleaseMouseCapture();
-        }
-
+        /// <summary>
+        /// Gets child slider value and assigns it to SliderValue.
+        /// </summary>
         private void OnPreviewMouseUp(object sender, MouseButtonEventArgs e)
         {
             if (sender is null)
@@ -92,9 +98,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             (sender as Slider).ReleaseMouseCapture();
         }
 
+        /// <summary>
+        /// Sets child slider value.
+        /// </summary>
         private void SetChildSliderValue(double value)
         {
-            sliderDefault.Value = value;
+            // to prevent unwanted slider update when slider is dragged by mouse
+            if (System.Windows.Input.Mouse.LeftButton == MouseButtonState.Pressed)
+                return;
+
+            childSlider.Value = value;
         }
     }
 }
