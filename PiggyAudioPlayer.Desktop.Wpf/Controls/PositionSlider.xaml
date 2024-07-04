@@ -17,7 +17,6 @@
             Maximum="100"
             IsMoveToPointEnabled="True"
             SmallChange="0.1"
-            Value="{Binding Value, ElementName=root, Mode=OneWay}"
             MouseMove="OnMouseMove"
             MouseLeftButtonUp="OnMouseLeftButtonUp"
             PreviewMouseUp="OnPreviewMouseUp"/>

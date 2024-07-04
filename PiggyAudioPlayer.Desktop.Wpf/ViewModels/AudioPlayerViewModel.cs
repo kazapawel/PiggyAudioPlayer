@@ -67,6 +67,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             set
             {
                 AudioPlayer.SetAudioPosition(value);
+                OnPropertyChanged(nameof(Position));
                 OnPropertyChanged(nameof(TimeCurrent));
             }
         }
@@ -96,6 +97,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             // updates current time on startup - shows 00:00;
             OnPropertyChanged(nameof(TimeCurrent));
+            
+            // updates audio position
+            OnPropertyChanged(nameof(Position));
         }
 
         internal void StopTimer()

@@ -15,10 +15,10 @@
     <Window.DataContext>
         <viewModels:ApplicationViewModel/>
     </Window.DataContext>
-    
+
     <Grid>
         <Grid.RowDefinitions>
-            
+
             <!-- Transport buttons -->
             <RowDefinition Height="auto"/>
 
@@ -30,11 +30,11 @@
 
             <!-- File info -->
             <RowDefinition Height="auto"/>
-            
+
         </Grid.RowDefinitions>
 
-        
-        
+
+
         <!--#region TRANSPORT BUTTONS -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
@@ -78,7 +78,7 @@
                     Width="26"
                     Height="26"
                     Content="Loop"/>
-                    <!--Style="{StaticResource LoopCheckbox}"
+                <!--Style="{StaticResource LoopCheckbox}"
                     IsChecked="{Binding PlaylistVM.LoopOn, Mode=OneWayToSource}"-->
 
                 <!--PREVIOUS TRACK button-->
@@ -87,7 +87,7 @@
                     Height="45"
                     Width="45"
                     Content="prev"/>
-                    <!--Tag="pack://application:,,,/Images/Modern/Transport/previoustrack_modern.png"                   
+                <!--Tag="pack://application:,,,/Images/Modern/Transport/previoustrack_modern.png"                   
                     Style="{StaticResource ModernImageButton}" 
                     Command="{Binding PlaylistVM.PreviousTrackCommand}"-->
 
@@ -99,7 +99,7 @@
                     x:Name="playButton"
                     Content="PLAY"
                     Command="{Binding AudioPlayerViewModel.PlayPauseAudioCommand}"/>
-                    <!--Style="{StaticResource ModernImageButton}"
+                <!--Style="{StaticResource ModernImageButton}"
                     Tag="{Binding AudioPlayerVM.IsPlaying, Converter={StaticResource BoolToImageConverter }, Mode=OneWay}"
                     Command="{Binding AudioPlayerVM.PlayPauseAudioCommand}"-->
 
@@ -122,7 +122,7 @@
                     Height="45"
                     x:Name="nextTrackButton"
                     Content="next"/>
-                    <!--Style="{StaticResource ModernImageButton}" 
+                <!--Style="{StaticResource ModernImageButton}" 
                     Tag="pack://application:,,,/Images/Modern/Transport/nexttrack_modern.png"
                     Command="{Binding PlaylistVM.NextTrackCommand}"-->
 
@@ -132,7 +132,7 @@
                     Width="26"
                     Height="26"
                     Content="S"/>
-                    <!--Style="{StaticResource ShuffleCheckbox}"
+                <!--Style="{StaticResource ShuffleCheckbox}"
                     IsChecked="{Binding PlaylistVM.ShuffleOn, Mode=OneWayToSource}"-->
 
                 <Slider
@@ -179,8 +179,8 @@
         </Grid>
 
 
-        
-        
+
+
         <!--#region POSITION SLIDER / TIME -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
@@ -200,18 +200,18 @@
             <!-- POSITION slider-->
             <controls:PositionSlider
                 Grid.Column="1"
-                Value="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"/>
+                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
                 Grid.Column="2"
                 Text="{Binding AudioPlayerViewModel.TimeTotal}"/>
-            
+
         </Grid>
         <!--#endregion-->
-        
-        
-        
+
+
+
         <!--#region  PLAYLIST -->
         <!--<ListBox
             Grid.Row="2">

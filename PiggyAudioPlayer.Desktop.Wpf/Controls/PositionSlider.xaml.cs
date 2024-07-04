@@ -11,14 +11,47 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     /// </summary>
     public partial class PositionSlider : UserControl
     {
+        private double _internalValue;
         public double Value
         {
             get { return (double)GetValue(ValueProperty); }
-            set { SetValue(ValueProperty, value); }
+            set 
+            { 
+                SetValue(ValueProperty, value);
+                SetChildSliderValue(value);
+            }
         }
 
         public static readonly DependencyProperty ValueProperty =
             DependencyProperty.Register("Value", typeof(double), typeof(PositionSlider), new PropertyMetadata((double)0));
+
+
+        public double SliderValue
+        {
+            get => (double)GetValue(SliderValueProperty);
+            set => SetValue(SliderValueProperty, value);
+        }
+
+        public static readonly DependencyProperty SliderValueProperty = DependencyProperty.Register(
+            "SliderValue",
+            typeof(double),
+            typeof(PositionSlider),
+            new FrameworkPropertyMetadata(
+                (double)0,
+                FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
+                SliderValueChanged)
+        );
+
+        private static void SliderValueChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is null)
+                return;
+
+            var positionSlider = sender as PositionSlider;
+            positionSlider.Value = positionSlider.SliderValue;
+            var isLeftButtonPressed = System.Windows.Input.Mouse.LeftButton == MouseButtonState.Pressed;
+        }
+
 
         public PositionSlider()
         {
@@ -55,8 +88,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             if (sender is null)
                 return;
 
-            Value = (sender as Slider).Value;
+            SliderValue = (sender as Slider).Value;
             (sender as Slider).ReleaseMouseCapture();
+        }
+
+        private void SetChildSliderValue(double value)
+        {
+            sliderDefault.Value = value;
         }
     }
 }
