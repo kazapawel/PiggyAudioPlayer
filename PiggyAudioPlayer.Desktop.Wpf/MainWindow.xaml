@@ -200,7 +200,7 @@
             <!-- POSITION slider-->
             <controls:PositionSlider
                 Grid.Column="1"
-                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"/>
+                Value="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
