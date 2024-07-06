@@ -200,7 +200,8 @@
             <!-- POSITION slider-->
             <controls:PositionSlider
                 Grid.Column="1"
-                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"/>
+                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"
+                ThumbDisabled="{Binding AudioPlayerViewModel.AudioPlayerState, Converter={StaticResource AudioPlayerSTateToBooleanConverter}}"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 

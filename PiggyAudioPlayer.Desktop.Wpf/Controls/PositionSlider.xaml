@@ -17,6 +17,7 @@
             Maximum="100"
             IsMoveToPointEnabled="True"
             SmallChange="0.1"
+            IsEnabled="{Binding ThumbDisabled, ElementName=root, Mode=OneWay}"
             MouseMove="OnMouseMove"
             PreviewMouseUp="OnPreviewMouseUp"/>
             <!--Style="{StaticResource TimeSliderStyle}"--> 

@@ -2,8 +2,14 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf"
+             xmlns:converters="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.Converters"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+
+            <converters:AudioPlayerStateToBooleanConverter x:Key="AudioPlayerSTateToBooleanConverter"/>
+
+
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

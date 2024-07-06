@@ -11,7 +11,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     public partial class PositionSlider : UserControl
     {
         /// <summary>
-        /// Property for child slider binding - but binding is not working...
+        /// Property for child slider binding.
         /// </summary>
         public double Value
         {
@@ -19,13 +19,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             set 
             { 
                 SetValue(ValueProperty, value);
-                SetChildSliderValue(value);
+                SetChildSliderValue(value); // binding is not working so do it manually
             }
         }
-
         public static readonly DependencyProperty ValueProperty =
             DependencyProperty.Register("Value", typeof(double), typeof(PositionSlider), new PropertyMetadata((double)0));
-
 
         /// <summary>
         /// Property for viewmodel binding.
@@ -35,7 +33,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             get => (double)GetValue(SliderValueProperty);
             set => SetValue(SliderValueProperty, value);
         }
-
         public static readonly DependencyProperty SliderValueProperty = DependencyProperty.Register(
             "SliderValue",
             typeof(double),
@@ -57,6 +54,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             var positionSlider = sender as PositionSlider;
             positionSlider.Value = positionSlider.SliderValue;
         }
+
+
+
+        public bool ThumbDisabled
+        {
+            get { return (bool)GetValue(ThumbDisabledProperty); }
+            set { SetValue(ThumbDisabledProperty, value); }
+        }
+        public static readonly DependencyProperty ThumbDisabledProperty =
+            DependencyProperty.Register("ThumbDisabled", typeof(bool), typeof(PositionSlider), new PropertyMetadata(null));
 
         /// <summary>
         /// Default constructor.

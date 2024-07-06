@@ -19,6 +19,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region Private Fields
 
+        private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
 
         #endregion
@@ -26,7 +27,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         /// Temporary solution for state.
         /// </summary>
-        public AudioPlayerState AudioPlayerState { get; set; }
+        public AudioPlayerState AudioPlayerState 
+        {
+            get => _audioPlayerState;
+            set
+            {
+                if (_audioPlayerState != value)
+                {
+                    _audioPlayerState = value;
+                    OnPropertyChanged(nameof(AudioPlayerState));
+                }
+            }
+        }
 
         /// <summary>
         /// Current time of loaded audio content.
@@ -35,7 +47,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             get
             {
-                return AudioPlayer.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
+                return AudioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
                 //var time = AudioPlayer.GetAudioCurrentTime();
                 //return time != TimeSpan.Zero
                 //    ? time.ToString(@"h\:mm\:ss")
@@ -50,7 +62,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             get
             {
-                return AudioPlayer.GetAudioTotalTime().ToString(@"h\:mm\:ss");
+                return AudioPlayerService.GetAudioTotalTime().ToString(@"h\:mm\:ss");
                 //var time = AudioPlayer.GetAudioTotalTime();
                 //return time != TimeSpan.Zero
                 //    ? time.ToString(@"h\:mm\:ss")
@@ -63,16 +75,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public double Position
         {
-            get => AudioPlayer.GetAudioPosition();
+            get => AudioPlayerService.GetAudioPosition();
             set
             {
-                AudioPlayer.SetAudioPosition(value);
+                AudioPlayerService.SetAudioPosition(value);
                 OnPropertyChanged(nameof(Position));
                 OnPropertyChanged(nameof(TimeCurrent));
             }
         }
 
-        public AudioPlayer AudioPlayer { get; set; } = new AudioPlayer();
+        public AudioPlayer AudioPlayerService { get; set; } = new AudioPlayer();
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
 
