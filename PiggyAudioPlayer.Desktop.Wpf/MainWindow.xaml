@@ -194,19 +194,40 @@
 
             <!-- CURRENT TIME textblock -->
             <TextBlock 
-                Grid.Column="0"
-                Text="{Binding AudioPlayerViewModel.TimeCurrent}"/>
+                Grid.Column="0">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="Text" Value="{Binding AudioPlayerViewModel.TimeCurrent}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ThumbEnabled, ElementName=audioPositionSlider}" Value="False">
+                                <Setter Property="Text" Value="--:--"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
 
             <!-- POSITION slider-->
             <controls:PositionSlider
                 Grid.Column="1"
+                x:Name="audioPositionSlider"
                 SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"
-                ThumbDisabled="{Binding AudioPlayerViewModel.AudioPlayerState, Converter={StaticResource AudioPlayerSTateToBooleanConverter}}"/>
+                ThumbEnabled="{Binding AudioPlayerViewModel.AudioPlayerState, Converter={StaticResource AudioPlayerSTateToBooleanConverter}}"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
-                Grid.Column="2"
-                Text="{Binding AudioPlayerViewModel.TimeTotal}"/>
+                Grid.Column="2">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="Text" Value="{Binding AudioPlayerViewModel.TimeTotal}"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ThumbEnabled, ElementName=audioPositionSlider}" Value="False">
+                                <Setter Property="Text" Value="--:--"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
 
         </Grid>
         <!--#endregion-->

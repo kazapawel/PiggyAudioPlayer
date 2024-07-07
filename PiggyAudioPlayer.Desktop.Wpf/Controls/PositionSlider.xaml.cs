@@ -57,13 +57,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 
 
 
-        public bool ThumbDisabled
+        public bool ThumbEnabled
         {
-            get { return (bool)GetValue(ThumbDisabledProperty); }
-            set { SetValue(ThumbDisabledProperty, value); }
+            get { return (bool)GetValue(ThumbEnabledProperty); }
+            set { SetValue(ThumbEnabledProperty, value); }
         }
-        public static readonly DependencyProperty ThumbDisabledProperty =
-            DependencyProperty.Register("ThumbDisabled", typeof(bool), typeof(PositionSlider), new PropertyMetadata(null));
+        public static readonly DependencyProperty ThumbEnabledProperty =
+            DependencyProperty.Register("ThumbEnabled", typeof(bool), typeof(PositionSlider), new PropertyMetadata(null));
 
         /// <summary>
         /// Default constructor.
