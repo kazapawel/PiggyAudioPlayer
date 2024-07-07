@@ -8,7 +8,9 @@ namespace AudioPlayerEngine
     {
         private WaveOutEvent? outputDevice;
         private MediaFoundationReader? audioFileReader; // wave stream
+        private bool stoppedBeforeEnd;
 
+        public event EventHandler AudioHasEndedEvent;
         public string AudioPath { get; set; } = "C:/mos.mp3";
 
         public void PlayAudio()
@@ -21,14 +23,18 @@ namespace AudioPlayerEngine
                 outputDevice.Play();
             else
             {
-                // creates device
-                outputDevice = new WaveOutEvent();
-                outputDevice.PlaybackStopped += OnPlaybackStopped;
-
-                // creates file reader
                 try
                 {
+                    // creates device
+                    outputDevice = new WaveOutEvent
+                    {
+                        DesiredLatency = 150
+                    };
+                    outputDevice.PlaybackStopped += OnPlaybackStopped;
+
+                    // creates file reader
                     audioFileReader = new MediaFoundationReader("C:/mos.mp3");
+
                     //System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 }
                 catch (Exception e)
@@ -50,7 +56,11 @@ namespace AudioPlayerEngine
 
         public void StopAudio()
         {
+            if (outputDevice?.PlaybackState == PlaybackState.Stopped)
+                return;
+
             outputDevice?.Stop();
+            stoppedBeforeEnd = true;
             DisposeDevices();
         }
 
@@ -62,7 +72,7 @@ namespace AudioPlayerEngine
             if (outputDevice is null && audioFileReader is null)
                 return 0;
 
-            return (double)(audioFileReader.Position*100) / audioFileReader.Length;
+            return (double)(audioFileReader.Position * 100) / audioFileReader.Length;
         }
 
         /// <summary>
@@ -93,7 +103,7 @@ namespace AudioPlayerEngine
                 ? audioFileReader.TotalTime
                 : TimeSpan.Zero;
         }
-        
+
         public void SetAudioVolume(double volume)
         {
             if (outputDevice is null)
@@ -104,16 +114,12 @@ namespace AudioPlayerEngine
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
         {
-            //If audio has stopped by reaching it's end - raises an event
-            //if (!StoppedBeforeEnd)
-            //{
-            //    //Disposes all
-            //    DisposeDevices();
+            // if audio has stopped by reaching it's end - raises an event
+            if (!stoppedBeforeEnd)
+                AudioHasEndedEvent?.Invoke(this, null);
+            else
+                stoppedBeforeEnd = false;
 
-            //    AudioHasEndedEvent?.Invoke(this, null);
-            //}
-
-            //StoppedBeforeEnd = false;
             DisposeDevices();
         }
 

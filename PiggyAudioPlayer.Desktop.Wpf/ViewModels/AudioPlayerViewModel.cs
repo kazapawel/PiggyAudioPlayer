@@ -1,5 +1,7 @@
 ﻿using AudioPlayerEngine;
 using PiggyAudioPlayer.Desktop.Wpf.Commands;
+using System.Diagnostics;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 
@@ -84,7 +86,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
-        public AudioPlayer AudioPlayerService { get; set; } = new AudioPlayer();
+        public AudioPlayer AudioPlayerService { get; set; }
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
 
@@ -96,6 +98,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _timer = new DispatcherTimer();
             _timer.Tick += new EventHandler(TimerTick);
             _timer.Interval = new TimeSpan(0, 0, 1);
+
+            AudioPlayerService = new AudioPlayer();
+            AudioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
         }
 
         #region TIMER METHODS
@@ -138,5 +143,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         }
 
         #endregion
+
+        private void OnAudioHasEnded(object sender, EventArgs eventArgs)
+        {
+            AudioPlayerState = AudioPlayerState.Stopped;
+        }
     }
 }
