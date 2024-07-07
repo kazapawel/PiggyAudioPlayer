@@ -1,7 +1,5 @@
 ﻿using AudioPlayerEngine;
 using PiggyAudioPlayer.Desktop.Wpf.Commands;
-using System.Diagnostics;
-using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 

@@ -55,8 +55,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             positionSlider.Value = positionSlider.SliderValue;
         }
 
-
-
+        /// <summary>
+        /// Parent for IsEnabled property.
+        /// </summary>
         public bool ThumbEnabled
         {
             get { return (bool)GetValue(ThumbEnabledProperty); }

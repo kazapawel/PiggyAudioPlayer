@@ -11,9 +11,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            var a = value is AudioPlayerState.Playing || value is AudioPlayerState.Paused;
-            var b = !(value is AudioPlayerState.Stopped);
-            return a;
+            return !(value is AudioPlayerState.Stopped);
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
