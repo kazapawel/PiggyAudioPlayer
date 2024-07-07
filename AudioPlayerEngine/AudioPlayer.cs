@@ -18,7 +18,8 @@ namespace AudioPlayerEngine
             if (String.IsNullOrWhiteSpace(AudioPath))
                 return;
 
-            // unpause audio    // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' 
+            // unpause audio    // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
+
             if (outputDevice?.PlaybackState == PlaybackState.Paused)
                 outputDevice.Play();
             else
@@ -61,6 +62,7 @@ namespace AudioPlayerEngine
 
             outputDevice?.Stop();
             stoppedBeforeEnd = true;
+
             DisposeDevices();
         }
 

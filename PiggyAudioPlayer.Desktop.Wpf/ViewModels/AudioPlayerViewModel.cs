@@ -21,6 +21,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region Private Fields
 
+        internal readonly AudioPlayer _audioPlayerService;
         private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
 
@@ -45,48 +46,27 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         /// Current time of loaded audio content.
         /// </summary>
-        public string TimeCurrent
-        {
-            get
-            {
-                return AudioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
-                //var time = AudioPlayer.GetAudioCurrentTime();
-                //return time != TimeSpan.Zero
-                //    ? time.ToString(@"h\:mm\:ss")
-                //    : "--:--";
-            }
-        }
+        public string TimeCurrent => _audioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
 
         /// <summary>
         /// Total time of loaded audio content.
         /// </summary>
-        public string TimeTotal
-        {
-            get
-            {
-                return AudioPlayerService.GetAudioTotalTime().ToString(@"h\:mm\:ss");
-                //var time = AudioPlayer.GetAudioTotalTime();
-                //return time != TimeSpan.Zero
-                //    ? time.ToString(@"h\:mm\:ss")
-                //    : "--:--";
-            }
-        }
+        public string TimeTotal => _audioPlayerService.GetAudioTotalTime().ToString(@"h\:mm\:ss");
 
         /// <summary>
         /// Audio position relative to audio's length. Represented as "percentage".
         /// </summary>
         public double Position
         {
-            get => AudioPlayerService.GetAudioPosition();
+            get => _audioPlayerService.GetAudioPosition();
             set
             {
-                AudioPlayerService.SetAudioPosition(value);
+                _audioPlayerService.SetAudioPosition(value);
                 OnPropertyChanged(nameof(Position));
                 OnPropertyChanged(nameof(TimeCurrent));
             }
         }
 
-        public AudioPlayer AudioPlayerService { get; set; }
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
 
@@ -99,8 +79,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _timer.Tick += new EventHandler(TimerTick);
             _timer.Interval = new TimeSpan(0, 0, 1);
 
-            AudioPlayerService = new AudioPlayer();
-            AudioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
+            _audioPlayerService = new AudioPlayer();
+            _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
         }
 
         #region TIMER METHODS

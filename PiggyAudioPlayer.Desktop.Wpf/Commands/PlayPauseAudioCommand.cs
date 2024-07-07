@@ -17,13 +17,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
             {
                 _viewModel.AudioPlayerState = AudioPlayerState.Paused;
-                _viewModel.AudioPlayerService.PauseAudio();
+                _viewModel._audioPlayerService.PauseAudio();
                 _viewModel.StopTimer();
             }
             else
             {
                 _viewModel.AudioPlayerState = AudioPlayerState.Playing;
-                _viewModel.AudioPlayerService.PlayAudio();
+                _viewModel._audioPlayerService.PlayAudio();
                 _viewModel.StartTimer();
             }
         }
