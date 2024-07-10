@@ -140,7 +140,8 @@
                     MinWidth="90"
                     VerticalAlignment="Center"
                     IsMoveToPointEnabled="True"
-                    />
+                    Value="{Binding AudioPlayerViewModel.Volume}"/>
+                
                 <!--VOLUME SLIDER-->
                 <!--<local:VolumeSliderControl Grid.Column="6"
                                        x:Name="volumeSliderControl"

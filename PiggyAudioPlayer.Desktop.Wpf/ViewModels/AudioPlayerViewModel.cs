@@ -65,6 +65,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
+        public double Volume
+        {
+            get => _audioPlayerService.GetAudioVolume();
+            set
+            {
+                _audioPlayerService.SetAudioVolume(value);
+                OnPropertyChanged(nameof(Volume));
+            }
+        }
+
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
 
