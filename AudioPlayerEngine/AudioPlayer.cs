@@ -13,7 +13,7 @@ namespace AudioPlayerEngine
 
         public event EventHandler AudioHasEndedEvent;
         public string AudioPath { get; set; } = "C:/mos.mp3";
-        public double Volume { get; set; }
+        private float _volume { get; set; }
 
         public void PlayAudio()
         {
@@ -46,6 +46,7 @@ namespace AudioPlayerEngine
                 }
 
                 outputDevice.Init(audioFileReader);
+                outputDevice.Volume = _volume;
                 outputDevice.Play();
             }
         }
@@ -109,18 +110,18 @@ namespace AudioPlayerEngine
 
         public double GetAudioVolume()
         {
-            if (outputDevice is null)
-                return 0;
-            return Volume;
-            //return (double)(outputDevice.Volume * 100);
+            //if (outputDevice is null)
+            //    return 0;
+            //return Volume;
+            return (double)(outputDevice.Volume * 100);
         }
 
         public void SetAudioVolume(double volume)
         {
-            if (outputDevice is null)
-                return;
+            _volume = (float)(volume / 100);
 
-            //outputDevice.Volume = (float)(volume / 100);
+            if (outputDevice is not null)
+                outputDevice.Volume = _volume;
         }
 
         

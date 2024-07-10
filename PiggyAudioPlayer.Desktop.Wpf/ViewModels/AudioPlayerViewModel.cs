@@ -65,6 +65,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         public double Volume
         {
             get => _audioPlayerService.GetAudioVolume();
