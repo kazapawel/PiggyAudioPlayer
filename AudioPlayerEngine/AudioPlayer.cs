@@ -4,6 +4,7 @@ namespace AudioPlayerEngine
 {
     // This is a service which is going to implement an interface
     // and implement different audio libraries // rename stream to track
+    // Maybe conversion from floats should be done by wpf converters.
     public class AudioPlayer
     {
         private WaveOutEvent? outputDevice;
@@ -12,6 +13,7 @@ namespace AudioPlayerEngine
 
         public event EventHandler AudioHasEndedEvent;
         public string AudioPath { get; set; } = "C:/mos.mp3";
+        public double Volume { get; set; }
 
         public void PlayAudio()
         {
@@ -19,7 +21,6 @@ namespace AudioPlayerEngine
                 return;
 
             // unpause audio    // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
-
             if (outputDevice?.PlaybackState == PlaybackState.Paused)
                 outputDevice.Play();
             else
@@ -34,7 +35,7 @@ namespace AudioPlayerEngine
                     outputDevice.PlaybackStopped += OnPlaybackStopped;
 
                     // creates file reader
-                    audioFileReader = new MediaFoundationReader("C:/mos.mp3");
+                    audioFileReader = new MediaFoundationReader("C:/Do De Te.mp3");
 
                     //System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 }
@@ -106,21 +107,23 @@ namespace AudioPlayerEngine
                 : TimeSpan.Zero;
         }
 
+        public double GetAudioVolume()
+        {
+            if (outputDevice is null)
+                return 0;
+            return Volume;
+            //return (double)(outputDevice.Volume * 100);
+        }
+
         public void SetAudioVolume(double volume)
         {
             if (outputDevice is null)
                 return;
 
-            outputDevice.Volume = (float)(volume / 100);
+            //outputDevice.Volume = (float)(volume / 100);
         }
 
-        public double GetAudioVolume()
-        {
-            if (outputDevice is null)
-                return 0;
-
-            return (double)(outputDevice.Volume * 100);
-        }
+        
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
         {

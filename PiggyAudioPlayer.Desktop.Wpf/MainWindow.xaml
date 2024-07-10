@@ -137,10 +137,13 @@
 
                 <Slider
                     Grid.Column="6"
+                    x:Name="volumeSlider"
                     MinWidth="90"
                     VerticalAlignment="Center"
                     IsMoveToPointEnabled="True"
-                    Value="{Binding AudioPlayerViewModel.Volume}"/>
+                    Value="{Binding AudioPlayerViewModel.Volume, Mode=OneWayToSource}"
+                    MouseMove="OnMouseMove"
+                    PreviewMouseUp="OnPreviewMouseUp"/>
                 
                 <!--VOLUME SLIDER-->
                 <!--<local:VolumeSliderControl Grid.Column="6"
