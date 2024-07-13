@@ -41,6 +41,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
+        public AudioFileViewModel LoadedTrackViewModel { get; set; }
+
         /// <summary>
         /// Current time of loaded audio content.
         /// </summary>
@@ -66,20 +68,31 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         }
 
         /// <summary>
-        /// 
+        /// Audio's volume.
         /// </summary>
         public double Volume
         {
-            get => _audioPlayerService.GetAudioVolume();
-            set
-            {
-                _audioPlayerService.SetAudioVolume(value);
-                OnPropertyChanged(nameof(Volume));
-            }
+            set => _audioPlayerService.SetAudioVolume(value);
         }
+
+        /// <summary>
+        /// Flag that indicates loop state.
+        /// </summary>
+        public bool LoopOn { get; set; }
+
+        /// <summary>
+        /// Flag that indicates random play state.
+        /// </summary>
+        public bool ShuffleOn { get; set; }
+
+        private string _playlistService { get; set; }
+
+        #region Commands
 
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
+
+        #endregion
 
         /// <summary>
         /// Default constructor.
@@ -135,9 +148,19 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         #endregion
 
+        /// <summary>
+        /// Requests next track.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="eventArgs"></param>
         private void OnAudioHasEnded(object sender, EventArgs eventArgs)
         {
             AudioPlayerState = AudioPlayerState.Stopped;
+            var a = ShuffleOn;
+            //if (ShuffleOn)
+            //    _playlistService.RequestRandomTrack();
+
+            
         }
     }
 }

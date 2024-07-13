@@ -77,7 +77,8 @@
                     Grid.Column="0"
                     Width="26"
                     Height="26"
-                    Content="Loop"/>
+                    Content="Loop"
+                    IsChecked="{Binding AudioPlayerViewModel.LoopOn}"/>
                 <!--Style="{StaticResource LoopCheckbox}"
                     IsChecked="{Binding PlaylistVM.LoopOn, Mode=OneWayToSource}"-->
 
@@ -126,12 +127,13 @@
                     Tag="pack://application:,,,/Images/Modern/Transport/nexttrack_modern.png"
                     Command="{Binding PlaylistVM.NextTrackCommand}"-->
 
-                <!-- LOOP BUTTON -->
+                <!-- SHUFFLE BUTTON -->
                 <CheckBox 
                     Grid.Column="5"
                     Width="26"
                     Height="26"
-                    Content="S"/>
+                    Content="S"
+                    IsChecked="{Binding AudioPlayerViewModel.ShuffleOn}"/>
                 <!--Style="{StaticResource ShuffleCheckbox}"
                     IsChecked="{Binding PlaylistVM.ShuffleOn, Mode=OneWayToSource}"-->
 
