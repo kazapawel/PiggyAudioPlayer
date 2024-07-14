@@ -17,9 +17,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 return;
 
-            _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
             _viewModel._audioPlayerService.StopAudio();
             _viewModel.StopTimer();
+            _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
         }
     }
 }

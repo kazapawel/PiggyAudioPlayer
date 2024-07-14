@@ -3,10 +3,8 @@ using NAudio.Wave;
 
 namespace AudioPlayerEngine
 {
-    // Wrapper class around different audio libraries - this is NAudio
-    // rename stream to track
-    // Maybe conversion from floats should be done by wpf converters.
-    public class AudioPlayer
+    // Wrapper class around NAudio.
+    public class AudioPlayerService
     {
         private WaveOutEvent? outputDevice;
         private MediaFoundationReader? audioFileReader; // wave stream
@@ -38,17 +36,18 @@ namespace AudioPlayerEngine
                     // creates file reader
                     audioFileReader = new MediaFoundationReader(AudioPath);
 
-                    //System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
+                    // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
+                    // UnspecifiedError calling waveOutOpen
+
+                    outputDevice.Init(audioFileReader);
+                    outputDevice.Volume = _volume;
+                    outputDevice.Play();
                 }
                 catch (Exception e)
                 {
                     DisposeDevices();
                     return;
                 }
-
-                outputDevice.Init(audioFileReader);
-                outputDevice.Volume = _volume;
-                outputDevice.Play();
             }
         }
 
@@ -109,14 +108,9 @@ namespace AudioPlayerEngine
                 : TimeSpan.Zero;
         }
 
-        public double GetAudioVolume()
-        {
-            //if (outputDevice is null)
-            //    return 0;
-            //return Volume;
-            return (double)(outputDevice.Volume * 100);
-        }
-
+        /// <summary>
+        /// Sets output device volume in range from 0 to 1.
+        /// </summary>
         public void SetAudioVolume(double volume)
         {
             _volume = (float)(volume / 100);
@@ -124,8 +118,6 @@ namespace AudioPlayerEngine
             if (outputDevice is not null)
                 outputDevice.Volume = _volume;
         }
-
-        
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
         {

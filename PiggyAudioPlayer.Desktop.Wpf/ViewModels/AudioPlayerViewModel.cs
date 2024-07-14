@@ -19,32 +19,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region Private Fields
 
-        internal readonly AudioPlayer _audioPlayerService;
+        internal readonly AudioPlayerService _audioPlayerService;
         private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
 
         #endregion
-
-        /// <summary>
-        /// Temporary solution for state.
-        /// </summary>
-        public AudioPlayerState AudioPlayerState 
-        {
-            get => _audioPlayerState;
-            set
-            {
-                if (_audioPlayerState != value)
-                {
-                    _audioPlayerState = value;
-                    OnPropertyChanged(nameof(AudioPlayerState));
-                }
-            }
-        }
+        #region AudioPlayerService
 
         /// <summary>
         /// Current track path.
         /// </summary>
-        public string AudioPath { get; set; } = "C:/Do De Te.mp3";
+        //public string AudioPath { get; set; } = "C:/Do De Te.mp3";
 
         /// <summary>
         /// Current time of loaded audio content.
@@ -78,6 +63,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             set => _audioPlayerService.SetAudioVolume(value);
         }
 
+        #endregion
+        #region AudioPlayerStateAndMode
+
+        /// <summary>
+        /// Temporary solution for state.
+        /// </summary>
+        public AudioPlayerState AudioPlayerState 
+        {
+            get => _audioPlayerState;
+            set
+            {
+                if (_audioPlayerState != value)
+                {
+                    _audioPlayerState = value;
+                    OnPropertyChanged(nameof(AudioPlayerState));
+                }
+            }
+        }
+
         /// <summary>
         /// Flag that indicates loop state.
         /// </summary>
@@ -88,8 +92,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public bool ShuffleOn { get; set; }
 
+        #endregion
+
+        /// <summary>
+        /// Current playlist.
+        /// </summary>
+        public PlaylistViewModel Playlist { get; set; } = new PlaylistViewModel();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public AudioFileViewModel LoadedTrack { get; set; }
+        #region Commands
+
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
+        public ICommand PlayNextTrackCommand => new PlayNextTrackCommand(this);
+        public ICommand PlayPreviousTrackCommand => new PlayPreviousTrackCommand(this);
+
+        #endregion
 
         /// <summary>
         /// Default constructor.
@@ -100,7 +121,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _timer.Tick += new EventHandler(TimerTick);
             _timer.Interval = new TimeSpan(0, 0, 1);
 
-            _audioPlayerService = new AudioPlayer();
+            _audioPlayerService = new AudioPlayerService();
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
         }
 

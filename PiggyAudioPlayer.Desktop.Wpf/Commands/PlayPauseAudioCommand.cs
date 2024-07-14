@@ -17,8 +17,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
         {
             try
             {
+                // play if stopped
+                if(_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
+                {
+                    // check if playlist is null;
+                    _viewModel.LoadedTrack ??= _viewModel.Playlist.GetNextTrack();
+
+                    _viewModel._audioPlayerService.AudioPath = _viewModel.LoadedTrack.Path;
+                    _viewModel._audioPlayerService.PlayAudio(); // throws if no path is set
+
+                    _viewModel.StartTimer();
+                    _viewModel.AudioPlayerState = AudioPlayerState.Playing;
+                }
+
                 // pause audio
-                if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
+                else if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
                 {
                     _viewModel._audioPlayerService.PauseAudio();
                     _viewModel.StopTimer();
@@ -26,33 +39,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 }
 
                 // resume paused
-                else if (_viewModel.AudioPlayerState == AudioPlayerState.Paused)
+                else if(_viewModel.AudioPlayerState == AudioPlayerState.Paused)
                 {
                     _viewModel._audioPlayerService.PlayAudio();
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                 }
-
-                // if audio is stopped
-                else
-                {
-                    if (String.IsNullOrWhiteSpace(_viewModel.AudioPath))
-                        _viewModel.RequestNextTrack();
-
-                    //if (_viewModel.LoadedTrackPath is null)
-                    //    return;
-
-                    _viewModel._audioPlayerService.AudioPath = _viewModel.AudioPath;
-                    _viewModel._audioPlayerService.PlayAudio();
-                    _viewModel.StartTimer();
-                    _viewModel.AudioPlayerState = AudioPlayerState.Playing;
-                }
-
-
             }
             catch(AudioPathNotSetException e)
             {
-
+                // if there is no path set just return
+                return;
             }
             catch (Exception e)
             {

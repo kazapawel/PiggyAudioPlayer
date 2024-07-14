@@ -22,7 +22,7 @@
         /// <summary>
         /// Get's track path.
         /// </summary>
-        public string Path => "C:/mos.mp3";//model.PathOfFile;
+        public string Path { get; set; } = "C:/mos.mp3";
 
         /// <summary>
         /// Gets track's title.

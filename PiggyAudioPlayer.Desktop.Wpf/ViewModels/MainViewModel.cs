@@ -12,10 +12,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         
 
-        /// <summary>
-        /// Current playlist.
-        /// </summary>
-        public PlaylistViewModel Playlist { get; set; }
+        
 
         // TO DO: host and DI
         public MainViewModel()
