@@ -14,21 +14,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
 
         public override void Execute(object parameter)
         {
-            // stops audio
-            //if(_viewModel.AudioPlayerState == AudioPlayerState.Playing)
-            //{
-            //    _viewModel._audioPlayerService.StopAudio();
-            //    _viewModel.StopTimer();
-            //    _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
-            //}
+            //stops audio
+            if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
+            {
+                _viewModel._audioPlayerService.StopAudio();
+                _viewModel.StopTimer();
+                _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
+            }
 
-            //_viewModel.LoadedTrack = Playlist.GetNextTrack();
+            _viewModel.LoadedTrack = _viewModel.Playlist.GetNextTrack();
 
-            //_viewModel._audioPlayerService.AudioPath = _viewModel.AudioPath;
-            //_viewModel._audioPlayerService.PlayAudio();
-
-            //_viewModel.StartTimer();
-            //_viewModel.AudioPlayerState = AudioPlayerState.Playing;
+            _viewModel._audioPlayerService.AudioPath = _viewModel.LoadedTrack.Path;
+            _viewModel._audioPlayerService.PlayAudio();
+            _viewModel.StartTimer();
+            _viewModel.AudioPlayerState = AudioPlayerState.Playing;
         }
     }
 }

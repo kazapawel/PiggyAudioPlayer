@@ -19,6 +19,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region Private Fields
 
+        private AudioFileViewModel _loadedTrack;
         internal readonly AudioPlayerService _audioPlayerService;
         private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
@@ -100,9 +101,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public PlaylistViewModel Playlist { get; set; } = new PlaylistViewModel();
 
         /// <summary>
-        /// 
+        /// Currently loaded audio.
         /// </summary>
-        public AudioFileViewModel LoadedTrack { get; set; }
+        public AudioFileViewModel LoadedTrack
+        {
+            get => _loadedTrack;
+            set
+            {
+                if (_loadedTrack != value)
+                {
+                    _loadedTrack = value;
+                    OnPropertyChanged(nameof(LoadedTrack));
+                }
+            }
+        }
         #region Commands
 
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
@@ -123,6 +135,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _audioPlayerService = new AudioPlayerService();
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
+
+            // delete this
+            LoadedTrack = new AudioFileViewModel { Path = "C:/Do De Te.mp3" };
         }
 
         #region TIMER METHODS
@@ -172,16 +187,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private void OnAudioHasEnded(object sender, EventArgs eventArgs)
         {
             AudioPlayerState = AudioPlayerState.Stopped;
-            var a = ShuffleOn;
-            //if (ShuffleOn)
-            //    _playlistService.RequestRandomTrack();
-
             
-        }
+            LoadedTrack = Playlist.GetNextTrack();
 
-        internal void RequestNextTrack()
-        {
-
+            _audioPlayerService.AudioPath = LoadedTrack.Path;
+            _audioPlayerService.PlayAudio();
+            StartTimer();
+            AudioPlayerState = AudioPlayerState.Playing;
         }
     }
 }

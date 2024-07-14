@@ -135,6 +135,7 @@ namespace AudioPlayerEngine
             if (outputDevice is null && audioFileReader is null)
                 return;
 
+            outputDevice.PlaybackStopped -= OnPlaybackStopped;
             outputDevice?.Dispose();
             outputDevice = null;
             audioFileReader?.Dispose();

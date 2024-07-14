@@ -122,10 +122,10 @@
                     Width="45"
                     Height="45"
                     x:Name="nextTrackButton"
-                    Content="next"/>
+                    Content="next"
+                    Command="{Binding AudioPlayer.PlayNextTrackCommand}"/>
                 <!--Style="{StaticResource ModernImageButton}" 
-                    Tag="pack://application:,,,/Images/Modern/Transport/nexttrack_modern.png"
-                    Command="{Binding PlaylistVM.NextTrackCommand}"-->
+                    Tag="pack://application:,,,/Images/Modern/Transport/nexttrack_modern.png"-->
 
                 <!-- SHUFFLE BUTTON -->
                 <CheckBox 

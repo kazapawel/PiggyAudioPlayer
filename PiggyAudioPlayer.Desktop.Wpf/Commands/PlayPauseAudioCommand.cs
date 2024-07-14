@@ -20,12 +20,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 // play if stopped
                 if(_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
-                    // check if playlist is null;
                     _viewModel.LoadedTrack ??= _viewModel.Playlist.GetNextTrack();
+
+                    // if there is no track from playlist
+                    if (_viewModel.LoadedTrack is null)
+                        return;
 
                     _viewModel._audioPlayerService.AudioPath = _viewModel.LoadedTrack.Path;
                     _viewModel._audioPlayerService.PlayAudio(); // throws if no path is set
-
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                 }
@@ -48,7 +50,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             }
             catch(AudioPathNotSetException e)
             {
-                // if there is no path set just return
+                // if there is no path set just return for now
+                // TO DO: error info for user
                 return;
             }
             catch (Exception e)
