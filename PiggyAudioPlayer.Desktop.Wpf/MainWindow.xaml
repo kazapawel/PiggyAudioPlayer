@@ -13,7 +13,7 @@
         Height="450"
         AllowDrop="True">
     <Window.DataContext>
-        <viewModels:ApplicationViewModel/>
+        <viewModels:MainViewModel/>
     </Window.DataContext>
 
     <Grid>
@@ -148,7 +148,7 @@
                     Value="{Binding AudioPlayerViewModel.Volume, Mode=OneWayToSource}"
                     MouseMove="OnMouseMove"
                     PreviewMouseUp="OnPreviewMouseUp"/>
-                
+
                 <!--VOLUME SLIDER-->
                 <!--<local:VolumeSliderControl Grid.Column="6"
                                        x:Name="volumeSliderControl"
@@ -248,5 +248,60 @@
             
         </ListBox>-->
         <!--#endregion-->
+
+        <!--#region LOADED TRACK INFO -->
+        <StackPanel Grid.Row="3"
+                    DataContext="{Binding AudioPlayerViewModel.LoadedTrack}">
+
+            <!-- AUDIO TRACK Info-->
+            <Border>
+                <Grid >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Title -->
+                    <TextBlock 
+                        Grid.Column="0" 
+                        Text="{Binding LoadedTrack.Title}"/>
+
+                    <!-- Artist -->
+                    <TextBlock 
+                        Grid.Column="1"
+                        Text="{Binding LoadedTrack.Artist}"/>
+
+                    <!-- Album -->
+                    <TextBlock 
+                        Grid.Column="2"
+                        Text="{Binding LoadedTrack.Album}"/>
+
+                </Grid>
+            </Border>
+
+            <!-- AUDIO FILE PROPERTIES Info-->
+            <Border>
+                <Grid >
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="13*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- File properties -->
+                    <TextBlock
+                        Grid.Column="3"
+                        Text="{Binding LoadedTrack.FileProperties}"
+                        Width="500"
+                        TextTrimming="CharacterEllipsis"/>
+
+                </Grid>
+            </Border>
+        </StackPanel>
     </Grid>
 </Window>

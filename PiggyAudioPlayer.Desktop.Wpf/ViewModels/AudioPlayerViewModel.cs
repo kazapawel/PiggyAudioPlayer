@@ -41,7 +41,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
-        public AudioFileViewModel LoadedTrackViewModel { get; set; }
+        /// <summary>
+        /// Current track loaded into player.
+        /// </summary>
+        public AudioFileViewModel LoadedTrack { get; set; }
 
         /// <summary>
         /// Current time of loaded audio content.
@@ -85,14 +88,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public bool ShuffleOn { get; set; }
 
-        private string _playlistService { get; set; }
-
-        #region Commands
-
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
-
-        #endregion
+        public event EventHandler RequestNextTrack
 
         /// <summary>
         /// Default constructor.
@@ -161,6 +159,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             //    _playlistService.RequestRandomTrack();
 
             
+        }
+
+        internal void RequestNextTrack()
+        {
+
         }
     }
 }

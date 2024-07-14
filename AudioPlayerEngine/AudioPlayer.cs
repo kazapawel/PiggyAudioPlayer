@@ -1,24 +1,25 @@
-﻿using NAudio.Wave;
+﻿using AudioPlayerEngine.Exceptions;
+using NAudio.Wave;
 
 namespace AudioPlayerEngine
 {
-    // This is a service which is going to implement an interface
-    // and implement different audio libraries // rename stream to track
+    // Wrapper class around different audio libraries - this is NAudio
+    // rename stream to track
     // Maybe conversion from floats should be done by wpf converters.
     public class AudioPlayer
     {
         private WaveOutEvent? outputDevice;
         private MediaFoundationReader? audioFileReader; // wave stream
         private bool stoppedBeforeEnd;
+        private float _volume;
 
         public event EventHandler AudioHasEndedEvent;
         public string AudioPath { get; set; } = "C:/mos.mp3";
-        private float _volume { get; set; }
 
         public void PlayAudio()
         {
             if (String.IsNullOrWhiteSpace(AudioPath))
-                return;
+                throw new AudioPathNotSetException();
 
             // unpause audio    // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
             if (outputDevice?.PlaybackState == PlaybackState.Paused)
@@ -35,7 +36,7 @@ namespace AudioPlayerEngine
                     outputDevice.PlaybackStopped += OnPlaybackStopped;
 
                     // creates file reader
-                    audioFileReader = new MediaFoundationReader("C:/Do De Te.mp3");
+                    audioFileReader = new MediaFoundationReader(AudioPath);
 
                     //System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 }
