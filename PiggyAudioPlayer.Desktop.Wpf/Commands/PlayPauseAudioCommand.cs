@@ -1,4 +1,5 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
+﻿using AudioPlayerEngine.Exceptions;
+using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands
@@ -14,36 +15,50 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
 
         public override void Execute(object parameter)
         {
-            // PK: TO DO: try catch and display errors
-
-            if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
+            try
             {
-                _viewModel.AudioPlayerState = AudioPlayerState.Paused;
-                _viewModel._audioPlayerService.PauseAudio();
-                _viewModel.StopTimer();
-            }
+                // pause audio
+                if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
+                {
+                    _viewModel._audioPlayerService.PauseAudio();
+                    _viewModel.StopTimer();
+                    _viewModel.AudioPlayerState = AudioPlayerState.Paused;
+                }
 
-            else if(_viewModel.AudioPlayerState == AudioPlayerState.Paused)
+                // resume paused
+                else if (_viewModel.AudioPlayerState == AudioPlayerState.Paused)
+                {
+                    _viewModel._audioPlayerService.PlayAudio();
+                    _viewModel.StartTimer();
+                    _viewModel.AudioPlayerState = AudioPlayerState.Playing;
+                }
+
+                // if audio is stopped
+                else
+                {
+                    if (String.IsNullOrWhiteSpace(_viewModel.AudioPath))
+                        _viewModel.RequestNextTrack();
+
+                    //if (_viewModel.LoadedTrackPath is null)
+                    //    return;
+
+                    _viewModel._audioPlayerService.AudioPath = _viewModel.AudioPath;
+                    _viewModel._audioPlayerService.PlayAudio();
+                    _viewModel.StartTimer();
+                    _viewModel.AudioPlayerState = AudioPlayerState.Playing;
+                }
+
+
+            }
+            catch(AudioPathNotSetException e)
             {
-                _viewModel.AudioPlayerState = AudioPlayerState.Playing;
-                _viewModel._audioPlayerService.PlayAudio();
-                _viewModel.StartTimer();
-            }
 
-            else
+            }
+            catch (Exception e)
             {
-                if (_viewModel.LoadedTrack is null)
-                    _viewModel.RequestNextTrack();
-
-                if (_viewModel.LoadedTrack is null)
-                    return;
-
-                _viewModel.AudioPlayerState = AudioPlayerState.Playing;
-                _viewModel._audioPlayerService.AudioPath = "C:/Do De Te.mp3";
-                _viewModel._audioPlayerService.PlayAudio();
-                _viewModel.StartTimer();
-            }
-        }
+                // TO DO: implement
+                throw;
+            };
         }
     }
 }

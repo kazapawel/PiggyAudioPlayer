@@ -42,9 +42,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         }
 
         /// <summary>
-        /// Current track loaded into player.
+        /// Current track path.
         /// </summary>
-        public AudioFileViewModel LoadedTrack { get; set; }
+        public string AudioPath { get; set; } = "C:/Do De Te.mp3";
 
         /// <summary>
         /// Current time of loaded audio content.
@@ -90,7 +90,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
-        public event EventHandler RequestNextTrack
 
         /// <summary>
         /// Default constructor.
@@ -149,8 +148,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         /// Requests next track.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="eventArgs"></param>
         private void OnAudioHasEnded(object sender, EventArgs eventArgs)
         {
             AudioPlayerState = AudioPlayerState.Stopped;

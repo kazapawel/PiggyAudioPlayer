@@ -14,7 +14,7 @@ namespace AudioPlayerEngine
         private float _volume;
 
         public event EventHandler AudioHasEndedEvent;
-        public string AudioPath { get; set; } = "C:/mos.mp3";
+        public string AudioPath { get; set; }
 
         public void PlayAudio()
         {
@@ -147,6 +147,7 @@ namespace AudioPlayerEngine
             outputDevice = null;
             audioFileReader?.Dispose();
             audioFileReader = null;
+            AudioPath = string.Empty; // reset audio path every time
         }
     }
 }

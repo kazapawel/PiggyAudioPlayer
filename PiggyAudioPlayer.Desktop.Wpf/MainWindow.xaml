@@ -78,7 +78,7 @@
                     Width="26"
                     Height="26"
                     Content="Loop"
-                    IsChecked="{Binding AudioPlayerViewModel.LoopOn}"/>
+                    IsChecked="{Binding AudioPlayer.LoopOn}"/>
                 <!--Style="{StaticResource LoopCheckbox}"
                     IsChecked="{Binding PlaylistVM.LoopOn, Mode=OneWayToSource}"-->
 
@@ -99,7 +99,7 @@
                     Height="45"
                     x:Name="playButton"
                     Content="PLAY"
-                    Command="{Binding AudioPlayerViewModel.PlayPauseAudioCommand}"/>
+                    Command="{Binding AudioPlayer.PlayPauseAudioCommand}"/>
                 <!--Style="{StaticResource ModernImageButton}"
                     Tag="{Binding AudioPlayerVM.IsPlaying, Converter={StaticResource BoolToImageConverter }, Mode=OneWay}"
                     Command="{Binding AudioPlayerVM.PlayPauseAudioCommand}"-->
@@ -111,7 +111,7 @@
                     Height="45"
                     x:Name="stopButton"
                     Content="STOP"
-                    Command="{Binding AudioPlayerViewModel.StopAudioCommand}"/>
+                    Command="{Binding AudioPlayer.StopAudioCommand}"/>
                 <!--Style="{StaticResource ModernImageButton}" 
                     Tag="pack://application:,,,/Images/Modern/Transport/stop_modern.png"
                     Command="{Binding AudioPlayerVM.StopAudioCommand}"-->
@@ -133,7 +133,7 @@
                     Width="26"
                     Height="26"
                     Content="S"
-                    IsChecked="{Binding AudioPlayerViewModel.ShuffleOn}"/>
+                    IsChecked="{Binding AudioPlayer.ShuffleOn}"/>
                 <!--Style="{StaticResource ShuffleCheckbox}"
                     IsChecked="{Binding PlaylistVM.ShuffleOn, Mode=OneWayToSource}"-->
 
@@ -145,7 +145,7 @@
                     IsMoveToPointEnabled="True"
                     Minimum="0"
                     Maximum="100"
-                    Value="{Binding AudioPlayerViewModel.Volume, Mode=OneWayToSource}"
+                    Value="{Binding AudioPlayer.Volume, Mode=OneWayToSource}"
                     MouseMove="OnMouseMove"
                     PreviewMouseUp="OnPreviewMouseUp"/>
 
@@ -205,7 +205,7 @@
                 Grid.Column="0">
                 <TextBlock.Style>
                     <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Text" Value="{Binding AudioPlayerViewModel.TimeCurrent}"/>
+                        <Setter Property="Text" Value="{Binding AudioPlayer.TimeCurrent}"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding ThumbEnabled, ElementName=audioPositionSlider}" Value="False">
                                 <Setter Property="Text" Value="--:--"/>
@@ -219,15 +219,15 @@
             <controls:PositionSlider
                 Grid.Column="1"
                 x:Name="audioPositionSlider"
-                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"
-                ThumbEnabled="{Binding AudioPlayerViewModel.AudioPlayerState, Converter={StaticResource AudioPlayerSTateToBooleanConverter}}"/>
+                SliderValue="{Binding AudioPlayer.Position, Mode=TwoWay}"
+                ThumbEnabled="{Binding AudioPlayer.AudioPlayerState, Converter={StaticResource AudioPlayerSTateToBooleanConverter}}"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
                 Grid.Column="2">
                 <TextBlock.Style>
                     <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Text" Value="{Binding AudioPlayerViewModel.TimeTotal}"/>
+                        <Setter Property="Text" Value="{Binding AudioPlayer.TimeTotal}"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding ThumbEnabled, ElementName=audioPositionSlider}" Value="False">
                                 <Setter Property="Text" Value="--:--"/>
@@ -250,10 +250,10 @@
         <!--#endregion-->
 
         <!--#region LOADED TRACK INFO -->
-        <StackPanel Grid.Row="3"
-                    DataContext="{Binding AudioPlayerViewModel.LoadedTrack}">
+        <!--<StackPanel Grid.Row="3"
+                    DataContext="{Binding AudioPlayer.LoadedTrack}">
 
-            <!-- AUDIO TRACK Info-->
+            --><!-- AUDIO TRACK Info--><!--
             <Border>
                 <Grid >
                     <Grid.ColumnDefinitions>
@@ -263,17 +263,17 @@
                         <ColumnDefinition Width="auto"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- Title -->
+                    --><!-- Title --><!--
                     <TextBlock 
                         Grid.Column="0" 
                         Text="{Binding LoadedTrack.Title}"/>
 
-                    <!-- Artist -->
+                    --><!-- Artist --><!--
                     <TextBlock 
                         Grid.Column="1"
                         Text="{Binding LoadedTrack.Artist}"/>
 
-                    <!-- Album -->
+                    --><!-- Album --><!--
                     <TextBlock 
                         Grid.Column="2"
                         Text="{Binding LoadedTrack.Album}"/>
@@ -281,7 +281,7 @@
                 </Grid>
             </Border>
 
-            <!-- AUDIO FILE PROPERTIES Info-->
+            --><!-- AUDIO FILE PROPERTIES Info--><!--
             <Border>
                 <Grid >
                     <Grid.ColumnDefinitions>
@@ -293,7 +293,7 @@
                         <ColumnDefinition Width="3*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- File properties -->
+                    --><!-- File properties --><!--
                     <TextBlock
                         Grid.Column="3"
                         Text="{Binding LoadedTrack.FileProperties}"
@@ -302,6 +302,6 @@
 
                 </Grid>
             </Border>
-        </StackPanel>
+        </StackPanel>-->
     </Grid>
 </Window>
