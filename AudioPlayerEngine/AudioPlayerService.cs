@@ -62,8 +62,8 @@ namespace AudioPlayerEngine
             if (outputDevice?.PlaybackState == PlaybackState.Stopped)
                 return;
 
-            outputDevice?.Stop();
             stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
+            outputDevice?.Stop();
 
             DisposeDevices();
         }
@@ -123,11 +123,12 @@ namespace AudioPlayerEngine
         {
             // if audio stream reached it's end - raises an event
             if (!stoppedBeforeEnd)
+            {
+                DisposeDevices();
                 AudioHasEndedEvent?.Invoke(this, null);
+            }
             else
                 stoppedBeforeEnd = false;
-
-            DisposeDevices();
         }
 
         private void DisposeDevices()
