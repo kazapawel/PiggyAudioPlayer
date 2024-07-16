@@ -15,7 +15,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
         public override void Execute(object parameter)
         {
             // stops audio
-            if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
+            if (_viewModel.AudioPlayerState != AudioPlayerState.Stopped)
             {
                 _viewModel._audioPlayerService.StopAudio();
                 _viewModel.StopTimer();

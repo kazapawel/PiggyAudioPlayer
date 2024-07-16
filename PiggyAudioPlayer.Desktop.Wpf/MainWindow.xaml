@@ -87,7 +87,8 @@
                     Grid.Column="1"
                     Height="45"
                     Width="45"
-                    Content="prev"/>
+                    Content="prev"
+                    Command="{Binding AudioPlayer.PlayPreviousTrackCommand}"/>
                 <!--Tag="pack://application:,,,/Images/Modern/Transport/previoustrack_modern.png"                   
                     Style="{StaticResource ModernImageButton}" 
                     Command="{Binding PlaylistVM.PreviousTrackCommand}"-->

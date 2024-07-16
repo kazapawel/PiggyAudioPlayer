@@ -1,9 +1,9 @@
 ﻿namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     /// <summary>
-    /// View model class for audio file 
+    /// View model class for audio file in playlist. 
     /// </summary>
-    public class AudioFileViewModel : ViewModelBase
+    public class PlaylistItemViewModel : ViewModelBase
     {
         #region PRIVATE MEMBERS
 
@@ -68,7 +68,7 @@
         /// <summary>
         /// Constructor which creates new AudioFile model based on path.
         /// </summary>
-        public AudioFileViewModel()
+        public PlaylistItemViewModel()
         {
             //model = new AudioFile(path);
         }

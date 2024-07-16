@@ -4,21 +4,35 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistViewModel : ViewModelBase
     {
-        public ObservableCollection<AudioFileViewModel> Playlist { get; set; }
+        public ObservableCollection<PlaylistItemViewModel> Playlist { get; set; }
 
         public PlaylistViewModel()
         {
-             
+
         }
 
-        public AudioFileViewModel GetNextTrack()
+        public PlaylistItemViewModel GetNextTrack()
         {
-            return new AudioFileViewModel();
+            return new PlaylistItemViewModel
+            {
+                Path = "C:/mos.mp3",
+            };
         }
 
-        public AudioFileViewModel GetRandonTrack()
+        public PlaylistItemViewModel GetPreviousTrack()
         {
-            return new AudioFileViewModel();
+            return new PlaylistItemViewModel
+            {
+                Path = "C:/Do De Te.mp3",
+            };
+        }
+
+        public PlaylistItemViewModel GetRandomTrack()
+        {
+            return new PlaylistItemViewModel
+            {
+                Path = "C:/Blu Mar Ten.mp3",
+            };
         }
     }
 }

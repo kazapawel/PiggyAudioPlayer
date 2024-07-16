@@ -124,6 +124,7 @@ namespace AudioPlayerEngine
             // if audio stream reached it's end - raises an event
             if (!stoppedBeforeEnd)
             {
+                // it is important to dispose before raising an event
                 DisposeDevices();
                 AudioHasEndedEvent?.Invoke(this, null);
             }

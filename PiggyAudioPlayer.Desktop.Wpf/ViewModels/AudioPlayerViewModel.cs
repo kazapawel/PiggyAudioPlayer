@@ -19,7 +19,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region Private Fields
 
-        private AudioFileViewModel _loadedTrack;
+        private PlaylistItemViewModel _loadedTrack;
         internal readonly AudioPlayerService _audioPlayerService;
         private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
@@ -103,7 +103,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         /// Currently loaded audio.
         /// </summary>
-        public AudioFileViewModel LoadedTrack
+        public PlaylistItemViewModel LoadedTrack
         {
             get => _loadedTrack;
             set
@@ -137,7 +137,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
 
             // delete this
-            LoadedTrack = new AudioFileViewModel { Path = "C:/Do De Te.mp3" };
+            LoadedTrack = new PlaylistItemViewModel { Path = "C:/Do De Te.mp3" };
         }
 
         #region TIMER METHODS
@@ -187,8 +187,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private void OnAudioHasEnded(object sender, EventArgs eventArgs)
         {
             AudioPlayerState = AudioPlayerState.Stopped;
-            
-            LoadedTrack = Playlist.GetNextTrack();
+
+            LoadedTrack = ShuffleOn
+                ? Playlist.GetRandomTrack()
+                : Playlist.GetNextTrack();
 
             _audioPlayerService.AudioPath = LoadedTrack.Path;
             _audioPlayerService.PlayAudio();
