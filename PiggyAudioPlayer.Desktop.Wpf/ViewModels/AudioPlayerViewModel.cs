@@ -182,7 +182,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #endregion
 
         /// <summary>
-        /// Requests next track.
+        /// Requests and plays next/random track
         /// </summary>
         private void OnAudioHasEnded(object sender, EventArgs eventArgs)
         {
