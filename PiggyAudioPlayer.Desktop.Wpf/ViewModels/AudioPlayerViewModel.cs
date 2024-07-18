@@ -98,7 +98,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         /// Current playlist.
         /// </summary>
-        public PlaylistViewModel Playlist { get; set; } = new PlaylistViewModel();
+        public PlaylistViewModel PlaylistViewModel { get; set; } = new PlaylistViewModel();
 
         /// <summary>
         /// Currently loaded audio.
@@ -189,8 +189,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             AudioPlayerState = AudioPlayerState.Stopped;
 
             LoadedTrack = ShuffleOn
-                ? Playlist.GetRandomTrack()
-                : Playlist.GetNextTrack();
+                ? PlaylistViewModel.GoRandomTrack()
+                : PlaylistViewModel.GoNextTrack();
 
             _audioPlayerService.AudioPath = LoadedTrack.Path;
             _audioPlayerService.PlayAudio();

@@ -23,8 +23,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             }
 
             _viewModel.LoadedTrack = _viewModel.ShuffleOn
-                ? _viewModel.Playlist.GetRandomTrack()
-                : _viewModel.Playlist.GetNextTrack();
+                ? _viewModel.PlaylistViewModel.GoRandomTrack()
+                : _viewModel.PlaylistViewModel.GoNextTrack();
 
             _viewModel._audioPlayerService.AudioPath = _viewModel.LoadedTrack.Path;
             _viewModel._audioPlayerService.PlayAudio();

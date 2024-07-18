@@ -244,10 +244,10 @@
 
 
         <!--#region  PLAYLIST -->
-        <!--<ListBox
-            Grid.Row="2">
-            
-        </ListBox>-->
+        <controls:Playlist
+            Grid.Row="2"
+            DataContext="{Binding AudioPlayer.PlaylistViewModel}"/>
+
         <!--#endregion-->
 
         <!--#region LOADED TRACK INFO -->
