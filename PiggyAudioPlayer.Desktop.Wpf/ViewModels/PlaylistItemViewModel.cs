@@ -39,10 +39,10 @@
         /// </summary>
         public string Album => "Album";
 
-        ///// <summary>
-        ///// Total time in string format.
-        ///// </summary>
-        //public string TimeTotal => $"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
+        /// <summary>
+        /// Total time in string format.
+        /// </summary>
+        public string TimeTotal => "time-total";//$"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
 
         //public string FileProperties => $"{model.Description} | {(model.AudioChannels > 1 ? "stereo" : "mono")} | {model.AudioSampleRate} Hz | {model.BitsPerSample}";
         public string FileProperties => "MPEG Version 1 Audio, Layer 3 | stereo | 48000 Hz | 160";

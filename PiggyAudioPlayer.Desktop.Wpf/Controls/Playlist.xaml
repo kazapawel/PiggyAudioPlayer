@@ -32,7 +32,7 @@
                 <Style TargetType="ListBoxItem">
 
                     <!-- To not show dotted border -->
-                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    <!--<Setter Property="FocusVisualStyle" Value="{x:Null}"/>-->
 
                     <!-- Events handlers -->
                     <!--<EventSetter Event="MouseMove" Handler="Item_MouseMove"/>
@@ -41,16 +41,16 @@
                     <!--<EventSetter Event="Drop" Handler="Item_Drop"/>-->
 
                     <!-- Template -->
-                    <Setter Property="Template">
+                    <!--<Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                 <local:PlaylistItem/>
                             </ControlTemplate>
                         </Setter.Value>
-                    </Setter>
+                    </Setter>-->
 
                     <!-- Selection style trigger -->
-                    <Style.Triggers>
+                    <!--<Style.Triggers>
 
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Background" Value="#1D556D"/>
@@ -63,7 +63,7 @@
                             <Setter Property="Background" Value="#196E92"/>
                         </MultiTrigger>
 
-                    </Style.Triggers>
+                    </Style.Triggers>-->
                 </Style>
             </ListBox.ItemContainerStyle>
 

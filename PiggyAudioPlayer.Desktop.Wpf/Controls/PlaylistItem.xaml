@@ -6,7 +6,65 @@
              xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-        <TextBlock Text="teeeeest"/>
+
+    <Grid
+        Background="Transparent"
+        AllowDrop="True">
+        <Grid.ColumnDefinitions>
+            <!-- play/pause selection image-->
+            <ColumnDefinition Width="26"/>
+
+            <!-- info display-->
+            <ColumnDefinition Width="*"/>
+
+            <!-- time -->
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+
+
+        <!-- IMAGE -->
+        <Image Grid.Column="0"
+               Width="18"/>
+               <!--Visibility="{Binding Converter={StaticResource BoolToVisibilityConverter}, Path=IsAudioFilePlaying}"               
+               Source="pack://application:,,,/Images/Modern/Playlist/note_modern.png"
+               Style="{StaticResource NoteImageStyle}"-->
+
+        <!-- INFO -->
+        <Grid 
+            Grid.Column="1"
+            HorizontalAlignment="Stretch">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title-->
+            <TextBlock
+                Grid.Row="0"    
+                Margin="2,0,15,0"
+                Text="{Binding Title, Mode=OneTime}"
+                FontSize="16"/>
+                <!--Style="{StaticResource PinkTextblock}"-->
+
+            <!-- Artist-->
+            <TextBlock 
+                Grid.Row="1"
+                HorizontalAlignment="Left"
+                Margin="2,0,15,1"
+                FontSize="12"
+                Text="{Binding Artist, Mode=OneTime}"/>
+                <!--Style="{StaticResource GrayTextblock}"-->
+        </Grid>
+
+        <!-- TIME -->
+        <TextBlock 
+            Grid.Column="2"
+            Text="{Binding TimeTotal, Mode=OneTime}"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Margin="2,0,5,0"
+            FontSize="12"/>
+            <!--Style="{StaticResource WhiteTextblock}"-->
     </Grid>
 </UserControl>
