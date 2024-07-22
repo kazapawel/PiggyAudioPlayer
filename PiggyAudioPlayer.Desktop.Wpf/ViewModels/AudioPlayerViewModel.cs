@@ -15,6 +15,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         Paused = 2,
     }
 
+    // this will probably change to main viewmodel
     public class AudioPlayerViewModel : ViewModelBase
     {
         #region Private Fields

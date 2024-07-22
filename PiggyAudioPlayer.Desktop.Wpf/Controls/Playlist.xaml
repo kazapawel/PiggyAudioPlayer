@@ -23,15 +23,29 @@
             ItemsSource="{Binding Playlist}"                                                
             SelectedItem="{Binding SelectedTrack, Mode=TwoWay}"
             SelectionMode="Extended">
+
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <local:PlaylistItem/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            
+            <!-- for horizontal alligment working correctly in listbox -->
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+
             <!--Style="{StaticResource PlaylistStyle}"
                  AllowDrop="True"
                  FocusVisualStyle="{x:Null}">-->
 
             <!-- Playlist item style -->
-            <ListBox.ItemContainerStyle>
+            <!--<ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
 
-                    <!-- To not show dotted border -->
+                    --><!-- To not show dotted border -->
                     <!--<Setter Property="FocusVisualStyle" Value="{x:Null}"/>-->
 
                     <!-- Events handlers -->
@@ -63,9 +77,9 @@
                             <Setter Property="Background" Value="#196E92"/>
                         </MultiTrigger>
 
-                    </Style.Triggers>-->
+                    </Style.Triggers>--><!--
                 </Style>
-            </ListBox.ItemContainerStyle>
+            </ListBox.ItemContainerStyle>-->
 
             <ListBox.ContextMenu>
                 <ContextMenu>
