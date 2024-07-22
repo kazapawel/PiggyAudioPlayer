@@ -26,8 +26,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 ? _viewModel.PlaylistViewModel.GoRandomTrack()
                 : _viewModel.PlaylistViewModel.GoPreviousTrack();
 
-            _viewModel._audioPlayerService.AudioPath = _viewModel.LoadedTrack.Path;
-            _viewModel._audioPlayerService.PlayAudio();
+            _viewModel._audioPlayerService.PlayAudio(_viewModel.LoadedTrack.Path);
             _viewModel.StartTimer();
             _viewModel.AudioPlayerState = AudioPlayerState.Playing;
         }

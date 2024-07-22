@@ -26,8 +26,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                     if (_viewModel.LoadedTrack is null)
                         return;
 
-                    _viewModel._audioPlayerService.AudioPath = _viewModel.LoadedTrack.Path;
-                    _viewModel._audioPlayerService.PlayAudio(); // throws if no path is set
+                    _viewModel._audioPlayerService.PlayAudio(_viewModel.LoadedTrack.Path); // throws if no path is set
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                 }
@@ -43,7 +42,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 // resume paused
                 else if(_viewModel.AudioPlayerState == AudioPlayerState.Paused)
                 {
-                    _viewModel._audioPlayerService.PlayAudio();
+                    _viewModel._audioPlayerService.ResumeAudio();
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                 }

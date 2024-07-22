@@ -6,57 +6,86 @@ namespace AudioPlayerEngine
     // Wrapper class around NAudio.
     public class AudioPlayerService
     {
+        #region PrivateFields
+
         private WaveOutEvent? outputDevice;
         private MediaFoundationReader? audioFileReader; // wave stream
         private bool stoppedBeforeEnd;
         private float _volume;
 
-        public event EventHandler AudioHasEndedEvent;
-        public string AudioPath { get; set; }
+        #endregion
+        #region PublicProperties
 
-        public void PlayAudio()
+        /// <summary>
+        ///     Triggered when audio stream reaches and end.
+        /// </summary>
+        public event EventHandler AudioHasEndedEvent;
+
+        #endregion
+        #region PublicMethods
+
+        /// <summary>
+        ///     Plays audio located under AudioPath.
+        /// </summary>
+        /// <exception cref="AudioPathNotSetException"></exception>
+        public void PlayAudio(string path)
         {
-            if (String.IsNullOrWhiteSpace(AudioPath))
+            if (String.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
 
-            // unpause audio    // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
-            if (outputDevice?.PlaybackState == PlaybackState.Paused)
-                outputDevice.Play();
-            else
+            // do not play another audio if one is already playing
+            if (outputDevice is not null || audioFileReader is not null)
+                return;
+
+            try
             {
-                try
+                // creates device
+                outputDevice = new WaveOutEvent
                 {
-                    // creates device
-                    outputDevice = new WaveOutEvent
-                    {
-                        DesiredLatency = 150
-                    };
-                    outputDevice.PlaybackStopped += OnPlaybackStopped;
+                    DesiredLatency = 150
+                };
+                outputDevice.PlaybackStopped += OnPlaybackStopped;
 
-                    // creates file reader
-                    audioFileReader = new MediaFoundationReader(AudioPath);
+                // creates file reader
+                audioFileReader = new MediaFoundationReader(path);
 
-                    // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
-                    // UnspecifiedError calling waveOutOpen
+                // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
+                // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
+                // UnspecifiedError calling waveOutOpen
 
-                    outputDevice.Init(audioFileReader);
-                    outputDevice.Volume = _volume;
-                    outputDevice.Play();
-                }
-                catch (Exception e)
-                {
-                    DisposeDevices();
-                    return;
-                }
+                outputDevice.Init(audioFileReader);
+                outputDevice.Volume = _volume;
+                outputDevice.Play();
+            }
+            catch (Exception e)
+            {
+                DisposeDevices();
+                return;
             }
         }
 
+        /// <summary>
+        ///     Pauses currently playing audio.
+        /// </summary>
         public void PauseAudio()
         {
             if (outputDevice?.PlaybackState == PlaybackState.Playing)
                 outputDevice.Pause();
         }
 
+        /// <summary>
+        /// Resumes playback of paused audio.
+        /// </summary>
+        public void ResumeAudio()
+        {
+            // unpause audio    
+            if (outputDevice?.PlaybackState == PlaybackState.Paused)
+                outputDevice.Play();
+        }
+
+        /// <summary>
+        ///     Stops currently playing audio.
+        /// </summary>
         public void StopAudio()
         {
             if (outputDevice?.PlaybackState == PlaybackState.Stopped)
@@ -69,7 +98,7 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        /// Returns stream position as a percentage (ex: 25,98/100)
+        ///     Returns stream position as a percentage (ex: 25,98/100)
         /// </summary>
         public double GetAudioPosition()
         {
@@ -80,7 +109,7 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        /// Sets stream position from 'percentage'.
+        ///     Sets stream position from 'percentage'.
         /// </summary>
         public void SetAudioPosition(double value)
         {
@@ -89,7 +118,7 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        /// Gets current time of stream which is playing.
+        ///     Gets current time of stream which is playing.
         /// </summary>
         public TimeSpan GetAudioCurrentTime()
         {
@@ -99,7 +128,7 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        /// Gets total time of stream which is playing.
+        ///     Gets total time of stream which is playing.
         /// </summary>
         public TimeSpan GetAudioTotalTime()
         {
@@ -109,7 +138,7 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        /// Sets output device volume in range from 0 to 1.
+        ///     Sets output device volume.
         /// </summary>
         public void SetAudioVolume(double volume)
         {
@@ -118,6 +147,9 @@ namespace AudioPlayerEngine
             if (outputDevice is not null)
                 outputDevice.Volume = _volume;
         }
+
+        #endregion
+        #region PrivateMethods
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
         {
@@ -142,7 +174,8 @@ namespace AudioPlayerEngine
             outputDevice = null;
             audioFileReader?.Dispose();
             audioFileReader = null;
-            AudioPath = string.Empty; // reset audio path every time
         }
+
+        #endregion
     }
 }

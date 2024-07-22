@@ -130,10 +130,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public AudioPlayerViewModel()
         {
+            // timer service
             _timer = new DispatcherTimer();
             _timer.Tick += new EventHandler(TimerTick);
             _timer.Interval = new TimeSpan(0, 0, 1);
 
+            // audio player service
             _audioPlayerService = new AudioPlayerService();
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
 
@@ -193,8 +195,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistViewModel.GoRandomTrack()
                 : PlaylistViewModel.GoNextTrack();
 
-            _audioPlayerService.AudioPath = LoadedTrack.Path;
-            _audioPlayerService.PlayAudio();
+            _audioPlayerService.PlayAudio(LoadedTrack.Path);
             StartTimer();
             AudioPlayerState = AudioPlayerState.Playing;
         }
