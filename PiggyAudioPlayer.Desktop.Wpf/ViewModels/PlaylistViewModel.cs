@@ -6,6 +6,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         public ObservableCollection<PlaylistItemViewModel> Playlist { get; set; }
         public PlaylistItemViewModel SelectedItem { get; set; }
+        
+        
 
         public PlaylistViewModel()
         {

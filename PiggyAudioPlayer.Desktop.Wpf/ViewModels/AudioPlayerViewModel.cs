@@ -26,50 +26,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly DispatcherTimer _timer;
 
         #endregion
-        #region AudioPlayerService
+        #region Properties
 
         /// <summary>
-        /// Current track path.
-        /// </summary>
-        //public string AudioPath { get; set; } = "C:/Do De Te.mp3";
-
-        /// <summary>
-        /// Current time of loaded audio content.
-        /// </summary>
-        public string TimeCurrent => _audioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
-
-        /// <summary>
-        /// Total time of loaded audio content.
-        /// </summary>
-        public string TimeTotal => _audioPlayerService.GetAudioTotalTime().ToString(@"h\:mm\:ss");
-
-        /// <summary>
-        /// Audio position relative to audio's length. Represented as "percentage".
-        /// </summary>
-        public double Position
-        {
-            get => _audioPlayerService.GetAudioPosition();
-            set
-            {
-                _audioPlayerService.SetAudioPosition(value);
-                OnPropertyChanged(nameof(Position));
-                OnPropertyChanged(nameof(TimeCurrent));
-            }
-        }
-
-        /// <summary>
-        /// Audio's volume.
-        /// </summary>
-        public double Volume
-        {
-            set => _audioPlayerService.SetAudioVolume(value);
-        }
-
-        #endregion
-        #region AudioPlayerStateAndMode
-
-        /// <summary>
-        /// Temporary solution for state.
+        ///     Audio player's current state.
         /// </summary>
         public AudioPlayerState AudioPlayerState 
         {
@@ -85,19 +45,51 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         }
 
         /// <summary>
-        /// Flag that indicates loop state.
+        ///     Current time of loaded audio content.
+        /// </summary>
+        public string TimeCurrent => _audioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
+
+        /// <summary>
+        ///     Total time of loaded audio content.
+        /// </summary>
+        public string TimeTotal => _audioPlayerService.GetAudioTotalTime().ToString(@"h\:mm\:ss");
+
+        /// <summary>
+        ///     Audio position relative to audio's length. Represented as "percentage".
+        /// </summary>
+        public double Position
+        {
+            get => _audioPlayerService.GetAudioPosition();
+            set
+            {
+                _audioPlayerService.SetAudioPosition(value);
+                OnPropertyChanged(nameof(Position));
+                OnPropertyChanged(nameof(TimeCurrent));
+            }
+        }
+
+        /// <summary>
+        ///     Audio's volume.
+        /// </summary>
+        public double Volume
+        {
+            set => _audioPlayerService.SetAudioVolume(value);
+        }
+
+        /// <summary>
+        ///     Flag that indicates loop state.
         /// </summary>
         public bool LoopOn { get; set; }
 
         /// <summary>
-        /// Flag that indicates random play state.
+        ///     Flag that indicates random play state.
         /// </summary>
         public bool ShuffleOn { get; set; }
 
         #endregion
 
         /// <summary>
-        /// Current playlist.
+        ///     Current playlist.
         /// </summary>
         public PlaylistViewModel PlaylistViewModel { get; set; } = new PlaylistViewModel();
 
@@ -116,6 +108,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 }
             }
         }
+
         #region Commands
 
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
@@ -128,7 +121,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         /// Default constructor.
         /// </summary>
-        public AudioPlayerViewModel()
+        public AudioPlayerViewModel(AudioPlayerService audioPlayerService)
         {
             // timer service
             _timer = new DispatcherTimer();
@@ -138,9 +131,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             // audio player service
             _audioPlayerService = new AudioPlayerService();
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
-
-            // delete this
-            LoadedTrack = new PlaylistItemViewModel { Path = "C:/Do De Te.mp3" };
         }
 
         #region TIMER METHODS
@@ -185,17 +175,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #endregion
 
         /// <summary>
-        /// Requests and plays next/random track
+        ///     Requests and plays next/random track
         /// </summary>
         private void OnAudioHasEnded(object sender, EventArgs eventArgs)
         {
+            StopTimer();
             AudioPlayerState = AudioPlayerState.Stopped;
 
-            LoadedTrack = ShuffleOn
-                ? PlaylistViewModel.GoRandomTrack()
-                : PlaylistViewModel.GoNextTrack();
+            //LoadedTrack = ShuffleOn
+            //    ? PlaylistViewModel.GoRandomTrack()
+            //    : PlaylistViewModel.GoNextTrack();
 
-            _audioPlayerService.PlayAudio(LoadedTrack.Path);
+            //_audioPlayerService.PlayAudio(LoadedTrack.Path);
             StartTimer();
             AudioPlayerState = AudioPlayerState.Playing;
         }

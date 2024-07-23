@@ -14,7 +14,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
 
         public override void Execute(object parameter)
         {
-            // stops audio
+            // stop audio
             if (_viewModel.AudioPlayerState != AudioPlayerState.Stopped)
             {
                 _viewModel._audioPlayerService.StopAudio();
@@ -22,10 +22,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
             }
 
+            // load new audio
             _viewModel.LoadedTrack = _viewModel.ShuffleOn
                 ? _viewModel.PlaylistViewModel.GoRandomTrack()
                 : _viewModel.PlaylistViewModel.GoNextTrack();
 
+            // play audio
             _viewModel._audioPlayerService.PlayAudio(_viewModel.LoadedTrack.Path);
             _viewModel.StartTimer();
             _viewModel.AudioPlayerState = AudioPlayerState.Playing;

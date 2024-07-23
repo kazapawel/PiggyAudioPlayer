@@ -25,7 +25,7 @@ namespace AudioPlayerEngine
         #region PublicMethods
 
         /// <summary>
-        ///     Plays audio located under AudioPath.
+        ///     Plays audio located under audio path.
         /// </summary>
         /// <exception cref="AudioPathNotSetException"></exception>
         public void PlayAudio(string path)

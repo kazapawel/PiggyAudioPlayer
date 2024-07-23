@@ -12,4 +12,8 @@
     <ProjectReference Include="..\AudioPlayerEngine\AudioPlayerEngine.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
+
 </Project>
