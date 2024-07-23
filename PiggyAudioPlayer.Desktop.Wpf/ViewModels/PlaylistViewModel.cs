@@ -16,7 +16,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             [
                 new PlaylistItemViewModel
                 {
-                    Path = "C:/mos.mp3\"",
+                    Path = "C:/mos.mp3",
                 },
                 new PlaylistItemViewModel
                 {
