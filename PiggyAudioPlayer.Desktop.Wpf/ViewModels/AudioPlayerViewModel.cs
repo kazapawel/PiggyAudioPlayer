@@ -95,7 +95,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public PlaylistViewModel PlaylistViewModel { get; set; }
 
         /// <summary>
-        /// Currently loaded audio.
+        ///     Currently loaded audio.
         /// </summary>
         public PlaylistItemViewModel LoadedTrack
         {

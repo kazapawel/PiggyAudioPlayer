@@ -6,21 +6,35 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     public class PlaylistViewModel : ViewModelBase
     {
         private readonly PlaylistRepositoryTest _playlistRepository;
-
+        
+        /// <summary>
+        ///     Currently selected playlist (there will be many tabs with playlists)
+        /// </summary>
         public ObservableCollection<PlaylistItemViewModel> Playlist { get; set; }
-        public PlaylistItemViewModel SelectedItem { get; set; }
-        
-        
 
+        /// <summary>
+        ///     Highlited item in currently selected playlist.
+        /// </summary>
+        public PlaylistItemViewModel CurrentPlaylistSelectedItem { get; set; }
+
+        /// <summary>
+        ///     
+        /// </summary>
+        public PlaylistItemViewModel LoadedItem { get; set; }
+        
+        /// <summary>
+        ///     Default constructor.
+        /// </summary>
         public PlaylistViewModel(PlaylistRepositoryTest playlistRepository)
         {
             _playlistRepository = playlistRepository;
             AddItemsToPlaylist();
         }
 
-        public PlaylistItemViewModel GoNextTrack()
+        public void SetNextTrack()
         {
-            return null;
+            var currentIndex = Playlist.IndexOf(LoadedItem);
+            LoadedItem = Playlist[currentIndex + 1];
         }
 
         public PlaylistItemViewModel GoPreviousTrack()
