@@ -1,57 +1,48 @@
-﻿using System.Collections.ObjectModel;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models;
+using System.Collections.ObjectModel;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistViewModel : ViewModelBase
     {
+        private readonly PlaylistRepositoryTest _playlistRepository;
+
         public ObservableCollection<PlaylistItemViewModel> Playlist { get; set; }
         public PlaylistItemViewModel SelectedItem { get; set; }
         
         
 
-        public PlaylistViewModel()
+        public PlaylistViewModel(PlaylistRepositoryTest playlistRepository)
         {
-            // for now:
-            Playlist =
-            [
-                new PlaylistItemViewModel
-                {
-                    Path = "C:/mos.mp3",
-                },
-                new PlaylistItemViewModel
-                {
-                    Path = "C:/Do De Te.mp3",
-                },
-                new PlaylistItemViewModel
-                {
-                    Path = "C:/Blu Mar Ten.mp3",
-                },
-            ];
+            _playlistRepository = playlistRepository;
+            AddItemsToPlaylist();
         }
 
         public PlaylistItemViewModel GoNextTrack()
         {
-            return new PlaylistItemViewModel
-            {
-                Path = "C:/mos.mp3",
-            };
+            return null;
         }
 
         public PlaylistItemViewModel GoPreviousTrack()
         {
-            return new PlaylistItemViewModel
-            {
-                Path = "C:/Do De Te.mp3",
-            };
+            return null;
         }
 
         public PlaylistItemViewModel GoRandomTrack()
         {
-            return new PlaylistItemViewModel
-            {
-                Path = "C:/Blu Mar Ten.mp3",
-            };
+            return null;
         }
+
+
+        private void AddItemsToPlaylist()
+        {
+            Playlist = new ObservableCollection<PlaylistItemViewModel>();
+            foreach(var item in _playlistRepository.GetAllTracks())
+            {
+                Playlist.Add(new PlaylistItemViewModel(item));
+            }
+        }
+
 
 
         /// <summary>

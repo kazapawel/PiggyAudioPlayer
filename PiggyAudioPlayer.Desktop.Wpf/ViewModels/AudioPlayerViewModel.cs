@@ -1,5 +1,6 @@
 ﻿using AudioPlayerEngine;
 using PiggyAudioPlayer.Desktop.Wpf.Commands;
+using PiggyAudioPlayer.Desktop.Wpf.Models;
 using System.Windows.Input;
 using System.Windows.Threading;
 
@@ -91,7 +92,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Current playlist.
         /// </summary>
-        public PlaylistViewModel PlaylistViewModel { get; set; } = new PlaylistViewModel();
+        public PlaylistViewModel PlaylistViewModel { get; set; }
 
         /// <summary>
         /// Currently loaded audio.
@@ -119,9 +120,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #endregion
 
         /// <summary>
-        /// Default constructor.
+        ///     Default constructor.
         /// </summary>
-        public AudioPlayerViewModel(AudioPlayerService audioPlayerService)
+        public AudioPlayerViewModel()
         {
             // timer service
             _timer = new DispatcherTimer();
@@ -131,6 +132,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             // audio player service
             _audioPlayerService = new AudioPlayerService();
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
+
+            // playlist service
+            var repo = new PlaylistRepositoryTest();
+            PlaylistViewModel = new PlaylistViewModel(repo);
         }
 
         #region TIMER METHODS

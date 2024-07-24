@@ -1,44 +1,27 @@
-﻿namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models;
+
+namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     /// <summary>
-    /// View model class for audio file in playlist. 
+    ///     View model class for audio file in playlist. 
     /// </summary>
     public class PlaylistItemViewModel : ViewModelBase
     {
         #region PRIVATE MEMBERS
 
-        //private AudioFile model;
+        private AudioFileDto model;
         private bool isAudioFilePlaying;
 
         #endregion
 
         #region PUBLIC PROPERTIES
 
-        ///// <summary>
-        ///// Get's track's corruption state.
-        ///// </summary>
-        //public bool IsCorrupted => model.IsCorrupted;
+        public bool IsCorrupted => model.IsCorrupted;
+        public string Title => model.Title ?? model.FileName;
+        public string Artist => model.Artist ?? model.Path;
+        public string Album => model.Album ?? String.Empty;
 
-        /// <summary>
-        /// Get's track path.
-        /// </summary>
-        public string Path { get; set; } = "C:/mos.mp3";
-
-        /// <summary>
-        /// Gets track's title.
-        /// </summary>
-        public string Title => "Track title";//=> model.Title;
-
-        /// <summary>
-        /// Gets track's artist.
-        /// </summary>
-        public string Artist => "Artist";// => model.Artist;
-
-        /// <summary>
-        /// Gets album that track is from.
-        /// </summary>
-        public string Album => "Album";
-
+        public string Path => model.Path;
         /// <summary>
         /// Total time in string format.
         /// </summary>
@@ -66,11 +49,11 @@
         #endregion
 
         /// <summary>
-        /// Constructor which creates new AudioFile model based on path.
+        ///     Default constructor.
         /// </summary>
-        public PlaylistItemViewModel()
+        public PlaylistItemViewModel(AudioFileDto audioFileDto)
         {
-            //model = new AudioFile(path);
+            model = audioFileDto;
         }
 
     }

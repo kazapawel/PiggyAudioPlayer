@@ -2,7 +2,7 @@
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Models
 {
-    public class tesPlaylistRepository
+    public class PlaylistRepositoryTest
     {
         public IEnumerable<AudioFileDto> GetAllTracks()
         {
@@ -38,15 +38,30 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models
                 path: item.Value,
                 fileName: fileName,
                 isCorrupted: isCorrupted,
-                title: tags != null ? tags.Tag.Title : fileName,
-                artist: tags != null ? tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : string.Empty : exceptionName,
-                album: tags != null ? tags.Tag.Album : string.Empty,
+                title: tags?.Tag.Title,
+                artist: tags?.Tag.Performers.Length > 0 ? tags?.Tag.Performers[0] : null,
+                album: tags?.Tag.Album,
                 duration: tags != null ? tags.Properties.Duration : TimeSpan.Zero,
-                description: tags != null ? tags.Properties.Description : errorMessage,
+                description: tags?.Properties.Description,
                 audioChannels: tags != null ? tags.Properties.AudioChannels : 0,
                 audioSampleRate: tags != null ? tags.Properties.AudioSampleRate : 0,
                 bitsPerSample: tags != null ? tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample : 0
             );
+
+            //var audioFileDto = new AudioFileDto(
+            //    id: item.Key,
+            //    path: item.Value,
+            //    fileName: fileName,
+            //    isCorrupted: isCorrupted,
+            //    title: tags != null ? tags.Tag.Title : fileName,
+            //    artist: tags != null ? tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : string.Empty : exceptionName,
+            //    album: tags != null ? tags.Tag.Album : string.Empty,
+            //    duration: tags != null ? tags.Properties.Duration : TimeSpan.Zero,
+            //    description: tags != null ? tags.Properties.Description : errorMessage,
+            //    audioChannels: tags != null ? tags.Properties.AudioChannels : 0,
+            //    audioSampleRate: tags != null ? tags.Properties.AudioSampleRate : 0,
+            //    bitsPerSample: tags != null ? tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample : 0
+            //);
 
             return audioFileDto;
         }

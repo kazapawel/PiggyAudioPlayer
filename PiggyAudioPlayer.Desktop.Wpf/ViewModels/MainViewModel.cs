@@ -17,7 +17,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         // TO DO: host and DI
         public MainViewModel()
         {
-            AudioPlayer = new AudioPlayerViewModel(null);
+            AudioPlayer = new AudioPlayerViewModel();
         }
     }
 }
