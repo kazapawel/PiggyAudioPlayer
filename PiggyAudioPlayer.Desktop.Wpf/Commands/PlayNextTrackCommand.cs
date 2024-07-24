@@ -28,6 +28,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             else
                 _viewModel.PlaylistViewModel.SetNextTrack();
 
+            // TO DO: temporary solution
+            if (_viewModel.PlaylistViewModel.LoadedItem is null)
+                return;
+
             // play audio
             _viewModel._audioPlayerService.PlayAudio(_viewModel.PlaylistViewModel.LoadedItem.Path);
             _viewModel.StartTimer();

@@ -34,7 +34,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public void SetNextTrack()
         {
             var currentIndex = Playlist.IndexOf(LoadedItem);
-            LoadedItem = Playlist[currentIndex + 1];
+
+            LoadedItem = currentIndex + 1 < Playlist.Count
+                ? Playlist[currentIndex + 1]
+                : null;
         }
 
         public PlaylistItemViewModel GoPreviousTrack()
