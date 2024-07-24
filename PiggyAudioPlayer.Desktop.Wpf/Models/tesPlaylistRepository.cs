@@ -4,20 +4,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models
 {
     public class tesPlaylistRepository
     {
-        
-        
         public IEnumerable<AudioFileDto> GetAllTracks()
         {
             return GetFromFile().Select(CreateAudioFileDto);
         }
 
-
+        // quick and dirty...
         private AudioFileDto CreateAudioFileDto(KeyValuePair<int, string> item)
         {
-            string errorMessage;
-            string exceptionName;
-            bool IsCorrupted;
-            File tags;
+            string errorMessage = null;
+            string exceptionName = null;
+            var isCorrupted = false;
+            File tags = null;
+
+            var fileName = System.IO.Path.GetFileName(item.Value);
 
             // creates TagLib instance
             try
@@ -26,26 +26,30 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models
             }
             catch (Exception e)
             {
-                // for user to be able to see info about file corruption
+                // info about file corruption
                 errorMessage = e.Message;
                 exceptionName = e.GetType().FullName;
-                IsCorrupted = true;
+                isCorrupted = true;
             }
 
-            var audioFileDto = new AudioFileDto
-            {
-                Id = item.Key,
-                Title = tags is null ? Name : tags.Tag.Title ?? Name;
-                Artist = tags is null ? exceptionName : tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : string.Empty;
-                Album = tags is null ? string.Empty : tags.Tag.Album;
-                Duration = tags is null ? new TimeSpan(0) : tags.Properties.Duration;
-                Description = tags is null ? errorMessage : tags.Properties.Description;
-                AudioChannels = tags is null ? 0 : tags.Properties.AudioChannels;
-                AudioSampleRate = tags is null ? 0 : tags.Properties.AudioSampleRate;
-                BitsPerSample = tags is null ? 0 : tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample;
-            }
+            // TO DO: not like this...
+            var audioFileDto = new AudioFileDto(
+                id: item.Key,
+                path: item.Value,
+                fileName: fileName,
+                isCorrupted: isCorrupted,
+                title: tags != null ? tags.Tag.Title : fileName,
+                artist: tags != null ? tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : string.Empty : exceptionName,
+                album: tags != null ? tags.Tag.Album : string.Empty,
+                duration: tags != null ? tags.Properties.Duration : TimeSpan.Zero,
+                description: tags != null ? tags.Properties.Description : errorMessage,
+                audioChannels: tags != null ? tags.Properties.AudioChannels : 0,
+                audioSampleRate: tags != null ? tags.Properties.AudioSampleRate : 0,
+                bitsPerSample: tags != null ? tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample : 0
+            );
+
+            return audioFileDto;
         }
-
 
         private Dictionary<int, string> GetFromFile()
         {

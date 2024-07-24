@@ -45,6 +45,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         }
 
         /// <summary>
+        ///     Flag that indicates loop state.
+        /// </summary>
+        public bool LoopOn { get; set; }
+
+        /// <summary>
+        ///     Flag that indicates random play state.
+        /// </summary>
+        public bool ShuffleOn { get; set; }
+
+        /// <summary>
         ///     Current time of loaded audio content.
         /// </summary>
         public string TimeCurrent => _audioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
@@ -75,16 +85,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             set => _audioPlayerService.SetAudioVolume(value);
         }
-
-        /// <summary>
-        ///     Flag that indicates loop state.
-        /// </summary>
-        public bool LoopOn { get; set; }
-
-        /// <summary>
-        ///     Flag that indicates random play state.
-        /// </summary>
-        public bool ShuffleOn { get; set; }
 
         #endregion
 

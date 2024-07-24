@@ -1,101 +1,88 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TagLib;
-
-namespace PiggyAudioPlayer.Desktop.Wpf.Models
+﻿namespace PiggyAudioPlayer.Desktop.Wpf.Models
 {
     public class AudioFileDto
     {
-
-        #region PRIVATE MEMBERS
-
-        private string errorMessage;
-        private string exceptionName;
-
-        #endregion
-
         #region PUBLIC PROPERTIES
 
+        /// <summary>
+        ///     Unique identifier.
+        /// </summary>
         public int Id { get; }
 
         /// <summary>
-        /// True if file is corrupted or is not a audio file or not supported by player.
+        ///     Audio file's path.
+        /// </summary>
+        public string Path { get; }
+
+        /// <summary>
+        ///     Audio file's name ex: audiofile.wav
+        /// </summary>
+        public string FileName { get; }
+
+        /// <summary>
+        ///     True if file is corrupted or is not an audio file or is not supported by player.
         /// </summary>
         public bool IsCorrupted { get; set; }
 
         /// <summary>
-        /// Gets audio file's path.
+        ///     Audio's title. If title is not set gets file's name.
         /// </summary>
-        public string PathOfFile { get; }
+        public string Title { get; set; }
 
         /// <summary>
-        /// Gets audio file's name ex: audiofile.wav
+        ///     Audio's artist.
         /// </summary>
-        public string Name { get; private set; }
+        public string Artist { get; set; }
 
         /// <summary>
-        /// Gets audio file's title. If title is not set gets file's name.
+        ///     Audio's album title.
         /// </summary>
-        public string Title { get; private set; }
+        public string Album { get; set; }
 
         /// <summary>
-        /// Gets first artist from performers list or description it there are no performers.
+        ///     Audio file's duration time.
         /// </summary>
-        public string Artist { get; private set; }
+        public TimeSpan Duration { get; set; }
 
-        /// <summary>
-        /// Gets audio's file album title.
-        /// </summary>
-        public string Album { get; private set; }
-
-        /// <summary>
-        /// Gets audio file's duration time.
-        /// </summary>
-        public TimeSpan Duration { get; private set; }
-
-        public string Description { get; private set; }
-        public int AudioChannels { get; private set; }
-        public int AudioSampleRate { get; private set; }
-        public int BitsPerSample { get; private set; }
+        public string Description { get; set; }
+        public int AudioChannels { get; set; }
+        public int AudioSampleRate { get; set; }
+        public int BitsPerSample { get; set; }
 
         #endregion
 
         #region CONSTRUCTORS
 
         /// <summary>
-        /// Default constructor.
+        ///     Default constructor.
         /// </summary>
-        /// <param name="path"></param>
-        public AudioFile(string path)
+        public AudioFileDto(
+            int id,
+            string path,
+            string fileName,
+            bool isCorrupted,
+            string title,
+            string artist,
+            string album,
+            TimeSpan duration,
+            string description,
+            int audioChannels,
+            int audioSampleRate,
+            int bitsPerSample
+        )
         {
-            PathOfFile = path;
-            Name = System.IO.Path.GetFileName(path);
-
-            // Creates TagLib instance
-            File tags = null;
-            try
-            {
-                tags = File.Create(PathOfFile);
-            }
-            catch (Exception e)
-            {
-                // For user to be able to see info about file corruption
-                errorMessage = e.Message;
-                exceptionName = e.GetType().FullName;
-                IsCorrupted = true;
-            }
-
-            Title = tags is null ? Name : tags.Tag.Title ?? Name;
-            Artist = tags is null ? exceptionName : tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : string.Empty;
-            Album = tags is null ? string.Empty : tags.Tag.Album;
-            Duration = tags is null ? new TimeSpan(0) : tags.Properties.Duration;
-            Description = tags is null ? errorMessage : tags.Properties.Description;
-            AudioChannels = tags is null ? 0 : tags.Properties.AudioChannels;
-            AudioSampleRate = tags is null ? 0 : tags.Properties.AudioSampleRate;
-            BitsPerSample = tags is null ? 0 : tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample;
+            Id = id;
+            Path = path;
+            FileName = fileName;
+            IsCorrupted = isCorrupted;
+            Title = title;
+            Artist = artist;
+            Album = album;
+            Duration = duration;
+            Description = description;
+            AudioChannels = audioChannels;
+            AudioSampleRate = audioSampleRate;
+            BitsPerSample = bitsPerSample;
         }
 
         #endregion
