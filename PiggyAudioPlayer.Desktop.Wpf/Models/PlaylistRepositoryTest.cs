@@ -32,6 +32,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models
                 isCorrupted = true;
             }
 
+            // TO DO: throw IsCorruptedException with error message and then add them to viewmodel
             // TO DO: not like this...
             var audioFileDto = new AudioFileDto(
                 id: item.Key,
@@ -45,7 +46,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models
                 description: tags?.Properties.Description,
                 audioChannels: tags != null ? tags.Properties.AudioChannels : 0,
                 audioSampleRate: tags != null ? tags.Properties.AudioSampleRate : 0,
-                bitsPerSample: tags != null ? tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample : 0
+                bitsPerSample: tags != null ? tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample : 0,
+                errorMessage: errorMessage,
+                exceptionName: exceptionName
             );
 
             //var audioFileDto = new AudioFileDto(

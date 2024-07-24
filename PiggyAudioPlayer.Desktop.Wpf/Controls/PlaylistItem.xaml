@@ -58,6 +58,7 @@
             Grid.Column="2"
             Background="Pink"
             HorizontalAlignment="Right"
+            VerticalAlignment="Top"
             Text="{Binding TimeTotal, Mode=OneTime}"
             FontSize="12"/>
     </Grid>

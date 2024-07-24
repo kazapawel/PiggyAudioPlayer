@@ -17,18 +17,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region PUBLIC PROPERTIES
 
         public bool IsCorrupted => model.IsCorrupted;
-        public string Title => model.Title ?? model.FileName;
-        public string Artist => model.Artist ?? model.Path;
+        public string Title => model.IsCorrupted ? model.FileName : model.Title ?? model.FileName;
+        public string Artist => model.IsCorrupted ? model.ExceptionName : model.Artist ?? model.Path;
         public string Album => model.Album ?? String.Empty;
-
         public string Path => model.Path;
-        /// <summary>
-        /// Total time in string format.
-        /// </summary>
-        public string TimeTotal => "time-total";//$"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
-
-        //public string FileProperties => $"{model.Description} | {(model.AudioChannels > 1 ? "stereo" : "mono")} | {model.AudioSampleRate} Hz | {model.BitsPerSample}";
-        public string FileProperties => "MPEG Version 1 Audio, Layer 3 | stereo | 48000 Hz | 160";
+        public string TimeTotal => $"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
+        public string FileProperties => model.IsCorrupted ? model.ErrorMessage : $"{model.Description} | {(model.AudioChannels > 1 ? "stereo" : "mono")} | {model.AudioSampleRate} Hz | {model.BitsPerSample}";
 
         ///// <summary>
         ///// Flag for icon display
