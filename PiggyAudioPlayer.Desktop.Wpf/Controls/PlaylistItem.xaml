@@ -29,6 +29,9 @@
             Grid.Column="0"
             Width="18"
             Text="P"
+            Background="LightGreen"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
             Visibility="{Binding IsPlaying, Converter={StaticResource VisibleIfTrueConverter}}"/>
         <!--<Image Grid.Column="0"
                Width="18"/>-->

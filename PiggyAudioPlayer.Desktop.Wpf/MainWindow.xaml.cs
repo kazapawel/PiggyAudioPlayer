@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Controls;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -16,7 +17,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf
         }
 
         /// <summary>
-        /// Sets volume slider value based on mouse/track position.
+        ///     Sets volume slider value based on mouse/track position.
         /// </summary>
         private void OnMouseMove(object sender, System.Windows.Input.MouseEventArgs e)
         {
@@ -36,7 +37,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf
         }
 
         /// <summary>
-        /// Gets child slider value and assigns it to SliderValue.
+        ///     Gets child slider value and assigns it to SliderValue.
         /// </summary>
         private void OnPreviewMouseUp(object sender, MouseButtonEventArgs e)
         {
@@ -44,6 +45,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf
                 return;
 
             (sender as Slider).ReleaseMouseCapture();
+        }
+
+        private void ListBoxItem_PreviewMouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            var b = 2;
         }
     }
 }

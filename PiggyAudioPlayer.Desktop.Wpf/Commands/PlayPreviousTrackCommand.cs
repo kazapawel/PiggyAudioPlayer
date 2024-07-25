@@ -23,7 +23,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
             }
 
-            // load new audio
+            // load new track
             if (_viewModel.ShuffleOn)
                 _viewModel.PlaylistViewModel.SetRandomItem();
             else

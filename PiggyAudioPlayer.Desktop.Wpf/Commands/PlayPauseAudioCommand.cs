@@ -20,13 +20,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 // play if stopped
                 if(_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
+                    // load new track if there is none
                     if (_viewModel.PlaylistViewModel.LoadedItem is null)
                         _viewModel.PlaylistViewModel.SetNextItem();
 
                     // TO DO: temporary solution
                     if (_viewModel.PlaylistViewModel.LoadedItem is null)
                         return;
-
 
                     _viewModel.PlaylistViewModel.LoadedItem.IsPlaying = true;
 
