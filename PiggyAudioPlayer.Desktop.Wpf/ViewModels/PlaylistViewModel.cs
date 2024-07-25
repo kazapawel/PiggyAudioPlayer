@@ -31,21 +31,23 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             AddItemsToPlaylist();
         }
 
-        public void SetNextTrack()
+        public void SetNextItem()
         {
-            var currentIndex = Playlist.IndexOf(LoadedItem);
-
-            LoadedItem = currentIndex + 1 < Playlist.Count
-                ? Playlist[currentIndex + 1]
+            var nextIndex = Playlist.IndexOf(LoadedItem) + 1;
+            LoadedItem = nextIndex < Playlist.Count
+                ? Playlist[nextIndex]
                 : null;
         }
 
-        public PlaylistItemViewModel GoPreviousTrack()
+        public void SetPreviousItem()
         {
-            return null;
+            var nextIndex = Playlist.IndexOf(LoadedItem) - 1;
+            LoadedItem = nextIndex >= 0
+                ? Playlist[nextIndex]
+                : null;
         }
 
-        public PlaylistItemViewModel GoRandomTrack()
+        public PlaylistItemViewModel SetRandomItem()
         {
             return null;
         }

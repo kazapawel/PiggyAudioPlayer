@@ -24,9 +24,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
 
             // load new audio
             if (_viewModel.ShuffleOn)
-                _viewModel.PlaylistViewModel.GoRandomTrack();
+                _viewModel.PlaylistViewModel.SetRandomItem();
             else
-                _viewModel.PlaylistViewModel.SetNextTrack();
+                _viewModel.PlaylistViewModel.SetNextItem();
 
             // TO DO: temporary solution
             if (_viewModel.PlaylistViewModel.LoadedItem is null)

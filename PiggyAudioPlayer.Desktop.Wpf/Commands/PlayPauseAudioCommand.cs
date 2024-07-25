@@ -21,7 +21,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 if(_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
                     if (_viewModel.PlaylistViewModel.LoadedItem is null)
-                        _viewModel.PlaylistViewModel.SetNextTrack();
+                        _viewModel.PlaylistViewModel.SetNextItem();
 
                     // TO DO: temporary solution
                     if (_viewModel.PlaylistViewModel.LoadedItem is null)
