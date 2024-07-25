@@ -27,6 +27,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                     if (_viewModel.PlaylistViewModel.LoadedItem is null)
                         return;
 
+
+                    _viewModel.PlaylistViewModel.LoadedItem.IsPlaying = true;
+
+                    // play audio
                     _viewModel._audioPlayerService.PlayAudio(_viewModel.PlaylistViewModel.LoadedItem.Path); // throws if no path is set
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;

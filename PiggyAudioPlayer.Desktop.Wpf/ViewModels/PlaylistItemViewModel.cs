@@ -10,7 +10,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region PRIVATE MEMBERS
 
         private AudioFileDto model;
-        private bool isAudioFilePlaying;
+        private bool isPlaying;
 
         #endregion
 
@@ -24,21 +24,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public string TimeTotal => $"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
         public string FileProperties => model.IsCorrupted ? model.ErrorMessage : $"{model.Description} | {(model.AudioChannels > 1 ? "stereo" : "mono")} | {model.AudioSampleRate} Hz | {model.BitsPerSample}";
 
-        ///// <summary>
-        ///// Flag for icon display
-        ///// </summary>
-        //public bool IsAudioFilePlaying
-        //{
-        //    get => isAudioFilePlaying;
-        //    set
-        //    {
-        //        if (isAudioFilePlaying != value)
-        //        {
-        //            isAudioFilePlaying = value;
-        //            OnPropertyChanged(nameof(IsAudioFilePlaying));
-        //        }
-        //    }
-        //}
+        /// <summary>
+        ///     Flag for icon display.
+        /// </summary>
+        public bool IsPlaying
+        {
+            get => isPlaying;
+            set
+            {
+                if (isPlaying != value)
+                {
+                    isPlaying = value;
+                    OnPropertyChanged(nameof(IsPlaying));
+                }
+            }
+        }
 
         #endregion
 

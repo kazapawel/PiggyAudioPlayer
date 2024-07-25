@@ -17,6 +17,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             // stop audio
             if (_viewModel.AudioPlayerState != AudioPlayerState.Stopped)
             {
+                _viewModel.PlaylistViewModel.LoadedItem.IsPlaying = false;
                 _viewModel._audioPlayerService.StopAudio();
                 _viewModel.StopTimer();
                 _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
@@ -31,6 +32,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             // TO DO: temporary solution
             if (_viewModel.PlaylistViewModel.LoadedItem is null)
                 return;
+
+            _viewModel.PlaylistViewModel.LoadedItem.IsPlaying = true;
 
             // play audio
             _viewModel._audioPlayerService.PlayAudio(_viewModel.PlaylistViewModel.LoadedItem.Path);
