@@ -1,31 +1,46 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Commands;
+using PiggyAudioPlayer.Desktop.Wpf.Models;
 using System.Collections.ObjectModel;
+using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
-    public class PlaylistViewModel : ViewModelBase
+    public class PlaylistManagerViewModel : ViewModelBase
     {
         private readonly PlaylistRepositoryTest _playlistRepository;
         
         /// <summary>
-        ///     Currently selected playlist (there will be many tabs with playlists)
+        ///     Currently selected playlist (there will be many tabs with playlists).
         /// </summary>
-        public ObservableCollection<PlaylistItemViewModel> Playlist { get; set; }
+        public ObservableCollection<PlaylistItemViewModel> CurrentPlaylist { get; set; }
 
         /// <summary>
-        ///     Highlited item in currently selected playlist.
+        ///     Highlighted item in currently selected playlist.
         /// </summary>
         public PlaylistItemViewModel CurrentPlaylistSelectedItem { get; set; }
 
         /// <summary>
-        ///     
+        ///     Item selected from all tracks from all playlists.
         /// </summary>
         public PlaylistItemViewModel LoadedItem { get; set; }
-        
+
+        /// <summary>
+        ///     Flag that indicates loop state.
+        /// </summary>
+        public bool LoopOn { get; set; }
+
+        /// <summary>
+        ///     Flag that indicates random play state.
+        /// </summary>
+        public bool ShuffleOn { get; set; }
+
+        public ICommand GoNextCommand => new GoNextCommand(null);
+        public ICommand GoPreviousCommand => new GoPreviousCommand(null);
+
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public PlaylistViewModel(PlaylistRepositoryTest playlistRepository)
+        public PlaylistManagerViewModel(PlaylistRepositoryTest playlistRepository)
         {
             _playlistRepository = playlistRepository;
             AddItemsToPlaylist();
@@ -33,17 +48,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public void SetNextItem()
         {
-            var nextIndex = Playlist.IndexOf(LoadedItem) + 1;
-            LoadedItem = nextIndex < Playlist.Count
-                ? Playlist[nextIndex]
+            var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
+            LoadedItem = nextIndex < CurrentPlaylist.Count
+                ? CurrentPlaylist[nextIndex]
                 : null;
         }
 
         public void SetPreviousItem()
         {
-            var nextIndex = Playlist.IndexOf(LoadedItem) - 1;
+            var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) - 1;
             LoadedItem = nextIndex >= 0
-                ? Playlist[nextIndex]
+                ? CurrentPlaylist[nextIndex]
                 : null;
         }
 
@@ -55,10 +70,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void AddItemsToPlaylist()
         {
-            Playlist = new ObservableCollection<PlaylistItemViewModel>();
+            CurrentPlaylist = new ObservableCollection<PlaylistItemViewModel>();
             foreach(var item in _playlistRepository.GetAllTracks())
             {
-                Playlist.Add(new PlaylistItemViewModel(item));
+                CurrentPlaylist.Add(new PlaylistItemViewModel(item));
             }
         }
 

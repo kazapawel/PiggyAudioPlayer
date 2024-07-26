@@ -1,6 +1,7 @@
 ﻿using AudioPlayerEngine;
 using PiggyAudioPlayer.Desktop.Wpf.Commands;
-using PiggyAudioPlayer.Desktop.Wpf.Models;
+using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
+using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Windows.Input;
 using System.Windows.Threading;
 
@@ -16,15 +17,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         Paused = 2,
     }
 
-    // this will probably change to main viewmodel
     public class AudioPlayerViewModel : ViewModelBase
     {
         #region Private Fields
 
-        private PlaylistItemViewModel _loadedTrack;
         internal readonly AudioPlayerService _audioPlayerService;
+        private readonly LoadedAudioStore _loadedAudioStore;
         private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
+
+        internal string audioPath;
 
         #endregion
         #region Properties
@@ -44,16 +46,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 }
             }
         }
-
-        /// <summary>
-        ///     Flag that indicates loop state.
-        /// </summary>
-        public bool LoopOn { get; set; }
-
-        /// <summary>
-        ///     Flag that indicates random play state.
-        /// </summary>
-        public bool ShuffleOn { get; set; }
 
         /// <summary>
         ///     Current time of loaded audio content.
@@ -88,54 +80,31 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         }
 
         #endregion
-
-        /// <summary>
-        ///     Current playlist.
-        /// </summary>
-        public PlaylistViewModel PlaylistViewModel { get; set; }
-
-        /// <summary>
-        ///     Currently loaded audio.
-        /// </summary>
-        public PlaylistItemViewModel LoadedTrack
-        {
-            get => _loadedTrack;
-            set
-            {
-                if (_loadedTrack != value)
-                {
-                    _loadedTrack = value;
-                    OnPropertyChanged(nameof(LoadedTrack));
-                }
-            }
-        }
-
         #region Commands
 
         public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
-        public ICommand PlayNextTrackCommand => new PlayNextTrackCommand(this);
-        public ICommand PlayPreviousTrackCommand => new PlayPreviousTrackCommand(this);
 
         #endregion
 
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public AudioPlayerViewModel(AudioPlayerService audioPlayerService)
+        public AudioPlayerViewModel(
+            AudioPlayerService audioPlayerService,
+            LoadedAudioStore loadedAudioStore
+        )
         {
             // timer service
             _timer = new DispatcherTimer();
             _timer.Tick += new EventHandler(TimerTick);
             _timer.Interval = new TimeSpan(0, 0, 1);
 
-            // audio player service
             _audioPlayerService = audioPlayerService;
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
 
-            // playlist service
-            //var repo = new PlaylistRepositoryTest();
-            //PlaylistViewModel = new PlaylistViewModel(repo);
+            _loadedAudioStore = loadedAudioStore;
+            _loadedAudioStore.AudioLoaded += OnAudioLoaded;
         }
 
         #region TIMER METHODS
@@ -180,7 +149,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #endregion
 
         /// <summary>
-        ///     Requests and plays next/random track
+        ///     Plays next track.
         /// </summary>
         private void OnAudioHasEnded(object sender, EventArgs eventArgs)
         {
@@ -192,6 +161,26 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             //    : PlaylistViewModel.GoNextTrack();
 
             //_audioPlayerService.PlayAudio(LoadedTrack.Path);
+            StartTimer();
+            AudioPlayerState = AudioPlayerState.Playing;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        private void OnAudioLoaded(string path)
+        {
+            // stop if audio is playing or paused
+            if (AudioPlayerState != AudioPlayerState.Stopped)
+            {
+                _audioPlayerService.StopAudio();
+                StopTimer();
+                AudioPlayerState = AudioPlayerState.Stopped;
+            }
+
+            // play loeaded audio
+            audioPath = path;
+            _audioPlayerService.PlayAudio(audioPath);
             StartTimer();
             AudioPlayerState = AudioPlayerState.Playing;
         }

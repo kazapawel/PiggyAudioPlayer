@@ -2,7 +2,7 @@
 using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.Commands
+namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 {
     public class PlayPauseAudioCommand : CommandBase
     {
@@ -18,20 +18,22 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             try
             {
                 // play if stopped
-                if(_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
+                if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
-                    // load new track if there is none
-                    if (_viewModel.PlaylistViewModel.LoadedItem is null)
-                        _viewModel.PlaylistViewModel.SetNextItem();
+                    //// load new track if there is none
+                    //if (_viewModel.PlaylistViewModel.LoadedItem is null)
+                    //    _viewModel.PlaylistViewModel.SetNextItem();
 
-                    // TO DO: temporary solution
-                    if (_viewModel.PlaylistViewModel.LoadedItem is null)
-                        return;
+                    //// TO DO: temporary solution
+                    //if (_viewModel.PlaylistViewModel.LoadedItem is null)
+                    //    return;
 
-                    _viewModel.PlaylistViewModel.LoadedItem.IsPlaying = true;
+                    //_viewModel.PlaylistViewModel.LoadedItem.IsPlaying = true;
+
+                    // get parameters: path, volume, device_number
 
                     // play audio
-                    _viewModel._audioPlayerService.PlayAudio(_viewModel.PlaylistViewModel.LoadedItem.Path); // throws if no path is set
+                    _viewModel._audioPlayerService.PlayAudio(_viewModel.audioPath); // throws if no path is set
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                 }
@@ -45,14 +47,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
                 }
 
                 // resume paused
-                else if(_viewModel.AudioPlayerState == AudioPlayerState.Paused)
+                else if (_viewModel.AudioPlayerState == AudioPlayerState.Paused)
                 {
                     _viewModel._audioPlayerService.ResumeAudio();
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                 }
             }
-            catch(AudioPathNotSetException e)
+            catch (AudioPathNotSetException e)
             {
                 // if there is no path set just return for now
                 // TO DO: error info for user

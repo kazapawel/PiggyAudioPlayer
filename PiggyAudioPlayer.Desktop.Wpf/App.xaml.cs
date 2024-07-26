@@ -1,4 +1,6 @@
 ﻿using AudioPlayerEngine;
+using PiggyAudioPlayer.Desktop.Wpf.Models;
+using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 using System.Windows;
 
@@ -11,9 +13,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf
     {
         protected override void OnStartup(StartupEventArgs e)
         {
+            var loadedAudioStore = new LoadedAudioStore();
+
             var audioPlayerService = new AudioPlayerService();
-            var audioPlayerViewModel = new AudioPlayerViewModel(audioPlayerService);
-            var mainViewModel = new MainViewModel(audioPlayerViewModel);
+            var audioPlayerViewModel = new AudioPlayerViewModel(audioPlayerService, loadedAudioStore);
+
+            var playlistService = new PlaylistRepositoryTest();
+            var playlistViewModel = new PlaylistManagerViewModel(playlistService);
+
+            var settingsViewModel = new SettingsViewModel();
+
+            var mainViewModel = new MainViewModel(
+                audioPlayerViewModel,
+                playlistViewModel,
+                settingsViewModel
+            );
 
             MainWindow = new MainWindow { DataContext = mainViewModel };
             MainWindow.Show();

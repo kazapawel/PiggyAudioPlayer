@@ -78,7 +78,7 @@
                     Width="26"
                     Height="26"
                     Content="Loop"
-                    IsChecked="{Binding AudioPlayer.LoopOn}"/>
+                    IsChecked="{Binding PlaylistManagerViewModel.LoopOn}"/>
                 <!--Style="{StaticResource LoopCheckbox}"
                     IsChecked="{Binding PlaylistVM.LoopOn, Mode=OneWayToSource}"-->
 
@@ -88,7 +88,7 @@
                     Height="45"
                     Width="45"
                     Content="prev"
-                    Command="{Binding AudioPlayer.PlayPreviousTrackCommand}"/>
+                    Command="{Binding PlaylistManagerViewModel.GoPreviousCommand}"/>
                 <!--Tag="pack://application:,,,/Images/Modern/Transport/previoustrack_modern.png"                   
                     Style="{StaticResource ModernImageButton}" 
                     Command="{Binding PlaylistVM.PreviousTrackCommand}"-->
@@ -124,7 +124,7 @@
                     Height="45"
                     x:Name="nextTrackButton"
                     Content="next"
-                    Command="{Binding AudioPlayer.PlayNextTrackCommand}"/>
+                    Command="{Binding PlaylistManagerViewModel.GoNextCommand}"/>
                 <!--Style="{StaticResource ModernImageButton}" 
                     Tag="pack://application:,,,/Images/Modern/Transport/nexttrack_modern.png"-->
 
@@ -134,7 +134,7 @@
                     Width="26"
                     Height="26"
                     Content="S"
-                    IsChecked="{Binding AudioPlayer.ShuffleOn}"/>
+                    IsChecked="{Binding PlaylistManagerViewModel.ShuffleOn}"/>
                 <!--Style="{StaticResource ShuffleCheckbox}"
                     IsChecked="{Binding PlaylistVM.ShuffleOn, Mode=OneWayToSource}"-->
 
@@ -247,7 +247,7 @@
         <controls:Playlist
             Grid.Row="2"
             x:Name="playlist"
-            DataContext="{Binding AudioPlayer.PlaylistViewModel}"/>
+            DataContext="{Binding PlaylistManagerViewModel}"/>
 
         <!--#endregion-->
 

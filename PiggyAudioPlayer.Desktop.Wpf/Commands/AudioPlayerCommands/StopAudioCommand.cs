@@ -1,7 +1,7 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.Commands
+namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 {
     public class StopAudioCommand : CommandBase
     {
@@ -17,7 +17,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 return;
 
-            _viewModel.PlaylistViewModel.LoadedItem.IsPlaying = false;
+            //_viewModel.PlaylistViewModel.LoadedItem.IsPlaying = false;
 
             _viewModel._audioPlayerService.StopAudio();
             _viewModel.StopTimer();

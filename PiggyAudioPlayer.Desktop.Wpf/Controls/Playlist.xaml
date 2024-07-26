@@ -20,8 +20,8 @@
         <ListBox 
             Grid.Row="0"
             x:Name="playlistListbox"                
-            ItemsSource="{Binding Playlist}"                                                
-            SelectedItem="{Binding SelectedTrack, Mode=TwoWay}"
+            ItemsSource="{Binding CurrentPlaylist}"                                                
+            SelectedItem="{Binding CurrentPlaylistSelectedItem, Mode=TwoWay}"
             SelectionMode="Extended">
 
             <ListBox.ItemTemplate>
