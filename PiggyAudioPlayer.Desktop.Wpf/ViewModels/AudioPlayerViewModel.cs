@@ -122,7 +122,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public AudioPlayerViewModel()
+        public AudioPlayerViewModel(AudioPlayerService audioPlayerService)
         {
             // timer service
             _timer = new DispatcherTimer();
@@ -130,12 +130,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _timer.Interval = new TimeSpan(0, 0, 1);
 
             // audio player service
-            _audioPlayerService = new AudioPlayerService();
+            _audioPlayerService = audioPlayerService;
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
 
             // playlist service
-            var repo = new PlaylistRepositoryTest();
-            PlaylistViewModel = new PlaylistViewModel(repo);
+            //var repo = new PlaylistRepositoryTest();
+            //PlaylistViewModel = new PlaylistViewModel(repo);
         }
 
         #region TIMER METHODS

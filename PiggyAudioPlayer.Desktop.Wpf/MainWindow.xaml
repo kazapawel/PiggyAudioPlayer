@@ -12,9 +12,9 @@
         Width="320"
         Height="450"
         AllowDrop="True">
-    <Window.DataContext>
+    <!--<Window.DataContext>
         <viewModels:MainViewModel/>
-    </Window.DataContext>
+    </Window.DataContext>-->
 
     <Grid>
         <Grid.RowDefinitions>
@@ -221,7 +221,7 @@
                 Grid.Column="1"
                 x:Name="audioPositionSlider"
                 SliderValue="{Binding AudioPlayer.Position, Mode=TwoWay}"
-                ThumbEnabled="{Binding AudioPlayer.AudioPlayerState, Converter={StaticResource AudioPlayerSTateToBooleanConverter}}"/>
+                ThumbEnabled="{Binding AudioPlayer.AudioPlayerState, Converter={StaticResource AudioPlayerStateToBooleanConverter}}"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 

@@ -29,8 +29,8 @@
                     <local:PlaylistItem/>
                 </DataTemplate>
             </ListBox.ItemTemplate>
-            
-            <!-- for horizontal alligment working correctly in listbox -->
+
+            <!-- for horizontal alignment to work correctly in listbox -->
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
