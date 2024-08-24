@@ -23,11 +23,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region Private Fields
 
         internal readonly AudioPlayerService _audioPlayerService;
-        private readonly LoadedAudioStore _loadedAudioStore;
+        private readonly LoadedAudioService _loadedAudioService;
         private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
 
-        internal string audioPath;
+        //internal string audioPath;
 
         #endregion
         #region Properties
@@ -83,7 +83,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #endregion
         #region Commands
 
-        public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this);
+        public ICommand PlayPauseAudioCommand => new PlayPauseAudioCommand(this, _loadedAudioService);
         public ICommand StopAudioCommand => new StopAudioCommand(this);
 
         #endregion
@@ -93,7 +93,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            LoadedAudioStore loadedAudioStore
+            LoadedAudioService loadedAudioStore
         )
         {
             // timer service
@@ -104,8 +104,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService = audioPlayerService;
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
 
-            _loadedAudioStore = loadedAudioStore;
-            _loadedAudioStore.AudioLoaded += OnAudioLoaded;
+            _loadedAudioService = loadedAudioStore;
+            _loadedAudioService.AudioLoaded += OnAudioLoaded;
         }
 
         #region TIMER METHODS
@@ -179,16 +179,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 AudioPlayerState = AudioPlayerState.Stopped;
             }
 
-            // play loeaded audio
-            audioPath = path;
-            _audioPlayerService.PlayAudio(audioPath);
+            _audioPlayerService.PlayAudio(_loadedAudioService.AudioPath);
             StartTimer();
             AudioPlayerState = AudioPlayerState.Playing;
         }
 
         public override void Dispose()
         {
-            _loadedAudioStore.AudioLoaded -= OnAudioLoaded;
+            _loadedAudioService.AudioLoaded -= OnAudioLoaded;
             base.Dispose();
         }
     }

@@ -1,5 +1,6 @@
 ﻿using AudioPlayerEngine.Exceptions;
 using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
+using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
@@ -7,10 +8,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     public class PlayPauseAudioCommand : CommandBase
     {
         private readonly AudioPlayerViewModel _viewModel;
+        private readonly LoadedAudioService _loadedAudioService;
 
-        public PlayPauseAudioCommand(AudioPlayerViewModel viewModel)
+        public PlayPauseAudioCommand(
+            AudioPlayerViewModel viewModel, 
+            LoadedAudioService loadedAudioService
+        )
         {
             _viewModel = viewModel;
+            _loadedAudioService = loadedAudioService;
         }
 
         public override void Execute(object parameter)
@@ -33,7 +39,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                     // get parameters: path, volume, device_number
 
                     // play audio
-                    _viewModel._audioPlayerService.PlayAudio(_viewModel.audioPath); // throws if no path is set
+                    _viewModel._audioPlayerService.PlayAudio(_loadedAudioService.AudioPath); // throws if no path is set
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                 }
@@ -60,9 +66,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 // TO DO: error info for user
                 return;
             }
-            catch (Exception e)
+            catch
             {
-                // TO DO: implement
+                // TO DO: implement something
                 throw;
             };
         }

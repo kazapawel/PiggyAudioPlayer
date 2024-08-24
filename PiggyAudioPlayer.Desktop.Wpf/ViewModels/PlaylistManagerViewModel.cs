@@ -9,7 +9,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     public class PlaylistManagerViewModel : ViewModelBase
     {
         private readonly PlaylistRepositoryTest _playlistRepository;
-        private readonly LoadedAudioStore _loadedAudioStore;
+        private readonly LoadedAudioService _loadedAudioService;
         
         /// <summary>
         ///     Currently selected playlist (there will be many tabs with playlists).
@@ -36,7 +36,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public bool ShuffleOn { get; set; }
 
-        public ICommand GoNextCommand => new GoNextCommand(this, _loadedAudioStore);
+        public ICommand GoNextCommand => new GoNextCommand(this, _loadedAudioService);
         public ICommand GoPreviousCommand => new GoPreviousCommand(null);
 
         /// <summary>
@@ -44,13 +44,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistManagerViewModel(
             PlaylistRepositoryTest playlistRepository,
-            LoadedAudioStore loadedAudioStore
+            LoadedAudioService loadedAudioService
         )
         {
             _playlistRepository = playlistRepository;
-            _loadedAudioStore = loadedAudioStore;
+            _loadedAudioService = loadedAudioService;
 
             AddItemsToPlaylist();
+            SetFirstTrackAsLoaded();
         }
 
 
@@ -75,10 +76,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 : null;
         }
 
-        public PlaylistItemViewModel SetRandomItem()
+        public void SetRandomItem()
         {
-            return null;
+            
         }
+
+
+
 
         private void AddItemsToPlaylist()
         {
@@ -86,6 +90,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             foreach(var item in _playlistRepository.GetAllTracks())
             {
                 CurrentPlaylist.Add(new PlaylistItemViewModel(item));
+            }
+        }
+
+        // TO DO: this should be command on opening application maybe
+        private void SetFirstTrackAsLoaded()
+        {
+            if (CurrentPlaylist.Any())
+            {
+                LoadedItem = CurrentPlaylist.First();
+                _loadedAudioService.AudioPath = LoadedItem.Path;
             }
         }
 
