@@ -13,10 +13,5 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             audioPath = path;
             AudioLoaded?.Invoke(path);
         }
-
-        public string GetAudio()
-        {
-            return audioPath;
-        }
     }
 }

@@ -2,6 +2,7 @@
 using PiggyAudioPlayer.Desktop.Wpf.Commands;
 using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
+using System.Configuration;
 using System.Windows.Input;
 using System.Windows.Threading;
 
@@ -183,6 +184,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.PlayAudio(audioPath);
             StartTimer();
             AudioPlayerState = AudioPlayerState.Playing;
+        }
+
+        public override void Dispose()
+        {
+            _loadedAudioStore.AudioLoaded -= OnAudioLoaded;
+            base.Dispose();
         }
     }
 }
