@@ -21,7 +21,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
         public override void Execute(object parameter)
         {
             _viewModel.SetNextItem();
-            _loadedAudioStore.LoadAudio(_viewModel.LoadedItem.Path);
+
+            if(_viewModel.LoadedItem is not null)
+                _loadedAudioStore.LoadAudio(_viewModel.LoadedItem.Path);
 
             //// load new track
             //if (_viewModel.ShuffleOn)

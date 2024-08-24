@@ -37,7 +37,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public bool ShuffleOn { get; set; }
 
         public ICommand GoNextCommand => new GoNextCommand(this, _loadedAudioService);
-        public ICommand GoPreviousCommand => new GoPreviousCommand(null);
+        public ICommand GoPreviousCommand => new GoPreviousCommand(this, _loadedAudioService);
 
         /// <summary>
         ///     Default constructor.
@@ -59,7 +59,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
 
 
-        // TO DO: should these methods be here or in commands?
+        // TO DO: probably these methods should be in commands
         public void SetNextItem()
         {
             var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
