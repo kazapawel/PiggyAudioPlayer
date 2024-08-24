@@ -1,5 +1,6 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands;
 using PiggyAudioPlayer.Desktop.Wpf.Models;
+using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
@@ -8,6 +9,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     public class PlaylistManagerViewModel : ViewModelBase
     {
         private readonly PlaylistRepositoryTest _playlistRepository;
+        private readonly LoadedAudioStore _loadedAudioStore;
         
         /// <summary>
         ///     Currently selected playlist (there will be many tabs with playlists).
@@ -34,18 +36,29 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public bool ShuffleOn { get; set; }
 
-        public ICommand GoNextCommand => new GoNextCommand(null);
+        public ICommand GoNextCommand => new GoNextCommand(this, _loadedAudioStore);
         public ICommand GoPreviousCommand => new GoPreviousCommand(null);
 
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public PlaylistManagerViewModel(PlaylistRepositoryTest playlistRepository)
+        public PlaylistManagerViewModel(
+            PlaylistRepositoryTest playlistRepository,
+            LoadedAudioStore loadedAudioStore
+        )
         {
             _playlistRepository = playlistRepository;
+            _loadedAudioStore = loadedAudioStore;
+
             AddItemsToPlaylist();
         }
 
+
+
+
+
+
+        // TO DO: should these methods be here or in commands?
         public void SetNextItem()
         {
             var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
@@ -66,7 +79,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             return null;
         }
-
 
         private void AddItemsToPlaylist()
         {

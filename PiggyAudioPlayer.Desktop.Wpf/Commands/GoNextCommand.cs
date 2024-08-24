@@ -1,27 +1,27 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
+using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands
 {
     public class GoNextCommand : CommandBase
     {
-        private readonly AudioPlayerViewModel _viewModel;
+        private readonly PlaylistManagerViewModel _viewModel;
+        private readonly LoadedAudioStore _loadedAudioStore;
 
-        public GoNextCommand(AudioPlayerViewModel viewModel)
+        public GoNextCommand(
+            PlaylistManagerViewModel viewModel, 
+            LoadedAudioStore loadedAudioStore
+        )
         {
             _viewModel = viewModel;
+            _loadedAudioStore = loadedAudioStore;
         }
 
         public override void Execute(object parameter)
         {
-            // stop audio
-            //if (_viewModel.AudioPlayerState != AudioPlayerState.Stopped)
-            //{
-            //    _viewModel.PlaylistViewModel.LoadedItem.IsPlaying = false;
-            //    _viewModel._audioPlayerService.StopAudio();
-            //    _viewModel.StopTimer();
-            //    _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
-            //}
+            _viewModel.SetNextItem();
+            _loadedAudioStore.LoadAudio(_viewModel.LoadedItem.Path);
 
             //// load new track
             //if (_viewModel.ShuffleOn)

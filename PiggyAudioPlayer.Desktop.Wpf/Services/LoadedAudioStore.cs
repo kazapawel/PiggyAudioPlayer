@@ -7,6 +7,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         private string audioPath;
 
         public event Action<string> AudioLoaded;
+
         public void LoadAudio(string path)
         {
             audioPath = path;
