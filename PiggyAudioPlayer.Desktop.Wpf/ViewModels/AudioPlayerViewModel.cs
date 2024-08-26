@@ -112,7 +112,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerEventService = audioPlayerEventService;
 
             PlayPauseAudioCommand = new PlayPauseAudioCommand(this, _audioPlayerEventService, _loadedAudioService);
-            StopAudioCommand = new StopAudioCommand(this);
+            StopAudioCommand = new StopAudioCommand(this, _audioPlayerEventService);
         }
 
         // TO DO: move all to timer service and set properties
@@ -185,11 +185,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 _audioPlayerService.StopAudio();
                 StopTimer();
                 AudioPlayerState = AudioPlayerState.Stopped;
+
+                _audioPlayerEventService.StopAudio();
             }
 
             _audioPlayerService.PlayAudio(_loadedAudioService.AudioPath);
             StartTimer();
             AudioPlayerState = AudioPlayerState.Playing;
+            _audioPlayerEventService.PlayAudio();
         }
 
         public override void Dispose()
