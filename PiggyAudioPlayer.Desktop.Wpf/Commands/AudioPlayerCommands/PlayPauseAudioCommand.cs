@@ -8,14 +8,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     public class PlayPauseAudioCommand : CommandBase
     {
         private readonly AudioPlayerViewModel _viewModel;
+        private readonly AudioPlayerEventService _audioPlayerEventService;
         private readonly LoadedAudioService _loadedAudioService;
 
         public PlayPauseAudioCommand(
-            AudioPlayerViewModel viewModel, 
+            AudioPlayerViewModel viewModel,
+            AudioPlayerEventService audioPlayerEventService,
             LoadedAudioService loadedAudioService
         )
         {
             _viewModel = viewModel;
+            _audioPlayerEventService = audioPlayerEventService;
             _loadedAudioService = loadedAudioService;
         }
 
@@ -26,22 +29,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 // play if stopped
                 if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
-                    //// load new track if there is none
-                    //if (_viewModel.PlaylistViewModel.LoadedItem is null)
-                    //    _viewModel.PlaylistViewModel.SetNextItem();
-
-                    //// TO DO: temporary solution
-                    //if (_viewModel.PlaylistViewModel.LoadedItem is null)
-                    //    return;
-
-                    //_viewModel.PlaylistViewModel.LoadedItem.IsPlaying = true;
-
                     // get parameters: path, volume, device_number
 
                     // play audio
                     _viewModel._audioPlayerService.PlayAudio(_loadedAudioService.AudioPath); // throws if no path is set
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
+                    _audioPlayerEventService.PlayAudio();
                 }
 
                 // pause audio

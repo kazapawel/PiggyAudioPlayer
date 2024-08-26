@@ -4,7 +4,7 @@ using NAudio.Wave;
 namespace AudioPlayerEngine
 {
     // Wrapper class around NAudio.
-    public class AudioPlayerService
+    public class AudioPlaybackService
     {
         #region PrivateFields
 
@@ -28,7 +28,8 @@ namespace AudioPlayerEngine
         ///     Plays audio located under audio path.
         /// </summary>
         /// <exception cref="AudioPathNotSetException"></exception>
-        public void PlayAudio(string path)
+        public void PlayAudio(
+            string path)
         {
             if (String.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
@@ -40,10 +41,7 @@ namespace AudioPlayerEngine
             try
             {
                 // creates device
-                outputDevice = new WaveOutEvent
-                {
-                    DesiredLatency = 150
-                };
+                outputDevice = new WaveOutEvent { DesiredLatency = 150 };
                 outputDevice.PlaybackStopped += OnPlaybackStopped;
 
                 // creates file reader
@@ -105,6 +103,8 @@ namespace AudioPlayerEngine
             if (outputDevice is null && audioFileReader is null)
                 return 0;
 
+            var a = (double)(audioFileReader.Position * 100) / audioFileReader.Length;
+            var b = (double)(audioFileReader.Position / audioFileReader.Length) * 100;
             return (double)(audioFileReader.Position * 100) / audioFileReader.Length;
         }
 

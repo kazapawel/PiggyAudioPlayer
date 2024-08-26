@@ -2,6 +2,7 @@
 using PiggyAudioPlayer.Desktop.Wpf.Models;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
+using System.Reflection.Metadata.Ecma335;
 using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
@@ -10,7 +11,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         private readonly PlaylistRepositoryTest _playlistRepository;
         private readonly LoadedAudioService _loadedAudioService;
-        
+        private readonly AudioPlayerEventService _audioPlayerEventService;
+
         /// <summary>
         ///     Currently selected playlist (there will be many tabs with playlists).
         /// </summary>
@@ -36,30 +38,47 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public bool ShuffleOn { get; set; }
 
-        public ICommand GoNextCommand => new GoNextCommand(this, _loadedAudioService);
-        public ICommand GoPreviousCommand => new GoPreviousCommand(this, _loadedAudioService);
+        public ICommand GoNextCommand { get; set; }
+        public ICommand GoPreviousCommand { get; set; }
 
         /// <summary>
         ///     Default constructor.
         /// </summary>
         public PlaylistManagerViewModel(
             PlaylistRepositoryTest playlistRepository,
-            LoadedAudioService loadedAudioService
+            LoadedAudioService loadedAudioService,
+            AudioPlayerEventService audioPlayerEventService
         )
         {
+            // TO DO: probably this viewmodel wont need these references
             _playlistRepository = playlistRepository;
             _loadedAudioService = loadedAudioService;
+            _audioPlayerEventService = audioPlayerEventService;
+
+            _audioPlayerEventService.AudioPlayed += OnAudioPlayed;
+            _audioPlayerEventService.AudioStopped += OnAudioStopped;
+
+            GoNextCommand = new GoNextCommand(this, _loadedAudioService);
+            GoPreviousCommand = new GoPreviousCommand(this, _loadedAudioService);
 
             AddItemsToPlaylist();
             SetFirstTrackAsLoaded();
         }
 
 
+        private void OnAudioPlayed()
+        {
+            LoadedItem.IsPlaying = true;
+        }
+
+        private void OnAudioStopped()
+        {
+            LoadedItem.IsPlaying = false;
+        }
 
 
 
-
-        // TO DO: probably these methods should be in commands
+        // TO DO: probably these methods should be in commands 
         public void SetNextItem()
         {
             var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
@@ -83,7 +102,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
 
 
-
+        // this also will be in opening command
         private void AddItemsToPlaylist()
         {
             CurrentPlaylist = new ObservableCollection<PlaylistItemViewModel>();
@@ -99,7 +118,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (CurrentPlaylist.Any())
             {
                 LoadedItem = CurrentPlaylist.First();
-                _loadedAudioService.AudioPath = LoadedItem.Path;
+                _loadedAudioService.AudioPath = LoadedItem.Path; // this will be in command on window loaded
             }
         }
 
@@ -147,5 +166,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         //    return tracksCollection;
         //}
+
+        public override void Dispose()
+        {
+            _audioPlayerEventService.AudioPlayed -= OnAudioPlayed;
+            _audioPlayerEventService.AudioStopped -= OnAudioStopped;
+
+            base.Dispose();
+        }
     }
 }
