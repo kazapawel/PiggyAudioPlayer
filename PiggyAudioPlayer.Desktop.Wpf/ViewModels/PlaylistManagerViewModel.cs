@@ -1,17 +1,13 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands;
-using PiggyAudioPlayer.Desktop.Wpf.Models;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
-using System.Reflection.Metadata.Ecma335;
 using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistManagerViewModel : ViewModelBase
     {
-        private readonly PlaylistRepositoryTest _playlistRepository;
-        private readonly LoadedAudioStore _loadedAudioService;
-        private readonly AudioPlayerEventService _audioPlayerEventService;
+        private readonly PlaylistManagerService _playlistManagerService;
 
         /// <summary>
         ///     Currently selected playlist (there will be many tabs with playlists).
@@ -23,10 +19,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistItemViewModel CurrentPlaylistSelectedItem { get; set; }
 
-        /// <summary>
-        ///     Item selected from all tracks from all playlists.
-        /// </summary>
-        public PlaylistItemViewModel LoadedItem { get; set; }
+        
 
         /// <summary>
         ///     Flag that indicates loop state.
@@ -39,31 +32,22 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public bool ShuffleOn { get; set; }
 
         public ICommand GoNextCommand { get; set; }
+
         public ICommand GoPreviousCommand { get; set; }
 
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public PlaylistManagerViewModel(
-            PlaylistRepositoryTest playlistRepository,
-            LoadedAudioStore loadedAudioStore,
-            AudioPlayerEventService audioPlayerEventService
-        )
+        public PlaylistManagerViewModel(PlaylistManagerService playlistManagerService)
         {
-            // TO DO: probably this viewmodel wont need these references
-            _playlistRepository = playlistRepository;
-            _loadedAudioService = loadedAudioStore;
-            _audioPlayerEventService = audioPlayerEventService;
-
-            _audioPlayerEventService.RequestAudio += OnRequestAudio;
-            _audioPlayerEventService.AudioPlayed += OnAudioPlayed;
-            _audioPlayerEventService.AudioStopped += OnAudioStopped;
-
+            _playlistManagerService = playlistManagerService;
             GoNextCommand = new GoNextCommand(this, _loadedAudioService);
             GoPreviousCommand = new GoPreviousCommand(this, _loadedAudioService);
-
-            AddItemsToPlaylist();
         }
+
+            //_audioPlayerEventService.RequestAudio += OnRequestAudio;
+            //_audioPlayerEventService.AudioPlayed += OnAudioPlayed;
+            //_audioPlayerEventService.AudioStopped += OnAudioStopped;
 
         private void OnRequestAudio()
         {
@@ -82,27 +66,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
 
 
-        // TO DO: probably these methods should be in commands or service 
-        public void SetNextItem()
-        {
-            var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
-            LoadedItem = nextIndex < CurrentPlaylist.Count
-                ? CurrentPlaylist[nextIndex]
-                : null;
-        }
-
-        public void SetPreviousItem()
-        {
-            var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) - 1;
-            LoadedItem = nextIndex >= 0
-                ? CurrentPlaylist[nextIndex]
-                : null;
-        }
-
-        public void SetRandomItem()
-        {
-            
-        }
+        
 
 
 

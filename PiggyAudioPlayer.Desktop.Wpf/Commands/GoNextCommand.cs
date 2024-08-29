@@ -20,10 +20,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
 
         public override void Execute(object parameter)
         {
-            _viewModel.SetNextItem();
+            //_viewModel.LoadedItem.IsPlaying = false; // i dont think it should be here but i dont have better idea for now
+
+            var loadedItem  = _viewModel.GetNextItem();
+            loadedItem
 
             if (_viewModel.LoadedItem is not null)
-                _loadedAudioStore.AudioPath = _viewModel.LoadedItem.Path;
+                _loadedAudioStore.AudioPath = loadedItem.Path;
 
             //_viewModel.LoadedItem.IsPlaying = true;
         }
