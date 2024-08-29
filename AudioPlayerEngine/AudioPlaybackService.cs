@@ -28,8 +28,7 @@ namespace AudioPlayerEngine
         ///     Plays audio located under audio path.
         /// </summary>
         /// <exception cref="AudioPathNotSetException"></exception>
-        public void PlayAudio(
-            string path)
+        public void PlayAudio(string path)
         {
             if (String.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();

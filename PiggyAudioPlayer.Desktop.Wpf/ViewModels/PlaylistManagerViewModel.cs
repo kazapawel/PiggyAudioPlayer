@@ -19,8 +19,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistItemViewModel CurrentPlaylistSelectedItem { get; set; }
 
-        
-
         /// <summary>
         ///     Flag that indicates loop state.
         /// </summary>
@@ -44,6 +42,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             GoNextCommand = new GoNextCommand(this, _loadedAudioService);
             GoPreviousCommand = new GoPreviousCommand(this, _loadedAudioService);
         }
+
+
+
+
+
+
+
+
 
             //_audioPlayerEventService.RequestAudio += OnRequestAudio;
             //_audioPlayerEventService.AudioPlayed += OnAudioPlayed;

@@ -22,9 +22,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region Private Fields
 
-        internal readonly AudioPlaybackService _audioPlayerService;
-        private readonly LoadedAudioStore _loadedAudioStore;
-        private readonly AudioPlayerEventService _audioPlayerEventService;
+        private readonly AudioPlayerService audioPlayerService;
         private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
 
@@ -92,18 +90,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public AudioPlayerViewModel(
-            AudioPlaybackService audioPlayerService,
-            AudioPlayerEventService audioPlayerEventService,
-            LoadedAudioStore loadedAudioStore
-        )
+        public AudioPlayerViewModel(AudioPlayerService audioPlayerService)
         {
+            PlayPauseAudioCommand = new PlayPauseAudioCommand(audioPlayerService);
+            
+            
             // timer service
             _timer = new DispatcherTimer();
             _timer.Tick += new EventHandler(TimerTick);
             _timer.Interval = new TimeSpan(0, 0, 1);
 
-            _audioPlayerService = audioPlayerService;
+            _audioPlayerService = audioPlaybackService;
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
 
             _loadedAudioStore = loadedAudioStore;
@@ -111,8 +108,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _audioPlayerEventService = audioPlayerEventService;
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommand(this, _audioPlayerEventService, _loadedAudioStore);
             StopAudioCommand = new StopAudioCommand(this, _audioPlayerEventService);
+            this.audioPlayerService = audioPlayerService;
         }
 
         // TO DO: move all to timer service and set properties
