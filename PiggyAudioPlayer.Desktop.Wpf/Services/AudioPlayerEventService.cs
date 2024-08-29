@@ -2,15 +2,21 @@
 {
     public class AudioPlayerEventService
     {
+        public event Action RequestAudio;
         public event Action AudioPlayed;
         public event Action AudioStopped;
 
-        public void PlayAudio()
+        public void PublishRequestAudio()
+        {
+            RequestAudio?.Invoke();
+        }
+
+        public void PublishPlayAudio()
         {
             AudioPlayed?.Invoke();
         }
 
-        public void StopAudio()
+        public void PublishStopAudio()
         {
             AudioStopped?.Invoke();
         }

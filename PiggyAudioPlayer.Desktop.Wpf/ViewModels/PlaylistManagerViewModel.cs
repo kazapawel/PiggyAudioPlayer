@@ -55,6 +55,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _loadedAudioService = loadedAudioStore;
             _audioPlayerEventService = audioPlayerEventService;
 
+            _audioPlayerEventService.RequestAudio += OnRequestAudio;
             _audioPlayerEventService.AudioPlayed += OnAudioPlayed;
             _audioPlayerEventService.AudioStopped += OnAudioStopped;
 
@@ -62,9 +63,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             GoPreviousCommand = new GoPreviousCommand(this, _loadedAudioService);
 
             AddItemsToPlaylist();
-            SetFirstTrackAsLoaded();
         }
 
+        private void OnRequestAudio()
+        {
+            SetFirstTrackAsLoaded();
+        }
 
         private void OnAudioPlayed()
         {
@@ -169,6 +173,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public override void Dispose()
         {
+            _audioPlayerEventService.RequestAudio -= OnRequestAudio;
             _audioPlayerEventService.AudioPlayed -= OnAudioPlayed;
             _audioPlayerEventService.AudioStopped -= OnAudioStopped;
 

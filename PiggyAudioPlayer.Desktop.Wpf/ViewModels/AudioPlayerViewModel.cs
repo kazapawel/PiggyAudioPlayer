@@ -186,13 +186,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 StopTimer();
                 AudioPlayerState = AudioPlayerState.Stopped;
 
-                _audioPlayerEventService.StopAudio();
+                _audioPlayerEventService.PublishStopAudio();
             }
 
             _audioPlayerService.PlayAudio(_loadedAudioStore.AudioPath);
+            
             StartTimer();
             AudioPlayerState = AudioPlayerState.Playing;
-            _audioPlayerEventService.PlayAudio();
+            
+            _audioPlayerEventService.PublishPlayAudio();
         }
 
         public override void Dispose()

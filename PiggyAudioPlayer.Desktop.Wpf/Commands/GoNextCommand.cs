@@ -1,5 +1,4 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
-using PiggyAudioPlayer.Desktop.Wpf.Models;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
@@ -23,10 +22,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
         {
             _viewModel.SetNextItem();
 
-            if (_viewModel.LoadedItem is null)
-                return;
-                
-            _loadedAudioStore.LoadedAudio = _viewModel.LoadedItem.GetModel();
+            if (_viewModel.LoadedItem is not null)
+                _loadedAudioStore.AudioPath = _viewModel.LoadedItem.Path;
 
             //_viewModel.LoadedItem.IsPlaying = true;
         }

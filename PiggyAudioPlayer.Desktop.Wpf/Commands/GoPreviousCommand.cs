@@ -23,7 +23,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
             _viewModel.SetPreviousItem();
 
             if (_viewModel.LoadedItem is not null)
-                _loadedAudioStore.LoadAudio(_viewModel.LoadedItem.Path);
+                _loadedAudioStore.AudioPath = _viewModel.LoadedItem.Path;
 
             //_viewModel.LoadedItem.IsPlaying = true;
         }

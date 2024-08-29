@@ -29,14 +29,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 // play if stopped
                 if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
-                    // get parameters: path, volume, device_number
 
-                    // play audio
+                    if (string.IsNullOrWhiteSpace(_loadedAudioService.AudioPath))
+                    {
+                        _audioPlayerEventService.PublishRequestAudio();
+                        return;
+                    }
+
+                    // get parameters: path, volume, device_number
                     _viewModel._audioPlayerService.PlayAudio(_loadedAudioService.AudioPath); // throws if no path is set
                     _viewModel.StartTimer();
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
-
-                    _audioPlayerEventService.PlayAudio();
+                    _audioPlayerEventService.PublishPlayAudio();
                 }
 
                 // pause audio
