@@ -7,11 +7,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
     public class GoPreviousCommand : CommandBase
     {
         private readonly PlaylistManagerViewModel _viewModel;
-        private readonly LoadedAudioService _loadedAudioStore;
+        private readonly LoadedAudioStore _loadedAudioStore;
 
         public GoPreviousCommand(
             PlaylistManagerViewModel viewModel,
-            LoadedAudioService loadedAudioStore
+            LoadedAudioStore loadedAudioStore
         )
         {
             _viewModel = viewModel;

@@ -10,7 +10,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     public class PlaylistManagerViewModel : ViewModelBase
     {
         private readonly PlaylistRepositoryTest _playlistRepository;
-        private readonly LoadedAudioService _loadedAudioService;
+        private readonly LoadedAudioStore _loadedAudioService;
         private readonly AudioPlayerEventService _audioPlayerEventService;
 
         /// <summary>
@@ -46,13 +46,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistManagerViewModel(
             PlaylistRepositoryTest playlistRepository,
-            LoadedAudioService loadedAudioService,
+            LoadedAudioStore loadedAudioStore,
             AudioPlayerEventService audioPlayerEventService
         )
         {
             // TO DO: probably this viewmodel wont need these references
             _playlistRepository = playlistRepository;
-            _loadedAudioService = loadedAudioService;
+            _loadedAudioService = loadedAudioStore;
             _audioPlayerEventService = audioPlayerEventService;
 
             _audioPlayerEventService.AudioPlayed += OnAudioPlayed;
@@ -78,7 +78,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
 
 
-        // TO DO: probably these methods should be in commands 
+        // TO DO: probably these methods should be in commands or service 
         public void SetNextItem()
         {
             var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;

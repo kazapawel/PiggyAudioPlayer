@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
+using PiggyAudioPlayer.Desktop.Wpf.Models;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
@@ -7,11 +8,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
     public class GoNextCommand : CommandBase
     {
         private readonly PlaylistManagerViewModel _viewModel;
-        private readonly LoadedAudioService _loadedAudioStore;
+        private readonly LoadedAudioStore _loadedAudioStore;
 
         public GoNextCommand(
             PlaylistManagerViewModel viewModel, 
-            LoadedAudioService loadedAudioStore
+            LoadedAudioStore loadedAudioStore
         )
         {
             _viewModel = viewModel;
@@ -22,8 +23,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands
         {
             _viewModel.SetNextItem();
 
-            if(_viewModel.LoadedItem is not null)
-                _loadedAudioStore.LoadAudio(_viewModel.LoadedItem.Path);
+            if (_viewModel.LoadedItem is null)
+                return;
+                
+            _loadedAudioStore.LoadedAudio = _viewModel.LoadedItem.GetModel();
 
             //_viewModel.LoadedItem.IsPlaying = true;
         }

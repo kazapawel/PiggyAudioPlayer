@@ -48,7 +48,7 @@
         public int AudioChannels { get; }
         public int AudioSampleRate { get; }
         public int BitsPerSample { get; }
-
+        
         public string ErrorMessage { get; }
         public string ExceptionName { get; }
 

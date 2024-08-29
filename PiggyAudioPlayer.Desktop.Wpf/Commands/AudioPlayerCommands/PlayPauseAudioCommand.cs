@@ -9,12 +9,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     {
         private readonly AudioPlayerViewModel _viewModel;
         private readonly AudioPlayerEventService _audioPlayerEventService;
-        private readonly LoadedAudioService _loadedAudioService;
+        private readonly LoadedAudioStore _loadedAudioService;
 
         public PlayPauseAudioCommand(
             AudioPlayerViewModel viewModel,
             AudioPlayerEventService audioPlayerEventService,
-            LoadedAudioService loadedAudioService
+            LoadedAudioStore loadedAudioService
         )
         {
             _viewModel = viewModel;

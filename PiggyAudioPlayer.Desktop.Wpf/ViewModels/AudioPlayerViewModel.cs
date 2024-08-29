@@ -23,7 +23,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region Private Fields
 
         internal readonly AudioPlaybackService _audioPlayerService;
-        private readonly LoadedAudioService _loadedAudioService;
+        private readonly LoadedAudioStore _loadedAudioStore;
         private readonly AudioPlayerEventService _audioPlayerEventService;
         private AudioPlayerState _audioPlayerState;
         private readonly DispatcherTimer _timer;
@@ -95,7 +95,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public AudioPlayerViewModel(
             AudioPlaybackService audioPlayerService,
             AudioPlayerEventService audioPlayerEventService,
-            LoadedAudioService loadedAudioService
+            LoadedAudioStore loadedAudioStore
         )
         {
             // timer service
@@ -106,12 +106,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService = audioPlayerService;
             _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
 
-            _loadedAudioService = loadedAudioService;
-            _loadedAudioService.AudioLoaded += OnAudioLoaded;
+            _loadedAudioStore = loadedAudioStore;
+            _loadedAudioStore.AudioLoaded += OnAudioLoaded;
 
             _audioPlayerEventService = audioPlayerEventService;
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommand(this, _audioPlayerEventService, _loadedAudioService);
+            PlayPauseAudioCommand = new PlayPauseAudioCommand(this, _audioPlayerEventService, _loadedAudioStore);
             StopAudioCommand = new StopAudioCommand(this, _audioPlayerEventService);
         }
 
@@ -177,7 +177,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         /// 
         /// </summary>
-        private void OnAudioLoaded(string path)
+        private void OnAudioLoaded()
         {
             // stop if audio is playing or paused
             if (AudioPlayerState != AudioPlayerState.Stopped)
@@ -189,7 +189,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 _audioPlayerEventService.StopAudio();
             }
 
-            _audioPlayerService.PlayAudio(_loadedAudioService.AudioPath);
+            _audioPlayerService.PlayAudio(_loadedAudioStore.AudioPath);
             StartTimer();
             AudioPlayerState = AudioPlayerState.Playing;
             _audioPlayerEventService.PlayAudio();
@@ -197,7 +197,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public override void Dispose()
         {
-            _loadedAudioService.AudioLoaded -= OnAudioLoaded;
+            _loadedAudioStore.AudioLoaded -= OnAudioLoaded;
             base.Dispose();
         }
     }

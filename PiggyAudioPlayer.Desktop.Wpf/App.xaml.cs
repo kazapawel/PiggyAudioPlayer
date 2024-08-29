@@ -14,7 +14,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf
         protected override void OnStartup(StartupEventArgs e)
         {
             // services
-            var loadedAudioService = new LoadedAudioService();
+            var loadedAudioStore = new LoadedAudioStore();
             var audioPlayerEventService = new AudioPlayerEventService();
             var audioPlayerService = new AudioPlaybackService();
             var playlistService = new PlaylistRepositoryTest();
@@ -23,12 +23,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf
             var audioPlayerViewModel = new AudioPlayerViewModel(
                 audioPlayerService,
                 audioPlayerEventService,
-                loadedAudioService
+                loadedAudioStore
             );
 
             var playlistViewModel = new PlaylistManagerViewModel(
                 playlistService, 
-                loadedAudioService,
+                loadedAudioStore,
                 audioPlayerEventService
             );
 
