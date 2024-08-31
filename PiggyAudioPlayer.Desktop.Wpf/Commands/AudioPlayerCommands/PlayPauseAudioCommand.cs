@@ -26,11 +26,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
         public override void Execute(object parameter)
         {
             try
-            {
+            {   // refactor to switch
                 // play if stopped
                 if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
-
                     if (string.IsNullOrWhiteSpace(_loadedAudioStore.AudioPath))
                     {
                         _audioPlayerEventService.PublishRequestAudio();

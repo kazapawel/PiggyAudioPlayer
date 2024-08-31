@@ -23,8 +23,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region Private Fields
 
         private readonly AudioPlayerService audioPlayerService;
+        private readonly TimerService _timerService;
+
         private AudioPlayerState _audioPlayerState;
-        private readonly DispatcherTimer _timer;
 
         #endregion
         #region Properties
@@ -32,7 +33,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Audio player's current state.
         /// </summary>
-        public AudioPlayerState AudioPlayerState 
+        public AudioPlayerState AudioPlayerState
         {
             get => _audioPlayerState;
             set
@@ -64,7 +65,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public double Position
         {
             get => _audioPlayerService.GetAudioPosition();
-            set 
+            set
             {
                 _audioPlayerService.SetAudioPosition(value);
                 OnPropertyChanged(nameof(TimeCurrent));
@@ -84,6 +85,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public ICommand PlayPauseAudioCommand { get; set; }
         public ICommand StopAudioCommand { get; set; }
+        public ICommand GoNextCommad { get; set; }
+        public ICommand GoPreviousCommad { get; set; }
 
         #endregion
 
@@ -93,8 +96,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public AudioPlayerViewModel(AudioPlayerService audioPlayerService)
         {
             PlayPauseAudioCommand = new PlayPauseAudioCommand(audioPlayerService);
-            
-            
+            StopAudioCommand = new StopAudioCommand();
+
+
+            _timerService = new TimerService(this);
+
             // timer service
             _timer = new DispatcherTimer();
             _timer.Tick += new EventHandler(TimerTick);
