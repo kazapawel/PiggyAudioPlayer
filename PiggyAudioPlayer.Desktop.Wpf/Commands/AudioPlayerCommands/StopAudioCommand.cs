@@ -17,12 +17,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 
         public override void Execute(object parameter)
         {
-            if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
+            if (_viewModel.IsStopped == AudioPlayerState.Stopped)
                 return;
 
             _audioPlayerService.StopAudio();
             _viewModel.StopTimer();
-            _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
+            _viewModel.IsStopped = AudioPlayerState.Stopped;
 
             _audioPlayerEventService.PublishStopAudio();
         }

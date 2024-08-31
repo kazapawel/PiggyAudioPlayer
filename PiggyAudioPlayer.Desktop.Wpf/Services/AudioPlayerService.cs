@@ -1,24 +1,99 @@
 ﻿using AudioPlayerEngine;
+using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
-    public class AudioPlayerService
+    /// <summary>
+    /// Temporary solution for state.
+    /// </summary>
+    public enum AudioPlayerState
+    {
+        Stopped = 0,
+        Playing = 1,
+        Paused = 2,
+    }
+
+    public class AudioPlayerService : IDisposable
     {
         private readonly AudioPlaybackService _audioPlaybackService;
+        private readonly LoadedAudioStore _loadedAudioStore;
+        private readonly TimerService _timerService;
         
+        private AudioPlayerState _audioPlayerState;
 
-        public AudioPlayerService(
-            AudioPlaybackService audioPlaybackService,
-            LoadedAudioStore loadedAudioStore
-        )
+        /// <summary>
+        ///     Audio player's current state.
+        /// </summary>
+        //public AudioPlayerState AudioPlayerState { get; set; }
+        //{
+        //    get => _audioPlayerState;
+        //    set
+        //    {
+        //        if (_audioPlayerState != value)
+        //        {
+        //            _audioPlayerState = value;
+        //            OnPropertyChanged(nameof(AudioPlayerState));
+        //        }
+        //    }
+        //}
+
+        public AudioPlayerService(AudioPlaybackService audioPlaybackService)
         {
             _audioPlaybackService = audioPlaybackService;
-            //_loadedAudioStore = loadedAudioStore;
+            _audioPlaybackService.AudioHasEndedEvent += OnAudioHasEnded;
         }
 
-        public void PlayAudio(string path) { }
+        /// <summary>
+        /// 
+        /// </summary>
+        public void PlayAudio(string path) 
+        {
+            _audioPlayerState = AudioPlayerState.Playing;
+            _audioPlaybackService.PlayAudio(path);
+        }
+
         public void PauseAudio() { }
         public void ResumeAudio() { }
         public void StopAudio() { }
+
+        private void OnAudioHasEnded(object sender, EventArgs eventArgs)
+        {
+            _timerService.StopTimer();
+            _audioPlayerState = AudioPlayerState.Stopped;
+
+            //LoadedTrack = ShuffleOn
+            //    ? PlaylistViewModel.GoRandomTrack()
+            //    : PlaylistViewModel.GoNextTrack();
+
+            //_audioPlayerService.PlayAudio(LoadedTrack.Path);
+            //StartTimer();
+            //IsStopped = IsStopped.Playing;
+        }
+
+        private void OnAudioLoaded()
+        {
+            // stop if audio is playing or paused
+            //if (IsStopped != IsStopped.Stopped)
+            //{
+            //    _audioPlayerService.StopAudio();
+            //    StopTimer();
+            //    IsStopped = IsStopped.Stopped;
+
+            //    _audioPlayerEventService.PublishStopAudio();
+            //}
+
+            //_audioPlayerService.PlayAudio(_loadedAudioStore.AudioPath);
+
+            //StartTimer();
+            //IsStopped = IsStopped.Playing;
+
+            //_audioPlayerEventService.PublishPlayAudio();
+        }
+
+        public void Dispose()
+        {
+            _audioPlaybackService.AudioHasEndedEvent -= OnAudioHasEnded;
+            _loadedAudioStore.AudioLoaded -= OnAudioLoaded;
+        }
     }
 }

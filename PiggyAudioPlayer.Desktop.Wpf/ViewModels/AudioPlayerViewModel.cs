@@ -8,40 +8,32 @@ using System.Windows.Threading;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
-    /// <summary>
-    /// Temporary solution for state.
-    /// </summary>
-    public enum AudioPlayerState
-    {
-        Stopped = 0,
-        Playing = 1,
-        Paused = 2,
-    }
-
     public class AudioPlayerViewModel : ViewModelBase
     {
         #region Private Fields
 
-        private readonly AudioPlayerService audioPlayerService;
+        private readonly AudioPlaybackService _audioPlaybackService;
         private readonly TimerService _timerService;
+        private readonly LoadedAudioStore _loadedAudioStore;
 
-        private AudioPlayerState _audioPlayerState;
+        //private readonly AudioPlayerService audioPlayerService;
 
+        private bool _isStopped;
         #endregion
         #region Properties
 
         /// <summary>
         ///     Audio player's current state.
         /// </summary>
-        public AudioPlayerState AudioPlayerState
+        public bool IsStopped
         {
-            get => _audioPlayerState;
+            get => _isStopped;
             set
             {
-                if (_audioPlayerState != value)
+                if (_isStopped != value)
                 {
-                    _audioPlayerState = value;
-                    OnPropertyChanged(nameof(AudioPlayerState));
+                    _isStopped = value;
+                    OnPropertyChanged(nameof(IsStopped));
                 }
             }
         }
@@ -93,116 +85,24 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public AudioPlayerViewModel(AudioPlayerService audioPlayerService)
+        public AudioPlayerViewModel(
+            AudioPlaybackService audioPlaybackService,
+            TimerService timerService,
+            LoadedAudioStore loadedAudioStore
+        )
         {
-            PlayPauseAudioCommand = new PlayPauseAudioCommand(audioPlayerService);
+            _audioPlaybackService = audioPlaybackService;
+            _timerService = new TimerService(this);
+            _loadedAudioStore = loadedAudioStore;
+
+            PlayPauseAudioCommand = new PlayPauseAudioCommand();
             StopAudioCommand = new StopAudioCommand();
 
-
-            _timerService = new TimerService(this);
-
-            // timer service
-            _timer = new DispatcherTimer();
-            _timer.Tick += new EventHandler(TimerTick);
-            _timer.Interval = new TimeSpan(0, 0, 1);
-
-            _audioPlayerService = audioPlaybackService;
-            _audioPlayerService.AudioHasEndedEvent += OnAudioHasEnded;
-
-            _loadedAudioStore = loadedAudioStore;
-            _loadedAudioStore.AudioLoaded += OnAudioLoaded;
-
             _audioPlayerEventService = audioPlayerEventService;
-
-            StopAudioCommand = new StopAudioCommand(this, _audioPlayerEventService);
-            this.audioPlayerService = audioPlayerService;
-        }
-
-        // TO DO: move all to timer service and set properties
-        #region TIMER METHODS
-
-        internal void StartTimer()
-        {
-            _timer.Start();
-
-            // updates total time on startup
-            OnPropertyChanged(nameof(TimeTotal));
-
-            // updates current time on startup - reset to 00:00;
-            OnPropertyChanged(nameof(TimeCurrent));
-            
-            // updates audio position
-            OnPropertyChanged(nameof(Position));
-        }
-
-        internal void StopTimer()
-        {
-            _timer?.Stop();
-
-            // updates current time
-            OnPropertyChanged(nameof(TimeCurrent));
-
-            // updates total time
-            OnPropertyChanged(nameof(TimeTotal));
-
-            // updates audio position
-            OnPropertyChanged(nameof(Position));
-        }
-
-        internal void TimerTick(object? sender, EventArgs e)
-        {
-            // updates current time
-            OnPropertyChanged(nameof(TimeCurrent));
-
-            // updates position
-            OnPropertyChanged(nameof(Position));
-        }
-
-        #endregion
-
-        /// <summary>
-        ///     Plays next track.
-        /// </summary>
-        private void OnAudioHasEnded(object sender, EventArgs eventArgs)
-        {
-            StopTimer();
-            AudioPlayerState = AudioPlayerState.Stopped;
-
-            //LoadedTrack = ShuffleOn
-            //    ? PlaylistViewModel.GoRandomTrack()
-            //    : PlaylistViewModel.GoNextTrack();
-
-            //_audioPlayerService.PlayAudio(LoadedTrack.Path);
-            StartTimer();
-            AudioPlayerState = AudioPlayerState.Playing;
-        }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        private void OnAudioLoaded()
-        {
-            // stop if audio is playing or paused
-            if (AudioPlayerState != AudioPlayerState.Stopped)
-            {
-                _audioPlayerService.StopAudio();
-                StopTimer();
-                AudioPlayerState = AudioPlayerState.Stopped;
-
-                _audioPlayerEventService.PublishStopAudio();
-            }
-
-            _audioPlayerService.PlayAudio(_loadedAudioStore.AudioPath);
-            
-            StartTimer();
-            AudioPlayerState = AudioPlayerState.Playing;
-            
-            _audioPlayerEventService.PublishPlayAudio();
         }
 
         public override void Dispose()
         {
-            _loadedAudioStore.AudioLoaded -= OnAudioLoaded;
             base.Dispose();
         }
     }

@@ -1,7 +1,6 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using System.Windows.Threading;
+﻿using System.Windows.Threading;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.Services
+namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class TimerService
     {
@@ -11,9 +10,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public TimerService(AudioPlayerViewModel viewModel)
         {
             _viewModel = viewModel;
+
+            _timer = new DispatcherTimer();
+            _timer.Tick += new EventHandler(TimerTick);
+            _timer.Interval = new TimeSpan(0, 0, 1);
         }
 
-        internal void StartTimer()
+        public void StartTimer()
         {
             _timer.Start();
 
@@ -27,7 +30,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
         }
 
-        internal void StopTimer()
+        public void StopTimer()
         {
             _timer?.Stop();
 
@@ -41,7 +44,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
         }
 
-        internal void TimerTick(object? sender, EventArgs e)
+        private void TimerTick(object? sender, EventArgs e)
         {
             // updates current time
             _viewModel.OnPropertyChanged(nameof(_viewModel.TimeCurrent));
