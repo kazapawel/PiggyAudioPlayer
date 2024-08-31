@@ -18,8 +18,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         private readonly AudioPlaybackService _audioPlaybackService;
         private readonly LoadedAudioStore _loadedAudioStore;
         private readonly TimerService _timerService;
-        
+
         private AudioPlayerState _audioPlayerState;
+
+
+        public bool IsPlaying => _audioPlayerState == AudioPlayerState.Playing;
+        public bool IsStopped => _audioPlayerState == AudioPlayerState.Stopped;
+        public bool IsPaused => _audioPlayerState == AudioPlayerState.Paused;
 
         /// <summary>
         ///     Audio player's current state.
@@ -46,14 +51,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// <summary>
         /// 
         /// </summary>
-        public void PlayAudio(string path) 
+        public void PlayAudio(string path)
         {
+            // get parameters: path, volume, device_number
+
             _audioPlayerState = AudioPlayerState.Playing;
             _audioPlaybackService.PlayAudio(path);
         }
 
-        public void PauseAudio() { }
-        public void ResumeAudio() { }
+        public void PauseAudio()
+        {
+            _audioPlayerState = AudioPlayerState.Paused;
+            _audioPlaybackService.ResumeAudio();
+        }
+
+        public void ResumeAudio()
+        {
+            _audioPlayerState = AudioPlayerState.Playing;
+        }
+
         public void StopAudio() { }
 
         private void OnAudioHasEnded(object sender, EventArgs eventArgs)

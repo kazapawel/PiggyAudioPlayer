@@ -1,6 +1,4 @@
-﻿using AudioPlayerEngine;
-using AudioPlayerEngine.Exceptions;
-using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
@@ -8,20 +6,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 {
     public class PlayPauseAudioCommand : CommandBase
     {
-        private readonly AudioPlaybackService _audioPlaybackService;
+        private readonly AudioPlayerService _audioPlayerService;
         private readonly TimerService _timerService;
         private readonly LoadedAudioStore _loadedAudioStore;
-        
+
         private readonly AudioPlayerEventService _audioPlayerEventService;
 
         public PlayPauseAudioCommand(
-            AudioPlaybackService audioPlaybackService,
+            AudioPlayerService audioPlayerService,
             TimerService timerService,
             LoadedAudioStore loadedAudioStore,
             AudioPlayerEventService audioPlayerEventService
         )
         {
-            _audioPlaybackService = audioPlaybackService;
+            _audioPlayerService = audioPlayerService;
             _timerService = timerService;
             _loadedAudioStore = loadedAudioStore;
 
@@ -31,9 +29,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
         public override void Execute(object parameter)
         {
             try
-            {   // refactor to switch
+            {
                 // play if stopped
-                if (_audioPlaybackService.AudioPlayerState == AudioPlayerState.Stopped)
+                if (_audioPlayerService.IsStopped)
                 {
                     if (string.IsNullOrWhiteSpace(_loadedAudioStore.AudioPath))
                     {
@@ -41,35 +39,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                         return;
                     }
 
-                    // get parameters: path, volume, device_number
-                    _audioPlaybackService.PlayAudio(_loadedAudioStore.AudioPath); // throws if no path is set
-                    
+                    _audioPlayerService.PlayAudio(_loadedAudioStore.AudioPath); // throws if no path is set
                     _timerService.StartTimer();
-                    
+
                     _audioPlayerEventService.PublishPlayAudio();
                 }
 
                 // pause audio
-                else if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
+                else if (_audioPlayerService.IsPlaying)
                 {
-                    _audioPlaybackService.PauseAudio();
+                    _audioPlayerService.PauseAudio();
                     _timerService.StopTimer();
-                    _viewModel.AudioPlayerState = AudioPlayerState.Paused;
                 }
 
                 // resume paused
-                else if (_viewModel.AudioPlayerState == AudioPlayerState.Paused)
+                else if (_audioPlayerService.IsPaused)
                 {
                     _audioPlayerService.ResumeAudio();
-                    _viewModel.StartTimer();
-                    _viewModel.AudioPlayerState = AudioPlayerState.Playing;
+                    _timerService.StartTimer();
                 }
-            }
-            catch (AudioPathNotSetException e)
-            {
-                // if there is no path set just return for now
-                // TO DO: error info for user
-                return;
             }
             catch
             {
