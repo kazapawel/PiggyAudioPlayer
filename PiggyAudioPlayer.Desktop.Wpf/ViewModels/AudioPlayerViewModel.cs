@@ -99,6 +99,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             StopAudioCommand = new StopAudioCommand();
 
             _audioPlayerEventService = audioPlayerEventService;
+            
+            // put in event handler for audio stopped event
+            //_viewModel.IsStopped = AudioPlayerState.Stopped;
+
         }
 
         public override void Dispose()

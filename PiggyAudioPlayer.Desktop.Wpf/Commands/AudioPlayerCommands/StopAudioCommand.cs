@@ -6,25 +6,19 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 {
     public class StopAudioCommand : CommandBase
     {
-        private readonly AudioPlayerViewModel _viewModel;
-        private readonly AudioPlayerEventService _audioPlayerEventService;
+        private readonly AudioPlayerService _audioPlayerService;
+        private readonly TimerService _timerService;
 
-        public StopAudioCommand(AudioPlayerViewModel viewModel, AudioPlayerEventService audioPlayerEventService)
+        public StopAudioCommand(AudioPlayerService audioPlayerService, TimerService timerService)
         {
-            _viewModel = viewModel;
-            _audioPlayerEventService = audioPlayerEventService;
+            _audioPlayerService = audioPlayerService;
+            _timerService = timerService;
         }
 
         public override void Execute(object parameter)
         {
-            if (_viewModel.IsStopped == AudioPlayerState.Stopped)
-                return;
-
             _audioPlayerService.StopAudio();
-            _viewModel.StopTimer();
-            _viewModel.IsStopped = AudioPlayerState.Stopped;
-
-            _audioPlayerEventService.PublishStopAudio();
+            _timerService.StopTimer();
         }
     }
 }
