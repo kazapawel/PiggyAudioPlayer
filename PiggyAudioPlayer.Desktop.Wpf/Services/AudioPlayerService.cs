@@ -76,6 +76,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public void StopAudio()
         {
             _audioPlayerState = AudioPlayerState.Stopped;
+            _naudio.StopAudio();
+
             AudioStopped?.Invoke();
         }
 

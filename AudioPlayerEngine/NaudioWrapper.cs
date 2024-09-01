@@ -51,7 +51,7 @@ namespace AudioPlayerEngine
                 // UnspecifiedError calling waveOutOpen
 
                 outputDevice.Init(audioFileReader);
-                outputDevice.Volume = _volume;
+                outputDevice.Volume = 0.5f;//_volume;
                 outputDevice.Play();
             }
             catch (Exception e)

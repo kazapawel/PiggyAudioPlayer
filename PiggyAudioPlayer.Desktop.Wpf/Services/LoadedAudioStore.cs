@@ -2,7 +2,7 @@
 {
     public class LoadedAudioStore
     {
-        private string _audioPath;
+        private string _audioPath = "C:/Do De Te.mp3";
         public string AudioPath
         {
             get => _audioPath;
