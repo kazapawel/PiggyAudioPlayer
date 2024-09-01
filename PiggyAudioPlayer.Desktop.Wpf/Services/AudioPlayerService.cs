@@ -1,5 +1,6 @@
 ﻿using AudioPlayerEngine;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
+using System.Runtime.CompilerServices;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -20,7 +21,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         private readonly TimerService _timerService;
 
         private AudioPlayerState _audioPlayerState;
-
+        private double _volume;
 
         public bool IsPlaying => _audioPlayerState == AudioPlayerState.Playing;
         public bool IsStopped => _audioPlayerState == AudioPlayerState.Stopped;
@@ -28,22 +29,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public event Action AudioPlaybackStarted;
         public event Action AudioPlaybackStopped;
-
-        /// <summary>
-        ///     Audio player's current state.
-        /// </summary>
-        //public AudioPlayerState AudioPlayerState { get; set; }
-        //{
-        //    get => _audioPlayerState;
-        //    set
-        //    {
-        //        if (_audioPlayerState != value)
-        //        {
-        //            _audioPlayerState = value;
-        //            OnPropertyChanged(nameof(AudioPlayerState));
-        //        }
-        //    }
-        //}
 
         public AudioPlayerService(NAudioWrapper naudio)
         {
@@ -59,7 +44,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             // get parameters: path, volume, device_number
 
             _audioPlayerState = AudioPlayerState.Playing;
-            _naudio.PlayAudio(path);
+            _naudio.PlayAudio(path, _volume);
 
             AudioPlaybackStarted?.Invoke();
         }
@@ -67,11 +52,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public void PauseAudio()
         {
             _audioPlayerState = AudioPlayerState.Paused;
-            _naudio.ResumeAudio();
+            _naudio.PauseAudio();
         }
 
         public void ResumeAudio()
         {
+            _naudio.PauseAudio();
             _audioPlayerState = AudioPlayerState.Playing;
         }
 
@@ -83,30 +69,30 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             AudioPlaybackStopped?.Invoke();
         }
 
-        public DateTime GetAudioCurrentTime()
+        public TimeSpan GetAudioCurrentTime()
         {
-            return new DateTime();
+            return _naudio.GetAudioCurrentTime();
         }
 
-        public DateTime GetAudioTotalTime()
+        public TimeSpan GetAudioTotalTime()
         {
-            return new DateTime();
-
+            return _naudio.GetAudioTotalTime();
         }
 
         public double GetAudioPosition()
         {
-            return 0;
+            return _naudio.GetAudioPosition();
         }
         
         public void SetAudioPosition(double position)
         {
-
+            _naudio.SetAudioPosition(position);
         }
 
         public void SetAudioVolume(double volume)
         {
-
+            _volume = volume;
+            _naudio.SetAudioVolume(volume);
         }
 
         private void OnAudioHasEnded(object? sender, EventArgs eventArgs)

@@ -28,7 +28,7 @@ namespace AudioPlayerEngine
         ///     Plays audio located under audio path.
         /// </summary>
         /// <exception cref="AudioPathNotSetException"></exception>
-        public void PlayAudio(string path)
+        public void PlayAudio(string path, double volume)
         {
             if (String.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
@@ -51,13 +51,13 @@ namespace AudioPlayerEngine
                 // UnspecifiedError calling waveOutOpen
 
                 outputDevice.Init(audioFileReader);
-                outputDevice.Volume = 0.5f;//_volume;
+                outputDevice.Volume = (float)(volume / 100);
                 outputDevice.Play();
             }
-            catch (Exception e)
+            catch
             {
                 DisposeDevices();
-                return;
+                throw;
             }
         }
 
@@ -99,11 +99,9 @@ namespace AudioPlayerEngine
         /// </summary>
         public double GetAudioPosition()
         {
-            if (outputDevice is null && audioFileReader is null)
+            if (outputDevice is null || audioFileReader is null)
                 return 0;
 
-            var a = (double)(audioFileReader.Position * 100) / audioFileReader.Length;
-            var b = (double)(audioFileReader.Position / audioFileReader.Length) * 100;
             return (double)(audioFileReader.Position * 100) / audioFileReader.Length;
         }
 
@@ -141,10 +139,8 @@ namespace AudioPlayerEngine
         /// </summary>
         public void SetAudioVolume(double volume)
         {
-            _volume = (float)(volume / 100);
-
             if (outputDevice is not null)
-                outputDevice.Volume = _volume;
+                outputDevice.Volume = (float)(volume / 100);
         }
 
         #endregion
