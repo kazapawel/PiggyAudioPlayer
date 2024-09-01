@@ -16,16 +16,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly TimerService _timerService;
         private readonly LoadedAudioStore _loadedAudioStore;
 
-        //private readonly AudioPlayerService audioPlayerService;
-
-        //private bool _isStopped;
         #endregion
         #region Properties
 
         /// <summary>
         ///     Audio player's current state.
         /// </summary>
-        public bool IsStopped => _audioPlayerService.IsStopped;
+        public bool IsNotStopped => !_audioPlayerService.IsStopped;
         //{
         //    get => 
         //    set
@@ -41,10 +38,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Current time of loaded audio content.
         /// </summary>
-        public string TimeCurrent
-        {
-            get => _audioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
-        }
+        public string TimeCurrent => _audioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
 
         /// <summary>
         ///     Total time of loaded audio content.
@@ -87,7 +81,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            TimerService timerService,
             LoadedAudioStore loadedAudioStore
         )
         {
@@ -121,7 +114,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioStopped()
         {
-            OnPropertyChanged(nameof(IsStopped));
+            OnPropertyChanged(nameof(IsNotStopped));
         }
 
         public override void Dispose()

@@ -2,7 +2,7 @@
 {
     public class MainViewModel : ViewModelBase
     {
-        public AudioPlayerViewModel AudioPlayer { get; set; }
+        public AudioPlayerViewModel AudioPlayerViewModel { get; set; }
         public PlaylistManagerViewModel PlaylistManagerViewModel { get; set; }
         public SettingsViewModel SettingsViewModel { get; set; }
 
@@ -12,7 +12,7 @@
             SettingsViewModel settingsViewModel
         )
         {
-            AudioPlayer = audioPlayerViewModel;
+            AudioPlayerViewModel = audioPlayerViewModel;
             PlaylistManagerViewModel = playlistManagerViewModel;
             SettingsViewModel = settingsViewModel;
         }

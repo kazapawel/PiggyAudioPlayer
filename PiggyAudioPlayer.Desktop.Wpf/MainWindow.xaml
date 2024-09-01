@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf" 
-        xmlns:viewModels="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.ViewModels" xmlns:controls="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.Controls"
+        xmlns:viewModels="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.ViewModels" xmlns:controls="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.Controls" d:DataContext="{d:DesignInstance Type=viewModels:MainViewModel}"
         mc:Ignorable="d"
         Title="MainWindow"         
         MinWidth="370"
@@ -88,7 +88,7 @@
                     Height="45"
                     Width="45"
                     Content="prev"
-                    Command="{Binding PlaylistManagerViewModel.GoPreviousCommand}"/>
+                    Command="{Binding AudioPlayerViewModel.GoPreviousCommad}"/>
                 <!--Tag="pack://application:,,,/Images/Modern/Transport/previoustrack_modern.png"                   
                     Style="{StaticResource ModernImageButton}" 
                     Command="{Binding PlaylistVM.PreviousTrackCommand}"-->
@@ -100,7 +100,7 @@
                     Height="45"
                     x:Name="playButton"
                     Content="PLAY"
-                    Command="{Binding AudioPlayer.PlayPauseAudioCommand}"/>
+                    Command="{Binding AudioPlayerViewModel.PlayPauseAudioCommand}"/>
                 <!--Style="{StaticResource ModernImageButton}"
                     Tag="{Binding AudioPlayerVM.IsPlaying, Converter={StaticResource BoolToImageConverter }, Mode=OneWay}"
                     Command="{Binding AudioPlayerVM.PlayPauseAudioCommand}"-->
@@ -112,7 +112,7 @@
                     Height="45"
                     x:Name="stopButton"
                     Content="STOP"
-                    Command="{Binding AudioPlayer.StopAudioCommand}"/>
+                    Command="{Binding AudioPlayerViewModel.StopAudioCommand}"/>
                 <!--Style="{StaticResource ModernImageButton}" 
                     Tag="pack://application:,,,/Images/Modern/Transport/stop_modern.png"
                     Command="{Binding AudioPlayerVM.StopAudioCommand}"-->
@@ -124,7 +124,7 @@
                     Height="45"
                     x:Name="nextTrackButton"
                     Content="next"
-                    Command="{Binding PlaylistManagerViewModel.GoNextCommand}"/>
+                    Command="{Binding AudioPlayerViewModel.GoNextCommad}"/>
                 <!--Style="{StaticResource ModernImageButton}" 
                     Tag="pack://application:,,,/Images/Modern/Transport/nexttrack_modern.png"-->
 
@@ -146,7 +146,7 @@
                     IsMoveToPointEnabled="True"
                     Minimum="0"
                     Maximum="100"
-                    Value="{Binding AudioPlayer.Volume, Mode=OneWayToSource}"
+                    Value="{Binding AudioPlayerViewModel.Volume, Mode=OneWayToSource}"
                     MouseMove="OnMouseMove"
                     PreviewMouseUp="OnPreviewMouseUp"/>
 
@@ -206,7 +206,7 @@
                 Grid.Column="0">
                 <TextBlock.Style>
                     <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Text" Value="{Binding AudioPlayer.TimeCurrent}"/>
+                        <Setter Property="Text" Value="{Binding AudioPlayerViewModel.TimeCurrent}"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding ThumbEnabled, ElementName=audioPositionSlider}" Value="False">
                                 <Setter Property="Text" Value="--:--"/>
@@ -220,15 +220,15 @@
             <controls:PositionSlider
                 Grid.Column="1"
                 x:Name="audioPositionSlider"
-                SliderValue="{Binding AudioPlayer.Position, Mode=TwoWay}"
-                ThumbEnabled="{Binding AudioPlayer.AudioPlayerState, Converter={StaticResource AudioPlayerStateToBooleanConverter}}"/>
+                SliderValue="{Binding AudioPlayerViewModel.Position, Mode=TwoWay}"
+                ThumbEnabled="{Binding AudioPlayerViewModel.IsNotStopped}"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
                 Grid.Column="2">
                 <TextBlock.Style>
                     <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Text" Value="{Binding AudioPlayer.TimeTotal}"/>
+                        <Setter Property="Text" Value="{Binding AudioPlayerViewModel.TimeTotal}"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding ThumbEnabled, ElementName=audioPositionSlider}" Value="False">
                                 <Setter Property="Text" Value="--:--"/>

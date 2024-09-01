@@ -81,17 +81,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public DateTime GetAudioCurrentTime()
         {
-
+            return new DateTime();
         }
 
         public DateTime GetAudioTotalTime()
         {
+            return new DateTime();
 
         }
 
         public double GetAudioPosition()
         {
-
+            return 0;
         }
         
         public void SetAudioPosition(double position)

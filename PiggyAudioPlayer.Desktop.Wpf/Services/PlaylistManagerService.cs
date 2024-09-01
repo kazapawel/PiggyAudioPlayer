@@ -25,31 +25,31 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _audioPlayerEventService = audioPlayerEventService;
         }
 
-        public PlaylistItemViewModel GetNextItem()
-        {
-            var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
+    //    public PlaylistItemViewModel GetNextItem()
+    //    {
+    //        var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
 
-            var loadedItem = nextIndex < CurrentPlaylist.Count
-                ? CurrentPlaylist[nextIndex]
-                : null;
+    //        var loadedItem = nextIndex < CurrentPlaylist.Count
+    //            ? CurrentPlaylist[nextIndex]
+    //            : null;
 
-            return loadedItem;
-        }
+    //        return loadedItem;
+    //    }
 
-        public PlaylistItemViewModel GetPreviousItem()
-        {
-            var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) - 1;
+    //    public PlaylistItemViewModel GetPreviousItem()
+    //    {
+    //        var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) - 1;
 
-            var loadedItem = nextIndex >= 0
-                ? CurrentPlaylist[nextIndex]
-                : null;
+    //        var loadedItem = nextIndex >= 0
+    //            ? CurrentPlaylist[nextIndex]
+    //            : null;
 
-            return loadedItem;
-        }
+    //        return loadedItem;
+    //    }
 
-        public void SetRandomItem()
-        {
+    //    public void SetRandomItem()
+    //    {
 
-        }
+    //    }
     }
 }

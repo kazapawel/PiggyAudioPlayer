@@ -29,9 +29,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public bool ShuffleOn { get; set; }
 
-        public ICommand GoNextCommand { get; set; }
 
-        public ICommand GoPreviousCommand { get; set; }
 
         /// <summary>
         ///     Default constructor.
@@ -39,18 +37,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public PlaylistManagerViewModel(PlaylistManagerService playlistManagerService)
         {
             _playlistManagerService = playlistManagerService;
-            GoNextCommand = new GoNextCommand(this, _loadedAudioService);
-            GoPreviousCommand = new GoPreviousCommand(this, _loadedAudioService);
         }
-
-
-
-
-
-
-
-
-
             //_audioPlayerEventService.RequestAudio += OnRequestAudio;
             //_audioPlayerEventService.AudioPlayed += OnAudioPlayed;
             //_audioPlayerEventService.AudioStopped += OnAudioStopped;
@@ -60,15 +47,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             SetFirstTrackAsLoaded();
         }
 
-        private void OnAudioPlayed()
-        {
-            LoadedItem.IsPlaying = true;
-        }
+        //private void OnAudioPlayed()
+        //{
+        //    LoadedItem.IsPlaying = true;
+        //}
 
-        private void OnAudioStopped()
-        {
-            LoadedItem.IsPlaying = false;
-        }
+        //private void OnAudioStopped()
+        //{
+        //    LoadedItem.IsPlaying = false;
+        //}
 
 
 
@@ -80,20 +67,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private void AddItemsToPlaylist()
         {
             CurrentPlaylist = new ObservableCollection<PlaylistItemViewModel>();
-            foreach(var item in _playlistRepository.GetAllTracks())
-            {
-                CurrentPlaylist.Add(new PlaylistItemViewModel(item));
-            }
+            //foreach(var item in _playlistRepository.GetAllTracks())
+            //{
+            //    CurrentPlaylist.Add(new PlaylistItemViewModel(item));
+            //}
         }
 
         // TO DO: this should be command on opening application maybe
         private void SetFirstTrackAsLoaded()
         {
-            if (CurrentPlaylist.Any())
-            {
-                LoadedItem = CurrentPlaylist.First();
-                _loadedAudioService.AudioPath = LoadedItem.Path; // this will be in command on window loaded
-            }
+            //if (CurrentPlaylist.Any())
+            //{
+            //    LoadedItem = CurrentPlaylist.First();
+            //    _loadedAudioService.AudioPath = LoadedItem.Path; // this will be in command on window loaded
+            //}
         }
 
 
@@ -143,9 +130,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public override void Dispose()
         {
-            _audioPlayerEventService.RequestAudio -= OnRequestAudio;
-            _audioPlayerEventService.AudioPlayed -= OnAudioPlayed;
-            _audioPlayerEventService.AudioStopped -= OnAudioStopped;
 
             base.Dispose();
         }
