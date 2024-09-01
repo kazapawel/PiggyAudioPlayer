@@ -12,31 +12,31 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region Private Fields
 
-        private readonly AudioPlaybackService _audioPlaybackService;
+        private readonly AudioPlayerService _audioPlayerService;
         private readonly TimerService _timerService;
         private readonly LoadedAudioStore _loadedAudioStore;
 
         //private readonly AudioPlayerService audioPlayerService;
 
-        private bool _isStopped;
+        //private bool _isStopped;
         #endregion
         #region Properties
 
         /// <summary>
         ///     Audio player's current state.
         /// </summary>
-        public bool IsStopped
-        {
-            get => _isStopped;
-            set
-            {
-                if (_isStopped != value)
-                {
-                    _isStopped = value;
-                    OnPropertyChanged(nameof(IsStopped));
-                }
-            }
-        }
+        public bool IsStopped => _audioPlayerService.IsStopped;
+        //{
+        //    get => 
+        //    set
+        //    {
+        //        if (_isStopped != value)
+        //        {
+        //            _isStopped = value;
+        //            OnPropertyChanged(nameof(IsStopped));
+        //        }
+        //    }
+        //}
 
         /// <summary>
         ///     Current time of loaded audio content.
@@ -86,27 +86,48 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         ///     Default constructor.
         /// </summary>
         public AudioPlayerViewModel(
-            AudioPlaybackService audioPlaybackService,
+            AudioPlayerService audioPlayerService,
             TimerService timerService,
             LoadedAudioStore loadedAudioStore
         )
         {
-            _audioPlaybackService = audioPlaybackService;
+            _audioPlayerService = audioPlayerService;
             _timerService = new TimerService(this);
             _loadedAudioStore = loadedAudioStore;
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommand();
-            StopAudioCommand = new StopAudioCommand();
+            PlayPauseAudioCommand = new PlayPauseAudioCommand(
+                _audioPlayerService,
+                _timerService,
+                _loadedAudioStore
+            );
 
-            _audioPlayerEventService = audioPlayerEventService;
-            
-            // put in event handler for audio stopped event
-            //_viewModel.IsStopped = AudioPlayerState.Stopped;
+            StopAudioCommand = new StopAudioCommand(
+                _audioPlayerService,
+                _timerService
+            );
 
+            GoNextCommad = new GoNextCommand(
+                _audioPlayerService, 
+                _timerService
+            );
+
+            GoPreviousCommad = new GoPreviousCommand(
+                _audioPlayerService,
+                _timerService
+            );
+
+            _audioPlayerService.AudioStopped += OnAudioStopped;
+        }
+
+        private void OnAudioStopped()
+        {
+            OnPropertyChanged(nameof(IsStopped));
         }
 
         public override void Dispose()
         {
+            _audioPlayerService.AudioStopped -= OnAudioStopped;
+
             base.Dispose();
         }
     }

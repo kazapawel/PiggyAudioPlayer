@@ -16,7 +16,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf
             // services
             var loadedAudioStore = new LoadedAudioStore();
             var audioPlayerEventService = new AudioPlayerEventService();
-            var audioPlayerService = new AudioPlaybackService();
+            var audioPlayerService = new NAudioWrapper();
 
             var audioPlayerViewModel = new AudioPlayerViewModel(
                 audioPlayerService,

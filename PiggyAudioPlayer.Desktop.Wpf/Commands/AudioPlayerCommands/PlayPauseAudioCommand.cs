@@ -10,20 +10,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
         private readonly TimerService _timerService;
         private readonly LoadedAudioStore _loadedAudioStore;
 
-        private readonly AudioPlayerEventService _audioPlayerEventService;
+        //private readonly AudioPlayerEventService _audioPlayerEventService;
 
         public PlayPauseAudioCommand(
             AudioPlayerService audioPlayerService,
             TimerService timerService,
-            LoadedAudioStore loadedAudioStore,
-            AudioPlayerEventService audioPlayerEventService
+            LoadedAudioStore loadedAudioStore
+            //AudioPlayerEventService audioPlayerEventService
         )
         {
             _audioPlayerService = audioPlayerService;
             _timerService = timerService;
             _loadedAudioStore = loadedAudioStore;
 
-            _audioPlayerEventService = audioPlayerEventService;
+            //_audioPlayerEventService = audioPlayerEventService;
         }
 
         public override void Execute(object parameter)
@@ -35,14 +35,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 {
                     if (string.IsNullOrWhiteSpace(_loadedAudioStore.AudioPath))
                     {
-                        _audioPlayerEventService.PublishRequestAudio();
+                        //_audioPlayerEventService.PublishRequestAudio();
                         return;
                     }
 
                     _audioPlayerService.PlayAudio(_loadedAudioStore.AudioPath); // throws if no path is set
                     _timerService.StartTimer();
 
-                    _audioPlayerEventService.PublishPlayAudio();
+                    //_audioPlayerEventService.PublishPlayAudio();
                 }
 
                 // pause audio
