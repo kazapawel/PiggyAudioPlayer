@@ -1,6 +1,5 @@
 ﻿using AudioPlayerEngine;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using System.Runtime.CompilerServices;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -27,7 +26,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public bool IsStopped => _audioPlayerState == AudioPlayerState.Stopped;
         public bool IsPaused => _audioPlayerState == AudioPlayerState.Paused;
 
-        public event Action AudioStopped;
+        public event Action AudioPlaybackStarted;
+        public event Action AudioPlaybackStopped;
 
         /// <summary>
         ///     Audio player's current state.
@@ -60,6 +60,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
             _audioPlayerState = AudioPlayerState.Playing;
             _naudio.PlayAudio(path);
+
+            AudioPlaybackStarted?.Invoke();
         }
 
         public void PauseAudio()
@@ -78,7 +80,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _audioPlayerState = AudioPlayerState.Stopped;
             _naudio.StopAudio();
 
-            AudioStopped?.Invoke();
+            AudioPlaybackStopped?.Invoke();
         }
 
         public DateTime GetAudioCurrentTime()
@@ -107,7 +109,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         }
 
-        private void OnAudioHasEnded(object sender, EventArgs eventArgs)
+        private void OnAudioHasEnded(object? sender, EventArgs eventArgs)
         {
             _timerService.StopTimer();
             _audioPlayerState = AudioPlayerState.Stopped;

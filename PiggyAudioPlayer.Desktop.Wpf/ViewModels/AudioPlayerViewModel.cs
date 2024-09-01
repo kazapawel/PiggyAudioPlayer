@@ -20,20 +20,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region Properties
 
         /// <summary>
-        ///     Audio player's current state.
+        ///     Flag indicating that audio playback is playing or paused.
         /// </summary>
         public bool IsNotStopped => !_audioPlayerService.IsStopped;
-        //{
-        //    get => 
-        //    set
-        //    {
-        //        if (_isStopped != value)
-        //        {
-        //            _isStopped = value;
-        //            OnPropertyChanged(nameof(IsStopped));
-        //        }
-        //    }
-        //}
 
         /// <summary>
         ///     Current time of loaded audio content.
@@ -109,17 +98,24 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 _timerService
             );
 
-            _audioPlayerService.AudioStopped += OnAudioStopped;
+            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
+            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
         }
 
-        private void OnAudioStopped()
+        private void OnAudioPlaybackStarted()
+        {
+            OnPropertyChanged(nameof(IsNotStopped));
+        }
+
+        private void OnAudioPlaybackStopped()
         {
             OnPropertyChanged(nameof(IsNotStopped));
         }
 
         public override void Dispose()
         {
-            _audioPlayerService.AudioStopped -= OnAudioStopped;
+            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
+            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
 
             base.Dispose();
         }
