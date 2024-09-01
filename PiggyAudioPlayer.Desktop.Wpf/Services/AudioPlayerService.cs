@@ -1,6 +1,4 @@
 ﻿using AudioPlayerEngine;
-using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using System.Runtime.CompilerServices;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -17,8 +15,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
     public class AudioPlayerService : IDisposable
     {
         private readonly NAudioWrapper _naudio;
-        private readonly LoadedAudioStore _loadedAudioStore;
-        private readonly TimerService _timerService;
 
         private AudioPlayerState _audioPlayerState;
         private double _volume;
@@ -29,11 +25,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public event Action AudioPlaybackStarted;
         public event Action AudioPlaybackStopped;
+        public event Action AudioPlaybackEnded;
 
         public AudioPlayerService(NAudioWrapper naudio)
         {
             _naudio = naudio;
-            _naudio.AudioHasEndedEvent += OnAudioHasEnded;
+            _naudio.AudioEnded += OnAudioEnded;
         }
 
         /// <summary>
@@ -41,7 +38,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// </summary>
         public void PlayAudio(string path)
         {
-            // get parameters: path, volume, device_number
+            // get parameters: path, volume, device_number, latency
 
             _audioPlayerState = AudioPlayerState.Playing;
             _naudio.PlayAudio(path, _volume);
@@ -57,7 +54,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public void ResumeAudio()
         {
-            _naudio.PauseAudio();
+            _naudio.ResumeAudio();
             _audioPlayerState = AudioPlayerState.Playing;
         }
 
@@ -95,18 +92,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _naudio.SetAudioVolume(volume);
         }
 
-        private void OnAudioHasEnded(object? sender, EventArgs eventArgs)
+        private void OnAudioEnded(object? sender, EventArgs eventArgs)
         {
-            _timerService.StopTimer();
             _audioPlayerState = AudioPlayerState.Stopped;
 
-            //LoadedTrack = ShuffleOn
-            //    ? PlaylistViewModel.GoRandomTrack()
-            //    : PlaylistViewModel.GoNextTrack();
-
-            //_audioPlayerService.PlayAudio(LoadedTrack.Path);
-            //StartTimer();
-            //IsStopped = IsStopped.Playing;
+            AudioPlaybackEnded?.Invoke();
         }
 
         private void OnAudioLoaded()
@@ -131,8 +121,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public void Dispose()
         {
-            _naudio.AudioHasEndedEvent -= OnAudioHasEnded;
-            _loadedAudioStore.AudioLoaded -= OnAudioLoaded;
+            _naudio.AudioEnded -= OnAudioEnded;
         }
     }
 }

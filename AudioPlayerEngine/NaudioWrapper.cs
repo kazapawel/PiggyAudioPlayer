@@ -11,7 +11,6 @@ namespace AudioPlayerEngine
         private WaveOutEvent? outputDevice;
         private MediaFoundationReader? audioFileReader; // wave stream
         private bool stoppedBeforeEnd;
-        private float _volume;
 
         #endregion
         #region PublicProperties
@@ -19,7 +18,7 @@ namespace AudioPlayerEngine
         /// <summary>
         ///     Triggered when audio stream reaches and end.
         /// </summary>
-        public event EventHandler AudioHasEndedEvent;
+        public event EventHandler AudioEnded;
 
         #endregion
         #region PublicMethods
@@ -153,7 +152,7 @@ namespace AudioPlayerEngine
             {
                 // it is important to dispose before raising an event
                 DisposeDevices();
-                AudioHasEndedEvent?.Invoke(this, null);
+                AudioEnded?.Invoke(this, null);
             }
             else
                 stoppedBeforeEnd = false;

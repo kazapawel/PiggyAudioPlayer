@@ -89,7 +89,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             );
 
             GoNextCommad = new GoNextCommand(
-                _audioPlayerService, 
+                _audioPlayerService,
                 _timerService
             );
 
@@ -98,24 +98,19 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 _timerService
             );
 
-            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
-            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
+            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackChanged;
+            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackChanged;
+            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackChanged;
         }
 
-        private void OnAudioPlaybackStarted()
-        {
-            OnPropertyChanged(nameof(IsNotStopped));
-        }
-
-        private void OnAudioPlaybackStopped()
+        private void OnAudioPlaybackChanged()
         {
             OnPropertyChanged(nameof(IsNotStopped));
         }
 
         public override void Dispose()
         {
-            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
-            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
+            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackChanged;
 
             base.Dispose();
         }
