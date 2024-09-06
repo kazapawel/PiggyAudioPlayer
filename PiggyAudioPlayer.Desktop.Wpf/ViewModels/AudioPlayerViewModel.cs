@@ -74,13 +74,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         )
         {
             _audioPlayerService = audioPlayerService;
-            _timerService = new TimerService(this);
             _loadedAudioStore = loadedAudioStore;
+            _timerService = new TimerService(this);
 
             PlayPauseAudioCommand = new PlayPauseAudioCommand(
                 _audioPlayerService,
-                _timerService,
-                _loadedAudioStore
+                _loadedAudioStore,
+                _timerService
             );
 
             StopAudioCommand = new StopAudioCommand(
@@ -98,19 +98,24 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 _timerService
             );
 
-            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackChanged;
-            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackChanged;
-            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackChanged;
+            //_audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackChanged;
+            //_audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackChanged;
+            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
         }
 
-        private void OnAudioPlaybackChanged()
+        private void OnAudioPlaybackEnded()
         {
+            OnPropertyChanged(nameof(IsNotStopped));
+
+            var nextTrack = _trackProvider.GetNextTrack();
+            _audioPlayerService.PlayAudio(nextTrack);
+            
             OnPropertyChanged(nameof(IsNotStopped));
         }
 
         public override void Dispose()
         {
-            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackChanged;
+            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackEnded;
 
             base.Dispose();
         }

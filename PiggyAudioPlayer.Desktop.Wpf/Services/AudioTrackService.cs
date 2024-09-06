@@ -1,12 +1,28 @@
-﻿using TagLib;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models;
+using TagLib;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.Models
+namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
-    public class PlaylistRepositoryTest
+    /// <summary>
+    /// Transforms audio paths (string and id from playlist) into dtos using TagLib.
+    /// </summary>
+    public class AudioTrackService
     {
+        private readonly AudioFileRepository _audioFileRepository;
+
+        public AudioTrackService()
+        {
+            _audioFileRepository = new AudioFileRepository(); // for now
+        }
+
         public IEnumerable<AudioFileDto> GetAllTracks()
         {
-            return GetFromFile().Select(CreateAudioFileDto);
+            return _audioFileRepository.GetAll().Select(CreateAudioFileDto);
+        }
+
+        public void SaveAllTracks(IEnumerable<AudioFileDto> tracks)
+        {
+            throw new NotImplementedException();
         }
 
         // quick and dirty...
@@ -69,17 +85,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models
             return audioFileDto;
         }
 
-        private Dictionary<int, string> GetFromFile()
-        {
-            var dict = new Dictionary<int, string>
-            {
-                {1, "C:/mos.mp3" },
-                {2,"C:/Do De Te.mp3" },
-                {3,"C:/Blu Mar Ten.mp3" },
-                //{4,"" },
-            };
+        
 
-            return dict;
-        }
+
     }
 }

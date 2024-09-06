@@ -38,7 +38,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _viewModel.OnPropertyChanged(nameof(_viewModel.TimeCurrent));
 
             // updates total time
-            _viewModel.OnPropertyChanged(nameof(_viewModel.TimeTotal));
+            //_viewModel.OnPropertyChanged(nameof(_viewModel.TimeTotal));
 
             // updates audio position
             _viewModel.OnPropertyChanged(nameof(_viewModel.Position));

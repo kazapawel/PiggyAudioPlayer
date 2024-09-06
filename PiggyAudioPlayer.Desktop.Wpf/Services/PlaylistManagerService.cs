@@ -1,13 +1,10 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models;
-using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
+﻿using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
     public class PlaylistManagerService
     {
-        private readonly PlaylistRepositoryTest _playlistRepository;
-        private readonly LoadedAudioStore _loadedAudioStore;
-        private readonly AudioPlayerEventService _audioPlayerEventService;
+        private readonly AudioTrackService _playlistRepository;
 
         /// <summary>
         ///     Item selected from all tracks from all playlists.
@@ -15,14 +12,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public PlaylistItemViewModel LoadedItem { get; set; }
 
         public PlaylistManagerService(
-            PlaylistRepositoryTest playlistRepository,
-            LoadedAudioStore loadedAudioStore,
-            AudioPlayerEventService audioPlayerEventService
+            AudioTrackService playlistRepository
         )
         {
             _playlistRepository = playlistRepository;
-            _loadedAudioStore = loadedAudioStore;
-            _audioPlayerEventService = audioPlayerEventService;
         }
 
     //    public PlaylistItemViewModel GetNextItem()

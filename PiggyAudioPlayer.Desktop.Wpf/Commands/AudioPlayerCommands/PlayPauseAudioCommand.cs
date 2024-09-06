@@ -7,15 +7,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     public class PlayPauseAudioCommand : CommandBase
     {
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly TimerService _timerService;
         private readonly LoadedAudioStore _loadedAudioStore;
+        private readonly TimerService _timerService;
 
         //private readonly AudioPlayerEventService _audioPlayerEventService;
 
         public PlayPauseAudioCommand(
             AudioPlayerService audioPlayerService,
-            TimerService timerService,
-            LoadedAudioStore loadedAudioStore
+            LoadedAudioStore loadedAudioStore,
+            TimerService timerService
             //AudioPlayerEventService audioPlayerEventService
         )
         {
