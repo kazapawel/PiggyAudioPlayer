@@ -6,11 +6,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
     /// <summary>
     /// Transforms audio paths (string and id from playlist) into dtos using TagLib.
     /// </summary>
-    public class AudioTrackService
+    public class PlaylistService
     {
         private readonly AudioFileRepository _audioFileRepository;
 
-        public AudioTrackService()
+        public PlaylistService()
         {
             _audioFileRepository = new AudioFileRepository(); // for now
         }
@@ -85,8 +85,31 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             return audioFileDto;
         }
 
-        
+        //    public PlaylistItemViewModel GetNextItem()
+        //    {
+        //        var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
 
+        //        var loadedItem = nextIndex < CurrentPlaylist.Count
+        //            ? CurrentPlaylist[nextIndex]
+        //            : null;
 
+        //        return loadedItem;
+        //    }
+
+        //    public PlaylistItemViewModel GetPreviousItem()
+        //    {
+        //        var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) - 1;
+
+        //        var loadedItem = nextIndex >= 0
+        //            ? CurrentPlaylist[nextIndex]
+        //            : null;
+
+        //        return loadedItem;
+        //    }
+
+        //    public void SetRandomItem()
+        //    {
+
+        //    }
     }
 }

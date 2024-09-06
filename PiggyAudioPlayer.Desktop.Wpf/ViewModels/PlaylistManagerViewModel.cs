@@ -7,7 +7,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistManagerViewModel : ViewModelBase
     {
-        private readonly PlaylistManagerService _playlistManagerService;
 
         /// <summary>
         ///     Currently selected playlist (there will be many tabs with playlists).
@@ -20,23 +19,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public PlaylistItemViewModel CurrentPlaylistSelectedItem { get; set; }
 
         /// <summary>
-        ///     Flag that indicates loop state.
-        /// </summary>
-        public bool LoopOn { get; set; }
-
-        /// <summary>
-        ///     Flag that indicates random play state.
-        /// </summary>
-        public bool ShuffleOn { get; set; }
-
-
-
-        /// <summary>
         ///     Default constructor.
         /// </summary>
-        public PlaylistManagerViewModel(PlaylistManagerService playlistManagerService)
+        public PlaylistManagerViewModel()
         {
-            _playlistManagerService = playlistManagerService;
         }
             //_audioPlayerEventService.RequestAudio += OnRequestAudio;
             //_audioPlayerEventService.AudioPlayed += OnAudioPlayed;

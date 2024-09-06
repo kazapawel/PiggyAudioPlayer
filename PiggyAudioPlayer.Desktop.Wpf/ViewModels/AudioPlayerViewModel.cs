@@ -2,6 +2,7 @@
 using PiggyAudioPlayer.Desktop.Wpf.Commands;
 using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
+using PiggyAudioPlayer.Desktop.Wpf.Stores;
 using System.Configuration;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -14,7 +15,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private readonly AudioPlayerService _audioPlayerService;
         private readonly TimerService _timerService;
-        private readonly LoadedAudioStore _loadedAudioStore;
+        private readonly PlaylistStore _playlistStore;
 
         #endregion
         #region Properties
@@ -55,6 +56,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             set => _audioPlayerService.SetAudioVolume(value);
         }
 
+        /// <summary>
+        ///     Flag that indicates loop state.
+        /// </summary>
+        public bool LoopOn { get; set; }
+
+        /// <summary>
+        ///     Flag that indicates random play state.
+        /// </summary>
+        public bool ShuffleOn { get; set; }
+
         #endregion
         #region Commands
 
@@ -70,16 +81,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            LoadedAudioStore loadedAudioStore
+            PlaylistStore playlistStore
         )
         {
             _audioPlayerService = audioPlayerService;
-            _loadedAudioStore = loadedAudioStore;
+            _playlistStore = playlistStore;
             _timerService = new TimerService(this);
 
             PlayPauseAudioCommand = new PlayPauseAudioCommand(
                 _audioPlayerService,
-                _loadedAudioStore,
+                _playlistStore,
                 _timerService
             );
 
@@ -105,12 +116,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackEnded()
         {
-            OnPropertyChanged(nameof(IsNotStopped));
+            //OnPropertyChanged(nameof(IsNotStopped));
+            _timerService.StopTimer();
 
-            var nextTrack = _trackProvider.GetNextTrack();
-            _audioPlayerService.PlayAudio(nextTrack);
-            
-            OnPropertyChanged(nameof(IsNotStopped));
+            var nextTrack = ShuffleOn
+                ? _playlistStore.GetRandomTrack()
+                : _playlistStore.GetNextTrack();
+
+            _audioPlayerService.PlayAudio(nextTrack.Path);
+            _timerService.StartTimer();
+
+            //OnPropertyChanged(nameof(IsNotStopped));
         }
 
         public override void Dispose()

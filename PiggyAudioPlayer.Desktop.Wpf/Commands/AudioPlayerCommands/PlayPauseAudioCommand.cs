@@ -1,5 +1,6 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
+using PiggyAudioPlayer.Desktop.Wpf.Stores;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
@@ -7,21 +8,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     public class PlayPauseAudioCommand : CommandBase
     {
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly LoadedAudioStore _loadedAudioStore;
+        private readonly PlaylistStore _playlistStore;
         private readonly TimerService _timerService;
 
         //private readonly AudioPlayerEventService _audioPlayerEventService;
 
         public PlayPauseAudioCommand(
             AudioPlayerService audioPlayerService,
-            LoadedAudioStore loadedAudioStore,
+            PlaylistStore loadedAudioStore,
             TimerService timerService
             //AudioPlayerEventService audioPlayerEventService
         )
         {
             _audioPlayerService = audioPlayerService;
             _timerService = timerService;
-            _loadedAudioStore = loadedAudioStore;
+            _playlistStore = loadedAudioStore;
 
             //_audioPlayerEventService = audioPlayerEventService;
         }
@@ -33,13 +34,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 // play if stopped
                 if (_audioPlayerService.IsStopped)
                 {
-                    if (string.IsNullOrWhiteSpace(_loadedAudioStore.AudioPath))
+                    var currentTrack = _playlistStore.GetCurrentTrack();
+                    if (string.IsNullOrWhiteSpace(currentTrack.Path))
                     {
-                        //_audioPlayerEventService.PublishRequestAudio();
                         return;
                     }
 
-                    _audioPlayerService.PlayAudio(_loadedAudioStore.AudioPath); // throws if no path is set
+                    _audioPlayerService.PlayAudio(currentTrack.Path); // throws if no path is set
                     _timerService.StartTimer();
 
                     //_audioPlayerEventService.PublishPlayAudio();

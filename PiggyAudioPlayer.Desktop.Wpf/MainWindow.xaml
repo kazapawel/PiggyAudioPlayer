@@ -78,7 +78,7 @@
                     Width="26"
                     Height="26"
                     Content="Loop"
-                    IsChecked="{Binding PlaylistManagerViewModel.LoopOn}"/>
+                    IsChecked="{Binding AudioPlayerViewModel.LoopOn}"/>
                 <!--Style="{StaticResource LoopCheckbox}"
                     IsChecked="{Binding PlaylistVM.LoopOn, Mode=OneWayToSource}"-->
 
@@ -134,7 +134,7 @@
                     Width="26"
                     Height="26"
                     Content="S"
-                    IsChecked="{Binding PlaylistManagerViewModel.ShuffleOn}"/>
+                    IsChecked="{Binding AudioPlayerViewModel.ShuffleOn}"/>
                 <!--Style="{StaticResource ShuffleCheckbox}"
                     IsChecked="{Binding PlaylistVM.ShuffleOn, Mode=OneWayToSource}"-->
 

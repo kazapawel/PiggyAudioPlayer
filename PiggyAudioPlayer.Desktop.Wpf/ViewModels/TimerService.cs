@@ -28,6 +28,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             // updates audio position
             _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
+
+            _viewModel.OnPropertyChanged(nameof(_viewModel.IsNotStopped));
         }
 
         public void StopTimer()
@@ -42,6 +44,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             // updates audio position
             _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
+
+            _viewModel.OnPropertyChanged(nameof(_viewModel.IsNotStopped));
+
         }
 
         private void TimerTick(object? sender, EventArgs e)
