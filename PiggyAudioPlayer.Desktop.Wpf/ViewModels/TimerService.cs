@@ -2,6 +2,9 @@
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
+    /// <summary>
+    /// Viewmodel updater class. It uses DispatcherTimer to update viewmodel properties every time interval.
+    /// </summary>
     public class TimerService
     {
         private readonly DispatcherTimer _timer;
@@ -29,6 +32,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             // updates audio position
             _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
 
+            // updates state flag
             _viewModel.OnPropertyChanged(nameof(_viewModel.IsNotStopped));
         }
 
@@ -39,14 +43,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             // updates current time
             _viewModel.OnPropertyChanged(nameof(_viewModel.TimeCurrent));
 
-            // updates total time
-            //_viewModel.OnPropertyChanged(nameof(_viewModel.TimeTotal));
-
             // updates audio position
             _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
 
+            // updates state flag
             _viewModel.OnPropertyChanged(nameof(_viewModel.IsNotStopped));
-
         }
 
         private void TimerTick(object? sender, EventArgs e)

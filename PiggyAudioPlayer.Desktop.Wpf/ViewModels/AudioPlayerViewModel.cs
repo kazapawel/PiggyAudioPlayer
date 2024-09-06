@@ -109,14 +109,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 _timerService
             );
 
-            //_audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackChanged;
-            //_audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackChanged;
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
         }
 
         private void OnAudioPlaybackEnded()
         {
-            //OnPropertyChanged(nameof(IsNotStopped));
             _timerService.StopTimer();
 
             var nextTrack = ShuffleOn
@@ -125,8 +122,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _audioPlayerService.PlayAudio(nextTrack.Path);
             _timerService.StartTimer();
-
-            //OnPropertyChanged(nameof(IsNotStopped));
         }
 
         public override void Dispose()
