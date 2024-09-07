@@ -1,6 +1,6 @@
-﻿namespace PiggyAudioPlayer.Desktop.Wpf.Models
+﻿namespace PiggyAudioPlayer.Desktop.Wpf.Models.Domain
 {
-    public class AudioFileDto
+    public class AudioFile
     {
         #region PUBLIC PROPERTIES
 
@@ -48,7 +48,7 @@
         public int AudioChannels { get; }
         public int AudioSampleRate { get; }
         public int BitsPerSample { get; }
-        
+
         public string ErrorMessage { get; }
         public string ExceptionName { get; }
 
@@ -59,7 +59,7 @@
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public AudioFileDto(
+        public AudioFile(
             int id,
             string path,
             string fileName,

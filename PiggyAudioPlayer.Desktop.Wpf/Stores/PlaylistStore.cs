@@ -1,4 +1,4 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Stores
@@ -6,8 +6,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Stores
     public class PlaylistStore
     {
         private readonly PlaylistService _playlistService;
-        private IEnumerable<AudioFileDto> _playlist;
-        private AudioFileDto _currentTrack;
+        private IEnumerable<AudioFile> _playlist;
+        private AudioFile _currentTrack;
 
         public PlaylistStore(PlaylistService playlistService)
         {
@@ -17,22 +17,22 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Stores
             _currentTrack = _playlist.FirstOrDefault();
         }
 
-        public AudioFileDto GetCurrentTrack()
+        public AudioFile GetCurrentTrack()
         {
             return _currentTrack;
         }
 
-        public AudioFileDto GetNextTrack()
+        public AudioFile GetNextTrack()
         {
             return null;
         }
 
-        public AudioFileDto GetPreviousTrack()
+        public AudioFile GetPreviousTrack()
         {
             return null;
         }
 
-        public AudioFileDto GetRandomTrack()
+        public AudioFile GetRandomTrack()
         {
             return null;
         }
