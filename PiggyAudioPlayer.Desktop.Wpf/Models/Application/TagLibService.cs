@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
 using TagLib;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
 {
-    static class TagLibService
+    public class TagLibService
     {
         // quick and dirty...
         public static AudioFile CreateAudioFileDto(int id, string path)

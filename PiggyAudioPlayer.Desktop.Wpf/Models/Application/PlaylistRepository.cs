@@ -8,12 +8,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
         {
             var paths = TextFileSaver.ImportFromFile(path);
             var tracks = paths.Select((path, index) => TagLibService.CreateAudioFileDto(index, path));
+            var playlist = new Playlist { Path = path, Items = tracks,};
 
-            return new Playlist
-            {
-                Path = path,
-                Items = tracks,
-            };
+            return playlist;
         }
 
         public void SavePlaylist(Playlist playList)
