@@ -1,11 +1,6 @@
-﻿using AudioPlayerEngine;
-using PiggyAudioPlayer.Desktop.Wpf.Commands;
-using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
-using PiggyAudioPlayer.Desktop.Wpf.Stores;
-using System.Configuration;
 using System.Windows.Input;
-using System.Windows.Threading;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
@@ -15,7 +10,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private readonly AudioPlayerService _audioPlayerService;
         private readonly TimerService _timerService;
-        private readonly PlaylistStore _playlistStore;
+        private readonly PlaylistService _playlistStore;
 
         #endregion
         #region Properties
@@ -81,7 +76,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            PlaylistStore playlistStore
+            PlaylistService playlistStore
         )
         {
             _audioPlayerService = audioPlayerService;

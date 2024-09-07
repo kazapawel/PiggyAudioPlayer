@@ -247,7 +247,7 @@
         <controls:Playlist
             Grid.Row="2"
             x:Name="playlist"
-            DataContext="{Binding PlaylistManagerViewModel}"/>
+            DataContext="{Binding PlaylistViewModel}"/>
 
         <!--#endregion-->
 

@@ -1,63 +1,20 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Commands;
-using PiggyAudioPlayer.Desktop.Wpf.Services;
-using System.Collections.ObjectModel;
-using System.Windows.Input;
+﻿using System.Collections.ObjectModel;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
-    public class PlaylistManagerViewModel : ViewModelBase
+    public class PlaylistViewModel : ViewModelBase
     {
-
         /// <summary>
         ///     Currently selected playlist (there will be many tabs with playlists).
         /// </summary>
-        public ObservableCollection<PlaylistItemViewModel> CurrentPlaylist { get; set; }
+        public ObservableCollection<PlaylistItemViewModel> PlaylistItems { get; set; }
 
         /// <summary>
         ///     Highlighted item in currently selected playlist.
         /// </summary>
-        public PlaylistItemViewModel CurrentPlaylistSelectedItem { get; set; }
-
-        /// <summary>
-        ///     Default constructor.
-        /// </summary>
-        public PlaylistManagerViewModel()
-        {
-        }
-            //_audioPlayerEventService.RequestAudio += OnRequestAudio;
-            //_audioPlayerEventService.AudioPlayed += OnAudioPlayed;
-            //_audioPlayerEventService.AudioStopped += OnAudioStopped;
-
-        private void OnRequestAudio()
-        {
-            SetFirstTrackAsLoaded();
-        }
-
-        //private void OnAudioPlayed()
-        //{
-        //    LoadedItem.IsPlaying = true;
-        //}
-
-        //private void OnAudioStopped()
-        //{
-        //    LoadedItem.IsPlaying = false;
-        //}
+        public PlaylistItemViewModel SelectedItem { get; set; }
 
 
-
-        
-
-
-
-        // this also will be in opening command
-        private void AddItemsToPlaylist()
-        {
-            CurrentPlaylist = new ObservableCollection<PlaylistItemViewModel>();
-            //foreach(var item in _playlistRepository.GetAllTracks())
-            //{
-            //    CurrentPlaylist.Add(new PlaylistItemViewModel(item));
-            //}
-        }
 
         // TO DO: this should be command on opening application maybe
         private void SetFirstTrackAsLoaded()
@@ -113,11 +70,5 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         //    return tracksCollection;
         //}
-
-        public override void Dispose()
-        {
-
-            base.Dispose();
-        }
     }
 }

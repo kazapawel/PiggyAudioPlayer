@@ -1,32 +1,41 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models;
-using PiggyAudioPlayer.Desktop.Wpf.Models.Application;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Application;
 using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
-    /// <summary>
-    /// 
-    /// </summary>
     public class PlaylistService
     {
         private readonly PlaylistRepository _playlistRepository;
+        private Playlist _playlist;
+        private AudioFile _currentTrack;
 
-        public PlaylistService()
+        public PlaylistService(PlaylistRepository playlistRepository)
         {
-            _playlistRepository = new PlaylistRepository(); // TO DO: for now not DI
+            _playlistRepository = playlistRepository;
+            _playlist = _playlistRepository.GetPlaylistByPath("C:/first piggy playlist.txt");
+
+            _currentTrack = _playlist.Items.FirstOrDefault();
         }
 
-        public Playlist GetPlaylist(string path)
+        public AudioFile GetCurrentTrack()
         {
-            return _playlistRepository.GetPlaylistByPath(path);
+            return _currentTrack;
         }
 
-        
+        public AudioFile GetNextTrack()
+        {
+            return null;
+        }
 
+        public AudioFile GetPreviousTrack()
+        {
+            return null;
+        }
 
-
-
-
+        public AudioFile GetRandomTrack()
+        {
+            return null;
+        }
 
         //    public PlaylistItemViewModel GetNextItem()
         //    {

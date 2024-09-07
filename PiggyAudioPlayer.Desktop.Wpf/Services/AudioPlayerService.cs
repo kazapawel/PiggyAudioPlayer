@@ -15,7 +15,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
     public class AudioPlayerService : IDisposable
     {
         private readonly NAudioWrapper _naudio;
-
         private AudioPlayerState _audioPlayerState;
         private double _volume;
 

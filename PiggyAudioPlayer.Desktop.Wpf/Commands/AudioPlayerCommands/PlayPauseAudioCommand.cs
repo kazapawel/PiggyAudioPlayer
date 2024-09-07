@@ -1,6 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
-using PiggyAudioPlayer.Desktop.Wpf.Stores;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
@@ -8,12 +7,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     public class PlayPauseAudioCommand : CommandBase
     {
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly PlaylistStore _playlistStore;
+        private readonly PlaylistService _playlistStore;
         private readonly TimerService _timerService;
 
         public PlayPauseAudioCommand(
             AudioPlayerService audioPlayerService,
-            PlaylistStore playlistStore,
+            PlaylistService playlistStore,
             TimerService timerService
         )
         {
