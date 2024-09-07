@@ -10,7 +10,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private readonly AudioPlayerService _audioPlayerService;
         private readonly TimerService _timerService;
-        private readonly PlaylistService _playlistStore;
+        private readonly PlaylistService _playlistService;
 
         #endregion
         #region Properties
@@ -76,16 +76,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            PlaylistService playlistStore
+            PlaylistService playlistService
         )
         {
             _audioPlayerService = audioPlayerService;
-            _playlistStore = playlistStore;
+            _playlistService = playlistService;
             _timerService = new TimerService(this);
 
             PlayPauseAudioCommand = new PlayPauseAudioCommand(
                 _audioPlayerService,
-                _playlistStore,
+                _playlistService,
                 _timerService
             );
 
@@ -112,8 +112,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _timerService.StopTimer();
 
             var nextTrack = ShuffleOn
-                ? _playlistStore.GetRandomTrack()
-                : _playlistStore.GetNextTrack();
+                ? _playlistService.GetRandomTrack()
+                : _playlistService.GetNextTrack();
 
             _audioPlayerService.PlayAudio(nextTrack.Path);
             _timerService.StartTimer();

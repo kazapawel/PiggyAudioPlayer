@@ -1,9 +1,12 @@
-﻿using System.Collections.ObjectModel;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Services;
+using System.Collections.ObjectModel;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistViewModel : ViewModelBase
     {
+        private readonly PlaylistService _playlistService;
+
         /// <summary>
         ///     Currently selected playlist (there will be many tabs with playlists).
         /// </summary>
@@ -13,6 +16,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         ///     Highlighted item in currently selected playlist.
         /// </summary>
         public PlaylistItemViewModel SelectedItem { get; set; }
+
+        /// <summary>
+        ///     Default constructor.
+        /// </summary>
+        public PlaylistViewModel(PlaylistService playlistService)
+        {
+            _playlistService = playlistService;
+        }
+
+
+
+
+
+
+
 
 
 
