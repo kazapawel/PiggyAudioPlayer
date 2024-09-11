@@ -94,7 +94,7 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        ///     Returns stream position.
+        ///     Gets stream position.
         /// </summary>
         public long GetAudioPosition()
         {
@@ -104,7 +104,7 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        ///     Sets stream position from 'percentage'.
+        ///     Sets stream position.
         /// </summary>
         public void SetAudioPosition(long value)
         {
@@ -113,15 +113,14 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        /// 
+        ///     Gets stream length.
         /// </summary>
         /// <returns></returns>
         public long GetAudioLength()
         {
-            if (outputDevice is null || audioFileReader is null)
-                return 0;
-
-            return audioFileReader.Length;
+            return outputDevice is null || audioFileReader is null
+                ? 0
+                : audioFileReader.Length;
         }
 
         /// <summary>
@@ -150,7 +149,7 @@ namespace AudioPlayerEngine
         public void SetAudioVolume(float volume)
         {
             if (outputDevice is not null)
-                outputDevice.Volume = volume; 
+                outputDevice.Volume = volume;
         }
 
         #endregion

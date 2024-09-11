@@ -1,10 +1,9 @@
 ﻿using AudioPlayerEngine;
-using NAudio.Wave;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
     /// <summary>
-    /// Temporary solution for state.
+    ///     Enum representing audio playback state.
     /// </summary>
     public enum AudioPlayerState
     {
@@ -66,6 +65,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _audioPlayerState = AudioPlayerState.Stopped;
             _naudio.StopAudio();
 
+            _cachedLength = 0; // reset cache
+
             AudioPlaybackStopped?.Invoke();
         }
 
@@ -89,7 +90,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
             return (double)(_naudio.GetAudioPosition() * 100) / _cachedLength;
         }
-        
+
+        /// <summary>
+        ///     Sets stream position from 'percentage'.
+        /// </summary>
         public void SetAudioPosition(double value)
         {
             _naudio.SetAudioPosition((long)value * (_cachedLength/100));
