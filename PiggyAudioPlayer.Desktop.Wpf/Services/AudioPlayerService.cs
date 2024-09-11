@@ -1,4 +1,5 @@
 ﻿using AudioPlayerEngine;
+using NAudio.Wave;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -40,7 +41,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             // get parameters: path, volume, device_number, latency
 
             _audioPlayerState = AudioPlayerState.Playing;
-            _naudio.PlayAudio(path, _volume);
+            _naudio.PlayAudio(path, (float)(_volume / 100));
 
             AudioPlaybackStarted?.Invoke();
         }
@@ -75,20 +76,32 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             return _naudio.GetAudioTotalTime();
         }
 
+        /// <summary>
+        ///     Returns stream position as a percentage (ex: 25,98/100)
+        /// </summary>
         public double GetAudioPosition()
         {
-            return _naudio.GetAudioPosition();
+            if(_audioPlayerState == AudioPlayerState.Stopped)
+                    return 0;
+
+            var position = _naudio.GetAudioPosition();
+            var length = _naudio.GetAudioLength();
+
+            return (double)(position * 100) / length;
         }
         
-        public void SetAudioPosition(double position)
+        public void SetAudioPosition(double value)
         {
+            var length = _naudio.GetAudioLength() / 100;
+            var position = (long)value * length;
+
             _naudio.SetAudioPosition(position);
         }
 
         public void SetAudioVolume(double volume)
         {
             _volume = volume;
-            _naudio.SetAudioVolume(volume);
+            _naudio.SetAudioVolume((float)(volume / 100));
         }
 
         private void OnAudioEnded(object? sender, EventArgs eventArgs)

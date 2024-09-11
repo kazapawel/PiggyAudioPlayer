@@ -27,7 +27,7 @@ namespace AudioPlayerEngine
         ///     Plays audio located under audio path.
         /// </summary>
         /// <exception cref="AudioPathNotSetException"></exception>
-        public void PlayAudio(string path, double volume)
+        public void PlayAudio(string path, float volume)
         {
             if (String.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
@@ -50,7 +50,7 @@ namespace AudioPlayerEngine
                 // UnspecifiedError calling waveOutOpen
 
                 outputDevice.Init(audioFileReader);
-                outputDevice.Volume = (float)(volume / 100);
+                outputDevice.Volume = volume;
                 outputDevice.Play();
             }
             catch
@@ -94,23 +94,34 @@ namespace AudioPlayerEngine
         }
 
         /// <summary>
-        ///     Returns stream position as a percentage (ex: 25,98/100)
+        ///     Returns stream position.
         /// </summary>
-        public double GetAudioPosition()
+        public long GetAudioPosition()
         {
-            if (outputDevice is null || audioFileReader is null)
-                return 0;
-
-            return (double)(audioFileReader.Position * 100) / audioFileReader.Length;
+            return outputDevice is null || audioFileReader is null
+                ? 0
+                : audioFileReader.Position;
         }
 
         /// <summary>
         ///     Sets stream position from 'percentage'.
         /// </summary>
-        public void SetAudioPosition(double value)
+        public void SetAudioPosition(long value)
         {
             if (outputDevice != null && audioFileReader != null)
-                audioFileReader.Position = (long)value * (audioFileReader.Length / 100);
+                audioFileReader.Position = value;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public long GetAudioLength()
+        {
+            if (outputDevice is null || audioFileReader is null)
+                return 0;
+
+            return audioFileReader.Length;
         }
 
         /// <summary>
@@ -136,10 +147,10 @@ namespace AudioPlayerEngine
         /// <summary>
         ///     Sets output device volume.
         /// </summary>
-        public void SetAudioVolume(double volume)
+        public void SetAudioVolume(float volume)
         {
             if (outputDevice is not null)
-                outputDevice.Volume = (float)(volume / 100);
+                outputDevice.Volume = volume; 
         }
 
         #endregion
