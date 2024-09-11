@@ -18,6 +18,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         private readonly NAudioWrapper _naudio;
         private AudioPlayerState _audioPlayerState;
         private double _volume;
+        private long _cachedLength; // this is for caching and slightly better performance maybe
 
         public bool IsPlaying => _audioPlayerState == AudioPlayerState.Playing;
         public bool IsStopped => _audioPlayerState == AudioPlayerState.Stopped;
@@ -42,6 +43,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
             _audioPlayerState = AudioPlayerState.Playing;
             _naudio.PlayAudio(path, (float)(_volume / 100));
+
+            _cachedLength = _naudio.GetAudioLength(); // caching
 
             AudioPlaybackStarted?.Invoke();
         }
@@ -84,24 +87,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             if(_audioPlayerState == AudioPlayerState.Stopped)
                     return 0;
 
-            var position = _naudio.GetAudioPosition();
-            var length = _naudio.GetAudioLength();
-
-            return (double)(position * 100) / length;
+            return (double)(_naudio.GetAudioPosition() * 100) / _cachedLength;
         }
         
         public void SetAudioPosition(double value)
         {
-            var length = _naudio.GetAudioLength() / 100;
-            var position = (long)value * length;
-
-            _naudio.SetAudioPosition(position);
+            _naudio.SetAudioPosition((long)value * (_cachedLength/100));
         }
 
         public void SetAudioVolume(double volume)
         {
             _volume = volume;
-            _naudio.SetAudioVolume((float)(volume / 100));
+            _naudio.SetAudioVolume((float)(_volume / 100));
         }
 
         private void OnAudioEnded(object? sender, EventArgs eventArgs)
