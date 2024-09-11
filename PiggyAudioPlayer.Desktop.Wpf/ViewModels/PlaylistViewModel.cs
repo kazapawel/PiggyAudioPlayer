@@ -23,9 +23,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public PlaylistViewModel(PlaylistService playlistService)
         {
             _playlistService = playlistService;
+            LoadItems();
         }
 
-
+        private void LoadItems()
+        {
+            PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
+            foreach (var item in _playlistService.GetPlaylistItems())
+            {
+                PlaylistItems.Add(new PlaylistItemViewModel(item));
+            }
+        }
 
 
 

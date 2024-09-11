@@ -6,7 +6,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
     public class TagLibService
     {
         // quick and dirty...
-        public static AudioFile CreateAudioFileDto(int id, string path)
+        public static AudioFile CreateAudioFile(int id, string path)
         {
             string errorMessage = null;
             string exceptionName = null;

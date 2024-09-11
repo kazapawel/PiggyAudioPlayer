@@ -17,6 +17,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _currentTrack = _playlist.Items.FirstOrDefault();
         }
 
+        public IEnumerable<AudioFile> GetPlaylistItems()
+        {
+            return _playlist.Items;
+        }
+
         public AudioFile GetCurrentTrack()
         {
             return _currentTrack;
