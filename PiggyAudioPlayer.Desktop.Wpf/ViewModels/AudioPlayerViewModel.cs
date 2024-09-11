@@ -107,6 +107,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
         }
 
+        /// <summary>
+        ///     When audio ends tries to get next track and play it.
+        /// </summary>
         private void OnAudioPlaybackEnded()
         {
             _timerService.StopTimer();
@@ -116,13 +119,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 : _playlistService.GetNextTrack();
 
             _audioPlayerService.PlayAudio(nextTrack.Path);
+
             _timerService.StartTimer();
         }
 
+        /// <summary>
+        ///     Clean up.
+        /// </summary>
         public override void Dispose()
         {
             _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackEnded;
-
             base.Dispose();
         }
     }
