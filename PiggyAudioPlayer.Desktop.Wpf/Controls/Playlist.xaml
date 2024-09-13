@@ -34,6 +34,10 @@
             <ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+
+                    <!-- Events handlers -->
+                    <EventSetter Event="MouseDoubleClick" Handler="ListBoxItem_MouseDoubleClick"/>
+                    
                 </Style>
             </ListBox.ItemContainerStyle>
 

@@ -12,9 +12,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             InitializeComponent();
         }
 
-        //private void ListBoxItem_PreviewMouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
-        //{
-        //    var a = 1;
-        //}
+        private void ListBoxItem_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+
+        }
     }
 }

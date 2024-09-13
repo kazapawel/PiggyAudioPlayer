@@ -146,9 +146,9 @@
                     IsMoveToPointEnabled="True"
                     Minimum="0"
                     Maximum="100"
-                    Value="{Binding AudioPlayerViewModel.Volume, Mode=OneWayToSource}"
-                    MouseMove="OnMouseMove"
-                    PreviewMouseUp="OnPreviewMouseUp"/>
+                    Value="{Binding AudioPlayerViewModel.Volume, Mode=OneWayToSource}"/>
+                <!-->MouseMove="OnMouseMove"
+                    />/>PreviewMouseUp="OnPreviewMouseUp"/>-->
 
                 <!--VOLUME SLIDER-->
                 <!--<local:VolumeSliderControl Grid.Column="6"
