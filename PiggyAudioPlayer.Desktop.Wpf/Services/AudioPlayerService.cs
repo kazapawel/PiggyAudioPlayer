@@ -23,7 +23,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public bool IsStopped => _audioPlayerState == AudioPlayerState.Stopped;
         public bool IsPaused => _audioPlayerState == AudioPlayerState.Paused;
 
+        // or maybe AudioPlaybackChanged
         public event Action AudioPlaybackStarted;
+        public event Action AudioPlaybackPaused;
         public event Action AudioPlaybackStopped;
         public event Action AudioPlaybackEnded;
 
@@ -52,12 +54,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         {
             _audioPlayerState = AudioPlayerState.Paused;
             _naudio.PauseAudio();
+
+            AudioPlaybackPaused?.Invoke();
         }
 
         public void ResumeAudio()
         {
             _naudio.ResumeAudio();
             _audioPlayerState = AudioPlayerState.Playing;
+
+            AudioPlaybackStarted?.Invoke();
         }
 
         public void StopAudio()

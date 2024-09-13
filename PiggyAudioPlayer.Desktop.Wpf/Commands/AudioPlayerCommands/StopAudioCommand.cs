@@ -17,8 +17,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 
         public override void Execute(object parameter)
         {
+            if (_audioPlayerService.IsStopped) return;
             _audioPlayerService.StopAudio();
-            _timerService.StopTimer();
+            //_timerService.StopTimer();
         }
     }
 }

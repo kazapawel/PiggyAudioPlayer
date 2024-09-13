@@ -19,8 +19,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
             var _itemViewModel = parameter as PlaylistItemViewModel;
 
-            _audioPlayerService.StopAudio();
-            _audioPlayerService.PlayAudio(_itemViewModel.Path);
+            if (!_audioPlayerService.IsStopped)
+            {
+                _audioPlayerService.StopAudio();
+            }
+            
+            //_audioPlayerService.PlayAudio(_itemViewModel.Path);
         }
     }
 }

@@ -7,18 +7,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     public class PlayPauseAudioCommand : CommandBase
     {
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly PlaylistService _playlistStore;
+        private readonly PlaylistService _playlistService;
         private readonly TimerService _timerService;
 
         public PlayPauseAudioCommand(
             AudioPlayerService audioPlayerService,
-            PlaylistService playlistStore,
-            TimerService timerService
+            PlaylistService playlistService
+            //TimerService timerService
         )
         {
             _audioPlayerService = audioPlayerService;
-            _timerService = timerService;
-            _playlistStore = playlistStore;
+            //_timerService = timerService;
+            _playlistService = playlistService;
         }
 
         public override void Execute(object parameter)
@@ -28,28 +28,28 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 // play if stopped
                 if (_audioPlayerService.IsStopped)
                 {
-                    var currentTrack = _playlistStore.GetCurrentTrack();
+                    var currentTrack = _playlistService.GetCurrentTrack();
                     if (string.IsNullOrWhiteSpace(currentTrack.Path))
                     {
                         return;
                     }
 
                     _audioPlayerService.PlayAudio(currentTrack.Path); // throws if no path is set
-                    _timerService.StartTimer();
+                    //_timerService.StartTimer();
                 }
 
                 // pause audio
                 else if (_audioPlayerService.IsPlaying)
                 {
                     _audioPlayerService.PauseAudio();
-                    _timerService.StopTimer();
+                    //_timerService.StopTimer();
                 }
 
                 // resume paused
                 else if (_audioPlayerService.IsPaused)
                 {
                     _audioPlayerService.ResumeAudio();
-                    _timerService.StartTimer();
+                    //_timerService.StartTimer();
                 }
             }
             catch

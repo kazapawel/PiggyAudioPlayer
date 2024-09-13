@@ -26,7 +26,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             // updates total time on startup
             _viewModel.OnPropertyChanged(nameof(_viewModel.TimeTotal));
 
-            // updates current time on startup - reset to 00:00;
+            // updates current time on startup
             _viewModel.OnPropertyChanged(nameof(_viewModel.TimeCurrent));
 
             // updates audio position
@@ -39,6 +39,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public void StopTimer()
         {
             _timer?.Stop();
+
+            // updates total time
+            _viewModel.OnPropertyChanged(nameof(_viewModel.TimeTotal));
 
             // updates current time
             _viewModel.OnPropertyChanged(nameof(_viewModel.TimeCurrent));
