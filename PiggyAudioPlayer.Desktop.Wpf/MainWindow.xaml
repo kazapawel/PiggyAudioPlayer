@@ -246,7 +246,8 @@
             Grid.Row="2"
             x:Name="playlist"
             DataContext="{Binding PlaylistViewModel}"
-            DoubleClickCommand="{Binding DoubleClickCommand}"/>
+            DoubleClickCommand="{Binding DoubleClickCommand}"
+            LoadItemsCommand="{Binding LoadItemsCommand}"/>
 
         <!--#endregion-->
 

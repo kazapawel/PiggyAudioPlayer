@@ -7,7 +7,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistViewModel : ViewModelBase
     {
+        #region PrivateFields
+
         private readonly PlaylistService _playlistService;
+
+        #endregion
+        #region Properties
 
         /// <summary>
         ///     Currently selected playlist (there will be many tabs with playlists).
@@ -19,8 +24,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistItemViewModel SelectedItem { get; set; }
 
+        #endregion
+        #region Commands
+
+        public ICommand LoadItemsCommand { get; set; }
         public ICommand DoubleClickCommand { get; set; }
-        
+
+        #endregion
 
         /// <summary>
         ///     Default constructor.
@@ -28,26 +38,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public PlaylistViewModel(PlaylistService playlistService)
         {
             _playlistService = playlistService;
-            DoubleClickCommand = new DoubleClickCommand();
 
-            LoadItems();
-        }
-
-        private void LoadItems()
-        {
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
-            foreach (var item in _playlistService.GetPlaylistItems())
-            {
-                PlaylistItems.Add(new PlaylistItemViewModel(item));
-            }
+            LoadItemsCommand = new LoadItemsCommand(this, _playlistService);
+            DoubleClickCommand = new DoubleClickCommand();
         }
-
-
-
-
-
-
-
 
         // TO DO: this should be command on opening application maybe
         private void SetFirstTrackAsLoaded()
