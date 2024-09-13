@@ -1,5 +1,7 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Services;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands;
+using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
+using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
@@ -17,12 +19,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistItemViewModel SelectedItem { get; set; }
 
+        public ICommand DoubleClickCommand { get; set; }
+        
+
         /// <summary>
         ///     Default constructor.
         /// </summary>
         public PlaylistViewModel(PlaylistService playlistService)
         {
             _playlistService = playlistService;
+            DoubleClickCommand = new DoubleClickCommand();
+
             LoadItems();
         }
 

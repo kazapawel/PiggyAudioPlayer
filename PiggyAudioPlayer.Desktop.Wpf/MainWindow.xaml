@@ -147,8 +147,6 @@
                     Minimum="0"
                     Maximum="100"
                     Value="{Binding AudioPlayerViewModel.Volume, Mode=OneWayToSource}"/>
-                <!-->MouseMove="OnMouseMove"
-                    />/>PreviewMouseUp="OnPreviewMouseUp"/>-->
 
                 <!--VOLUME SLIDER-->
                 <!--<local:VolumeSliderControl Grid.Column="6"
@@ -247,7 +245,8 @@
         <controls:Playlist
             Grid.Row="2"
             x:Name="playlist"
-            DataContext="{Binding PlaylistViewModel}"/>
+            DataContext="{Binding PlaylistViewModel}"
+            DoubleClickCommand="{Binding DoubleClickCommand}"/>
 
         <!--#endregion-->
 

@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 {
@@ -7,12 +9,26 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     /// </summary>
     public partial class Playlist : UserControl
     {
+        public ICommand DoubleClickCommand
+        {
+            get { return (ICommand)GetValue(DoubleClickCommandProperty); }
+            set { SetValue(DoubleClickCommandProperty, value); }
+        }
+
+        public static readonly DependencyProperty DoubleClickCommandProperty =
+            DependencyProperty.Register("DoubleClickCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
+
         public Playlist()
         {
             InitializeComponent();
         }
 
         private void ListBoxItem_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            DoubleClickCommand?.Execute(null);
+        }
+
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
 
         }
