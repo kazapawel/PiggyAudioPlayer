@@ -32,7 +32,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 
         private void ListBoxItem_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            DoubleClickCommand?.Execute(null);
+            if (sender is null) return;
+
+            var item = sender as ListBoxItem;
+            DoubleClickCommand?.Execute(item?.DataContext);
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)

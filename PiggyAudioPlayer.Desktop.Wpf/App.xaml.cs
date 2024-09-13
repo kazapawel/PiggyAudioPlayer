@@ -19,7 +19,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf
 
             // viewmodels
             var audioPlayerViewModel = new AudioPlayerViewModel(audioPlayerService, playlistService);
-            var playlistViewModel = new PlaylistViewModel(playlistService);
+            var playlistViewModel = new PlaylistViewModel(playlistService, audioPlayerService);
             var settingsViewModel = new SettingsViewModel();
 
             var mainViewModel = new MainViewModel(

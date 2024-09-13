@@ -10,6 +10,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region PrivateFields
 
         private readonly PlaylistService _playlistService;
+        private readonly AudioPlayerService _audioPlayerService;
 
         #endregion
         #region Properties
@@ -35,13 +36,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public PlaylistViewModel(PlaylistService playlistService)
+        public PlaylistViewModel(
+            PlaylistService playlistService,
+            AudioPlayerService audioPlayerService
+        )
         {
             _playlistService = playlistService;
-
+            _audioPlayerService = audioPlayerService;
+            
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService);
-            DoubleClickCommand = new DoubleClickCommand();
+            DoubleClickCommand = new DoubleClickCommand(_audioPlayerService);
         }
 
         // TO DO: this should be command on opening application maybe
