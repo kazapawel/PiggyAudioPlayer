@@ -25,7 +25,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
                 _audioPlayerService.StopAudio();
             }
             
-            //_audioPlayerService.PlayAudio(_itemViewModel.Path);
+            _audioPlayerService.PlayAudio(_itemViewModel.Path);
         }
     }
 }
