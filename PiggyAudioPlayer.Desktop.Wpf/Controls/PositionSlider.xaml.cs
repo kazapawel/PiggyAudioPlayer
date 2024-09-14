@@ -54,7 +54,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             var positionSlider = sender as PositionSlider;
             positionSlider.Value = positionSlider.SliderValue;
         }
-
+        
         /// <summary>
         /// Parent for IsEnabled property.
         /// </summary>
@@ -114,7 +114,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             // to prevent unwanted slider update when slider is dragged by mouse
             if (System.Windows.Input.Mouse.LeftButton == MouseButtonState.Pressed)
                 return;
-
+            
             childSlider.Value = value;
         }
     }
