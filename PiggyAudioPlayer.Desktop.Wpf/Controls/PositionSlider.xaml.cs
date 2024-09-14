@@ -112,7 +112,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         private void SetChildSliderValue(double value)
         {
             // to prevent unwanted slider update when slider is dragged by mouse
-            if (System.Windows.Input.Mouse.LeftButton == MouseButtonState.Pressed)
+            // 0 check - when mouse is double clicked, state do not refresh fast enough so button is still seen as pressed
+            if (System.Windows.Input.Mouse.LeftButton == MouseButtonState.Pressed && value != 0) 
                 return;
             
             childSlider.Value = value;

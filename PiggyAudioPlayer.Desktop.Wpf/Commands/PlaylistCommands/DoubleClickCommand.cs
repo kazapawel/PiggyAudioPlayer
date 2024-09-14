@@ -15,7 +15,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
         public override void Execute(object parameter)
         {
-            if (parameter is null) return;
+            if (parameter is null) 
+                return;
 
             var _itemViewModel = parameter as PlaylistItemViewModel;
 

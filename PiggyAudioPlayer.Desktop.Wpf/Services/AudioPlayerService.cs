@@ -105,6 +105,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _naudio.SetAudioPosition((long)value * (_cachedLength/100));
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="volume"></param>
         public void SetAudioVolume(double volume)
         {
             _volume = volume;
@@ -116,26 +120,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _audioPlayerState = AudioPlayerState.Stopped;
 
             AudioPlaybackEnded?.Invoke();
-        }
-
-        private void OnAudioLoaded()
-        {
-            // stop if audio is playing or paused
-            //if (IsStopped != IsStopped.Stopped)
-            //{
-            //    _audioPlayerService.StopAudio();
-            //    StopTimer();
-            //    IsStopped = IsStopped.Stopped;
-
-            //    _audioPlayerEventService.PublishStopAudio();
-            //}
-
-            //_audioPlayerService.PlayAudio(_loadedAudioStore.AudioPath);
-
-            //StartTimer();
-            //IsStopped = IsStopped.Playing;
-
-            //_audioPlayerEventService.PublishPlayAudio();
         }
 
         public void Dispose()

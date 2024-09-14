@@ -35,7 +35,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             if (sender is null) return;
 
             var item = sender as ListBoxItem;
-            //DoubleClickCommand?.Execute(item?.DataContext);
+            DoubleClickCommand?.Execute(item?.DataContext);
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)

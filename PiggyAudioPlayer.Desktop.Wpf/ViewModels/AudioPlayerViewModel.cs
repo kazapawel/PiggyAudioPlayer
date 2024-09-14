@@ -101,7 +101,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackPaused()
         {
-            _timerService.StartTimer();
+            _timerService.StopTimer(); // test if not stopping timer is actually better
         }
 
         private void OnAudioPlaybackStopped()
@@ -120,9 +120,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? _playlistService.GetRandomTrack()
                 : _playlistService.GetNextTrack();
 
-            _audioPlayerService.PlayAudio(nextTrack.Path);
-
-            _timerService.StartTimer();
+            _audioPlayerService.PlayAudio(nextTrack.Path); // to do: handle null
         }
 
         /// <summary>
@@ -130,7 +128,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public override void Dispose()
         {
-            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackEnded;
+            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
+            _audioPlayerService.AudioPlaybackPaused -= OnAudioPlaybackPaused;
+            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
+            _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
+
             base.Dispose();
         }
     }
