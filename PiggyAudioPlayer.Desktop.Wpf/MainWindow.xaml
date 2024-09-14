@@ -32,15 +32,12 @@
             Grid.Row="0"
             DataContext="{Binding AudioPlayerViewModel}"/>
 
-
-        <!--#region  PLAYLIST -->
-        <!--controls:Playlist
+        <controls:Playlist
             Grid.Row="1"
             x:Name="playlist"
             DataContext="{Binding PlaylistViewModel}"
             DoubleClickCommand="{Binding DoubleClickCommand}"
-            LoadItemsCommand="{Binding LoadItemsCommand}"/>-->
+            LoadItemsCommand="{Binding LoadItemsCommand}"/>
 
-        <!--#endregion-->
     </Grid>
 </Window>

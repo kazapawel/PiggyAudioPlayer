@@ -9,21 +9,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     /// </summary>
     public partial class Playlist : UserControl
     {
-        //public ICommand LoadItemsCommand
-        //{
-        //    get { return (ICommand)GetValue(LoadItemsCommandProperty); }
-        //    set { SetValue(LoadItemsCommandProperty, value); }
-        //}
-        //public static readonly DependencyProperty LoadItemsCommandProperty =
-        //    DependencyProperty.Register("LoadItemsCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
+        public ICommand LoadItemsCommand
+        {
+            get { return (ICommand)GetValue(LoadItemsCommandProperty); }
+            set { SetValue(LoadItemsCommandProperty, value); }
+        }
+        public static readonly DependencyProperty LoadItemsCommandProperty =
+            DependencyProperty.Register("LoadItemsCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
 
-        //public ICommand DoubleClickCommand
-        //{
-        //    get { return (ICommand)GetValue(DoubleClickCommandProperty); }
-        //    set { SetValue(DoubleClickCommandProperty, value); }
-        //}
-        //public static readonly DependencyProperty DoubleClickCommandProperty =
-        //    DependencyProperty.Register("DoubleClickCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
+        public ICommand DoubleClickCommand
+        {
+            get { return (ICommand)GetValue(DoubleClickCommandProperty); }
+            set { SetValue(DoubleClickCommandProperty, value); }
+        }
+        public static readonly DependencyProperty DoubleClickCommandProperty =
+            DependencyProperty.Register("DoubleClickCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
 
         public Playlist()
         {
@@ -40,7 +40,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            //LoadItemsCommand?.Execute(null);
+            LoadItemsCommand?.Execute(null);
         }
     }
 }
