@@ -1,6 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
-using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 {
@@ -8,16 +7,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     {
         private readonly AudioPlayerService _audioPlayerService;
         private readonly PlaylistService _playlistService;
-        private readonly TimerService _timerService;
 
         public PlayPauseAudioCommand(
             AudioPlayerService audioPlayerService,
             PlaylistService playlistService
-            //TimerService timerService
         )
         {
             _audioPlayerService = audioPlayerService;
-            //_timerService = timerService;
             _playlistService = playlistService;
         }
 
@@ -29,32 +25,22 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 if (_audioPlayerService.IsStopped)
                 {
                     var currentTrack = _playlistService.GetCurrentTrack();
-                    if (string.IsNullOrWhiteSpace(currentTrack.Path))
-                    {
-                        return;
-                    }
+                    if (string.IsNullOrWhiteSpace(currentTrack.Path)) return;
 
                     _audioPlayerService.PlayAudio(currentTrack.Path); // throws if no path is set
-                    //_timerService.StartTimer();
                 }
 
                 // pause audio
                 else if (_audioPlayerService.IsPlaying)
-                {
                     _audioPlayerService.PauseAudio();
-                    //_timerService.StopTimer();
-                }
 
                 // resume paused
                 else if (_audioPlayerService.IsPaused)
-                {
                     _audioPlayerService.ResumeAudio();
-                    //_timerService.StartTimer();
-                }
             }
             catch
             {
-                // TO DO: implement something
+                // TO DO: implement errors display service
                 throw;
             };
         }

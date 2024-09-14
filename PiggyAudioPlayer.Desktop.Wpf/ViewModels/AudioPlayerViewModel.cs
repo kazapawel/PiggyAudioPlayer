@@ -85,7 +85,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _playlistService);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
-            GoNextCommad = new GoNextCommand(_audioPlayerService, _timerService);
+            GoNextCommad = new GoNextCommand(this, _audioPlayerService, _playlistService);
             GoPreviousCommad = new GoPreviousCommand(_audioPlayerService, _timerService);
 
             _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;

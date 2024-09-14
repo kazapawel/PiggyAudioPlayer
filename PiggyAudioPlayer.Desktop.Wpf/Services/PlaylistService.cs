@@ -9,6 +9,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         private Playlist _playlist;
         private AudioFile _currentTrack;
 
+        private int _index; // current item index cached
+
         public PlaylistService(PlaylistRepository playlistRepository)
         {
             _playlistRepository = playlistRepository;
@@ -29,7 +31,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public AudioFile GetNextTrack()
         {
-            return null;
+            _index++;
+
+            _currentTrack = _index + 1 < _playlist.Items.Count()
+                ? _playlist.Items.ElementAt(_index + 1)
+                : null;
+
+            return _currentTrack;
         }
 
         public AudioFile GetPreviousTrack()

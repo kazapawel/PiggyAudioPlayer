@@ -1,7 +1,6 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using System.Collections.ObjectModel;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
@@ -18,7 +17,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
         public override void Execute(object parameter)
         {
-            //PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
             foreach (var item in _playlistService.GetPlaylistItems())
             {
                 _viewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
