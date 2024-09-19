@@ -30,7 +30,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
 
             _itemViewModel.IsPlaying = true;
-            _playlistViewModel.PlayingItem = _itemViewModel;
+            _playlistViewModel.LoadedItem = _itemViewModel;
 
             _audioPlayerService.PlayAudio(_itemViewModel.Path);
         }

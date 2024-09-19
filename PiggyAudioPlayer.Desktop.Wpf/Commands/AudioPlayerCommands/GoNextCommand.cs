@@ -26,14 +26,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
             if (!_audioPlayerService.IsStopped)
                 _audioPlayerService.StopAudio();
 
-            var nextTrack = _viewModel.ShuffleOn
-                ? _playlistService.GetRandomTrack()
-                : _playlistService.GetNextTrack();
+            _playlistService.GetNextTrackPublish();
+            //var nextTrack = _viewModel.ShuffleOn
+            //    ? _playlistService.GetRandomTrack()
+            //    : _playlistService.GetNextTrack();
 
-            if (nextTrack is null)
-                return;
+            //if (nextTrack is null)
+            //    return;
 
-            _audioPlayerService.PlayAudio(nextTrack.Path); // to do: handle null
+            //_audioPlayerService.PlayAudio(nextTrack.Path); // to do: handle null
         }
     }
 }

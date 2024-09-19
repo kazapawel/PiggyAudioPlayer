@@ -11,6 +11,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         private int _currentIndex; // current item index cached
 
+        public event Action GetNextTrackEvent;
+        public event Action LoadTrackEvent;
+
+
         public PlaylistService(PlaylistRepository playlistRepository)
         {
             _playlistRepository = playlistRepository;
@@ -18,6 +22,19 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
             _currentTrack = _playlist.Items.FirstOrDefault();
         }
+
+        public void GetNextTrackPublish()
+        {
+            GetNextTrackEvent?.Invoke();
+        }
+
+        public void LoadTrackEventPublish()
+        {
+            LoadTrackEvent?.Invoke();
+        }
+
+
+
 
         public IEnumerable<AudioFile> GetPlaylistItems()
         {
@@ -33,19 +50,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
             return _currentTrack;
         }
-
+        
         public AudioFile GetNextTrack()
         {
+            return null;
             
-            // check if playlist has anty elements
-
+            // check if playlist has any elements
+            /* old
             _currentIndex++;
 
             _currentTrack = _currentIndex < _playlist.Items.Count()
                 ? _playlist.Items?.ElementAt(_currentIndex)
                 : null;
 
-            return _currentTrack;
+            return _currentTrack;*/
         }
 
         public AudioFile GetPreviousTrack()

@@ -1,5 +1,7 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
+using System.Diagnostics;
+using System.Windows;
 using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
@@ -92,6 +94,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioPlaybackPaused += OnAudioPlaybackPaused;
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
+
+            _playlistService.LoadTrackEvent += OnTrackLoaded;
         }
 
         private void OnAudioPlaybackStarted()
@@ -123,6 +127,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.PlayAudio(nextTrack.Path); // to do: handle null
         }
 
+        public void OnTrackLoaded()
+        {
+            MessageBox.Show("On track loaded from AudioPlayerViewModel");
+        }
+
         /// <summary>
         ///     Clean up.
         /// </summary>
@@ -132,6 +141,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioPlaybackPaused -= OnAudioPlaybackPaused;
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
+
+            _playlistService.LoadTrackEvent -= OnTrackLoaded;
 
             base.Dispose();
         }
