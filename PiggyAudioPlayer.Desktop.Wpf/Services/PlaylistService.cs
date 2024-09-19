@@ -11,7 +11,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         private int _currentIndex; // current item index cached
 
-        public event Action GetNextTrackEvent;
+        
         public event Action LoadTrackEvent;
 
 
@@ -23,13 +23,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _currentTrack = _playlist.Items.FirstOrDefault();
         }
 
-        public void GetNextTrackPublish()
-        {
-            GetNextTrackEvent?.Invoke();
-        }
+        
 
         public void LoadTrackEventPublish()
         {
+
+
             LoadTrackEvent?.Invoke();
         }
 

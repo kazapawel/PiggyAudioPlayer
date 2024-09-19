@@ -8,17 +8,19 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     {
         private readonly AudioPlayerViewModel _viewModel;
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly PlaylistService _playlistService;
+        //private readonly PlaylistService _playlistService;
+        private readonly AudioPlayerExtendedEventService _eventService;
 
         public GoNextCommand(
             AudioPlayerViewModel viewModel,
             AudioPlayerService audioPlayerService,
-            PlaylistService playlistService
+            AudioPlayerExtendedEventService eventService
+            //PlaylistService playlistService
         )
         {
             _viewModel = viewModel;
             _audioPlayerService = audioPlayerService;
-            _playlistService = playlistService;
+            _eventService = eventService;
         }
 
         public override void Execute(object parameter)
@@ -26,7 +28,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
             if (!_audioPlayerService.IsStopped)
                 _audioPlayerService.StopAudio();
 
-            _playlistService.GetNextTrackPublish();
+            _eventService.RequestNextTrackEventPublish();
             //var nextTrack = _viewModel.ShuffleOn
             //    ? _playlistService.GetRandomTrack()
             //    : _playlistService.GetNextTrack();

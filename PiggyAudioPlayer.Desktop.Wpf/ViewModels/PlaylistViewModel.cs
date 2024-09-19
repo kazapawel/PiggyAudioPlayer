@@ -1,6 +1,7 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
@@ -11,6 +12,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private readonly PlaylistService _playlistService;
         private readonly AudioPlayerService _audioPlayerService;
+        private readonly AudioPlayerExtendedEventService _eventService;
+        private readonly LoadedTrackStore _loadedTrackStore;
 
         #endregion
         #region Properties
@@ -40,41 +43,50 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistViewModel(
             PlaylistService playlistService,
-            AudioPlayerService audioPlayerService
+            AudioPlayerService audioPlayerService,
+            AudioPlayerExtendedEventService eventService,
+            LoadedTrackStore loadedTrackStore
         )
         {
             _playlistService = playlistService;
             _audioPlayerService = audioPlayerService;
+            _eventService = eventService;
+            _loadedTrackStore = loadedTrackStore;
 
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService);
             DoubleClickCommand = new DoubleClickCommand(this, _audioPlayerService);
 
-            _playlistService.GetNextTrackEvent += OnGetNextTrack;
 
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStarted;
+            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
+
+            _eventService.RequestNextTrackEvent += OnRequestNextTrackEvent;
         }
 
-        private void OnGetNextTrack()
+        private void OnRequestNextTrackEvent()
         {
-            _playlistService.LoadTrackEventPublish();
+            _loadedTrackStore.LoadedTrackChangedPublish();
+            //_playlistService.LoadTrackEventPublish();
         }
+
 
         private void OnAudioPlaybackStopped()
         {
+            MessageBox.Show("PlaylistViewModel: OnAudioPlaybackStopped");
             //LoadedItem.IsPlaying = false;
         }
 
         private void OnAudioPlaybackStarted()
         {
+            MessageBox.Show("PlaylistViewModel: OnAudioPlaybackStarted");
             //LoadedItem.IsPlaying = false;
         }
 
         public override void Dispose()
         {
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStarted;
+            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
 
             base.Dispose();
         }

@@ -13,6 +13,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly TimerService _timerService;
         private readonly PlaylistService _playlistService;
+        private readonly AudioPlayerExtendedEventService _eventService;
+        private readonly LoadedTrackStore _loadedTrackStore;
 
         #endregion
         #region Properties
@@ -78,16 +80,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            PlaylistService playlistService
+            PlaylistService playlistService,
+            AudioPlayerExtendedEventService eventService,
+            LoadedTrackStore loadedTrackStore
         )
         {
             _audioPlayerService = audioPlayerService;
             _playlistService = playlistService;
+            _eventService = eventService;
+            _loadedTrackStore = loadedTrackStore;
+
             _timerService = new TimerService(this);
 
             PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _playlistService);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
-            GoNextCommad = new GoNextCommand(this, _audioPlayerService, _playlistService);
+            GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(_audioPlayerService, _timerService);
 
             _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
@@ -95,7 +102,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
-            _playlistService.LoadTrackEvent += OnTrackLoaded;
+            //_playlistService.LoadTrackEvent += OnTrackLoaded;
+
+            _loadedTrackStore.LoadedTrackChanged += OnLoadedTrackChanged;
+        }
+
+        private void OnLoadedTrackChanged()
+        {
+            MessageBox.Show("AudioPlayerViewModel: OnLoadedTrackChanged");
+
+            if (string.IsNullOrWhiteSpace(_loadedTrackStore.CurrentTrack?.Path)) return;
+
+            _audioPlayerService.PlayAudio(_loadedTrackStore.CurrentTrack.Path);
         }
 
         private void OnAudioPlaybackStarted()
@@ -127,11 +145,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.PlayAudio(nextTrack.Path); // to do: handle null
         }
 
-        public void OnTrackLoaded()
-        {
-            MessageBox.Show("On track loaded from AudioPlayerViewModel");
-        }
-
         /// <summary>
         ///     Clean up.
         /// </summary>
@@ -142,7 +155,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
 
-            _playlistService.LoadTrackEvent -= OnTrackLoaded;
+            _loadedTrackStore.LoadedTrackChanged -= OnLoadedTrackChanged;
 
             base.Dispose();
         }
