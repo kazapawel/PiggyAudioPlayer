@@ -25,6 +25,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistItemViewModel SelectedItem { get; set; }
 
+        public PlaylistItemViewModel PlayingItem { get; set; }
+
         #endregion
         #region Commands
 
@@ -43,21 +45,27 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             _playlistService = playlistService;
             _audioPlayerService = audioPlayerService;
-            
+
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService);
-            DoubleClickCommand = new DoubleClickCommand(_audioPlayerService);
+            DoubleClickCommand = new DoubleClickCommand(this, _audioPlayerService);
+
+
+            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
         }
 
-        // TO DO: this should be command on opening application maybe
-        private void SetFirstTrackAsLoaded()
+        private void OnAudioPlaybackStopped()
         {
-            //if (CurrentPlaylist.Any())
-            //{
-            //    LoadedItem = CurrentPlaylist.First();
-            //    _loadedAudioService.AudioPath = LoadedItem.Path; // this will be in command on window loaded
-            //}
+            PlayingItem.IsPlaying = false;
         }
+
+        public override void Dispose()
+        {
+            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
+
+            base.Dispose();
+        }
+
 
 
 

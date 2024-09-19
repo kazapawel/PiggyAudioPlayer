@@ -15,6 +15,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             _playlistService = playlistService;
         }
 
+        /// <summary>
+        /// It will be asyn method.
+        /// </summary>
         public override void Execute(object parameter)
         {
             foreach (var item in _playlistService.GetPlaylistItems())
