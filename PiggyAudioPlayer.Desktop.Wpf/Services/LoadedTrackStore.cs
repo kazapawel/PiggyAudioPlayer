@@ -4,7 +4,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
     public class LoadedTrackStore
     {
-        public AudioFile CurrentTrack { get; set; }
+        public string LoadedAudioPath { get; set; }
 
         public event Action LoadedTrackChanged;
 

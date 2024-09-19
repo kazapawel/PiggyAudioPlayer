@@ -54,7 +54,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _loadedTrackStore = loadedTrackStore;
 
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
-            LoadItemsCommand = new LoadItemsCommand(this, _playlistService);
+            LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _loadedTrackStore);
             DoubleClickCommand = new DoubleClickCommand(this, _audioPlayerService);
 
 
@@ -73,13 +73,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackStopped()
         {
-            MessageBox.Show("PlaylistViewModel: OnAudioPlaybackStopped");
+            //MessageBox.Show("PlaylistViewModel: OnAudioPlaybackStopped");
             //LoadedItem.IsPlaying = false;
         }
 
         private void OnAudioPlaybackStarted()
         {
-            MessageBox.Show("PlaylistViewModel: OnAudioPlaybackStarted");
+            //MessageBox.Show("PlaylistViewModel: OnAudioPlaybackStarted");
             //LoadedItem.IsPlaying = false;
         }
 

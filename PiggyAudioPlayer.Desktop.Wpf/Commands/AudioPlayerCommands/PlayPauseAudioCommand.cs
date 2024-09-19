@@ -6,15 +6,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
     public class PlayPauseAudioCommand : CommandBase
     {
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly PlaylistService _playlistService;
+        private readonly LoadedTrackStore _loadedTrackStore;
 
         public PlayPauseAudioCommand(
             AudioPlayerService audioPlayerService,
-            PlaylistService playlistService
+            LoadedTrackStore loadedTrackStore
         )
         {
             _audioPlayerService = audioPlayerService;
-            _playlistService = playlistService;
+            _loadedTrackStore = loadedTrackStore;
         }
 
         public override void Execute(object parameter)
@@ -24,10 +24,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 // play if stopped
                 if (_audioPlayerService.IsStopped)
                 {
-                    var currentTrack = _playlistService.GetCurrentTrack();
-                    if (string.IsNullOrWhiteSpace(currentTrack.Path)) return;
+                    //var currentTrack = _playlistService.GetCurrentTrack();
+                    //if (string.IsNullOrWhiteSpace(currentTrack.Path)) return;
 
-                    _audioPlayerService.PlayAudio(currentTrack.Path); // throws if no path is set
+                    if(string.IsNullOrWhiteSpace(_loadedTrackStore.LoadedAudioPath))
+                    {
+                        return;
+                    }
+
+                    _audioPlayerService.PlayAudio(_loadedTrackStore.LoadedAudioPath); // throws if no path is set
                 }
 
                 // pause audio

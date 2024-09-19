@@ -92,7 +92,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _timerService = new TimerService(this);
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _playlistService);
+            PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _loadedTrackStore);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(_audioPlayerService, _timerService);
@@ -109,11 +109,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnLoadedTrackChanged()
         {
-            MessageBox.Show("AudioPlayerViewModel: OnLoadedTrackChanged");
+            //MessageBox.Show("AudioPlayerViewModel: OnLoadedTrackChanged");
 
-            if (string.IsNullOrWhiteSpace(_loadedTrackStore.CurrentTrack?.Path)) return;
+            if (string.IsNullOrWhiteSpace(_loadedTrackStore.LoadedAudioPath)) return;
 
-            _audioPlayerService.PlayAudio(_loadedTrackStore.CurrentTrack.Path);
+            _audioPlayerService.PlayAudio(_loadedTrackStore.LoadedAudioPath);
         }
 
         private void OnAudioPlaybackStarted()
