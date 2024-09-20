@@ -14,6 +14,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
+        private long _loadedIndex; // cached index of currently loaded track
 
         #endregion
         #region Properties
@@ -28,6 +29,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistItemViewModel SelectedItem { get; set; }
 
+        /// <summary>
+        ///     Currently loaded track (from all future playlists).
+        /// </summary>
         public PlaylistItemViewModel LoadedItem { get; set; }
 
         #endregion
@@ -71,6 +75,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 return;
 
             LoadedItem.IsPlaying = true;
+
         }
 
         private void OnAudioPlaybackStopped()
@@ -83,9 +88,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnRequestNextTrackEvent()
         {
-            MessageBox.Show("PlaylistViewModel: OnRequestNextTrackEvent");
-            //_audioProvider.LoadedTrackChangedPublish();
-            //_playlistService.LoadTrackEventPublish();
+            var nextIndex = PlaylistItems.IndexOf(LoadedItem) + 1;
+
+            LoadedItem = nextIndex < PlaylistItems.Count()
+                ? PlaylistItems[nextIndex]
+                : null;
+
+            _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
+            _audioProvider.LoadedTrackChangedPublish();
         }
         private void OnRequestPreviousTrackEvent()
         {

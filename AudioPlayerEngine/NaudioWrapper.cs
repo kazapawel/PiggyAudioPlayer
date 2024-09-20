@@ -40,7 +40,7 @@ namespace AudioPlayerEngine
             try
             {
                 // creates device
-                outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+                outputDevice = new WaveOutEvent { DesiredLatency = 100 };
                 outputDevice.PlaybackStopped += OnPlaybackStopped;
 
                 // creates file reader

@@ -54,15 +54,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         {
             return null;
             
-            // check if playlist has any elements
-            /* old
-            _currentIndex++;
-
-            _currentTrack = _currentIndex < _playlist.Items.Count()
-                ? _playlist.Items?.ElementAt(_currentIndex)
-                : null;
-
-            return _currentTrack;*/
+            
         }
 
         public AudioFile GetPreviousTrack()
