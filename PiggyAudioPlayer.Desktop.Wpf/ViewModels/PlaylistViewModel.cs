@@ -13,7 +13,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly PlaylistService _playlistService;
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly AudioProviderStore _loadedTrackStore;
+        private readonly AudioProviderStore _audioProvider;
 
         #endregion
         #region Properties
@@ -45,48 +45,70 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistService playlistService,
             AudioPlayerService audioPlayerService,
             AudioPlayerExtendedEventService eventService,
-            AudioProviderStore loadedTrackStore
+            AudioProviderStore audioProvider
         )
         {
             _playlistService = playlistService;
             _audioPlayerService = audioPlayerService;
             _eventService = eventService;
-            _loadedTrackStore = loadedTrackStore;
+            _audioProvider = audioProvider;
 
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
-            LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _loadedTrackStore);
-            DoubleClickCommand = new DoubleClickCommand(this, _audioPlayerService);
+            LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
+            DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
 
-
-            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
+            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
 
             _eventService.RequestNextTrackEvent += OnRequestNextTrackEvent;
-        }
-
-        private void OnRequestNextTrackEvent()
-        {
-            _loadedTrackStore.LoadedTrackChangedPublish();
-            //_playlistService.LoadTrackEventPublish();
-        }
-
-
-        private void OnAudioPlaybackStopped()
-        {
-            //MessageBox.Show("PlaylistViewModel: OnAudioPlaybackStopped");
-            //LoadedItem.IsPlaying = false;
+            _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
+            _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
         }
 
         private void OnAudioPlaybackStarted()
         {
-            //MessageBox.Show("PlaylistViewModel: OnAudioPlaybackStarted");
-            //LoadedItem.IsPlaying = false;
+            if (LoadedItem is null)
+                return;
+
+            LoadedItem.IsPlaying = true;
+        }
+
+        private void OnAudioPlaybackStopped()
+        {
+            if (LoadedItem is null)
+                return;
+
+            LoadedItem.IsPlaying = false;
+        }
+
+        private void OnRequestNextTrackEvent()
+        {
+            MessageBox.Show("PlaylistViewModel: OnRequestNextTrackEvent");
+            //_audioProvider.LoadedTrackChangedPublish();
+            //_playlistService.LoadTrackEventPublish();
+        }
+        private void OnRequestPreviousTrackEvent()
+        {
+            MessageBox.Show("PlaylistViewModel: OnRequestPreviousTrackEvent");
+            //_audioProvider.LoadedTrackChangedPublish();
+            //_playlistService.LoadTrackEventPublish();
+        }
+
+        private void OnRequestRandomTrackEvent()
+        {
+            MessageBox.Show("PlaylistViewModel: OnRequestRandomTrackEvent");
+            //_audioProvider.LoadedTrackChangedPublish();
+            //_playlistService.LoadTrackEventPublish();
         }
 
         public override void Dispose()
         {
+            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
+
+            _eventService.RequestNextTrackEvent -= OnRequestNextTrackEvent;
+            _eventService.RequestPreviousTrackEvent -= OnRequestPreviousTrackEvent;
+            _eventService.RequestRandomTrackEvent -= OnRequestRandomTrackEvent;
 
             base.Dispose();
         }

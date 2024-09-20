@@ -102,7 +102,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnLoadedTrackChanged()
         {
-            if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath)) return;
+            if (IsNotStopped)
+                _audioPlayerService.StopAudio();
+
+            if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath)) 
+                return;
 
             _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath);
         }

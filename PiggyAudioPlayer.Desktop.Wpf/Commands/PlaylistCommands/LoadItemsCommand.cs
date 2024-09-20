@@ -10,7 +10,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         private readonly PlaylistService _playlistService;
         private readonly AudioProviderStore _loadedTrackStore;
 
-        public LoadItemsCommand(PlaylistViewModel viewModel, PlaylistService playlistService, AudioProviderStore loadedTrackStore)
+        public LoadItemsCommand(
+            PlaylistViewModel viewModel, 
+            PlaylistService playlistService, 
+            AudioProviderStore loadedTrackStore
+        )
         {
             _viewModel = viewModel;
             _playlistService = playlistService;
@@ -18,7 +22,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         }
 
         /// <summary>
-        /// It will be asyn method.
+        ///     It will be async method.
         /// </summary>
         public override void Execute(object parameter)
         {

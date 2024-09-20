@@ -1,21 +1,20 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using System.Transactions;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
     public class DoubleClickCommand : CommandBase
     {
         private readonly PlaylistViewModel _playlistViewModel;
-        private readonly AudioPlayerService _audioPlayerService;
+        private readonly AudioProviderStore _audioProvider;
 
         public DoubleClickCommand(PlaylistViewModel playlistViewModel, 
-            AudioPlayerService audioPlayerService
+            AudioProviderStore audioProviderStore
         )
         {
             _playlistViewModel = playlistViewModel;
-            _audioPlayerService = audioPlayerService;
+            _audioProvider = audioProviderStore;
         }
 
         public override void Execute(object parameter)
@@ -25,14 +24,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
             var _itemViewModel = parameter as PlaylistItemViewModel;
 
-            if (!_audioPlayerService.IsStopped)
-                _audioPlayerService.StopAudio();
-
-
-            _itemViewModel.IsPlaying = true;
+            _audioProvider.LoadedAudioPath = _itemViewModel.Path;
+            _playlistViewModel.LoadedItem.IsPlaying = false;
             _playlistViewModel.LoadedItem = _itemViewModel;
 
-            _audioPlayerService.PlayAudio(_itemViewModel.Path);
+            _audioProvider.LoadedTrackChangedPublish();
         }
     }
 }
