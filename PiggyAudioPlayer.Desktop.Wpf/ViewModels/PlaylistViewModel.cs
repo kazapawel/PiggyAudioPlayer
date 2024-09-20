@@ -63,6 +63,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
+            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
             _eventService.RequestNextTrackEvent += OnRequestNextTrackEvent;
             _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
@@ -86,10 +87,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             LoadedItem.IsPlaying = false;
         }
 
+        private void OnAudioPlaybackEnded()
+        {
+            if (LoadedItem is null)
+                return;
+
+            //LoadedItem.IsPlaying = false;
+        }
+
         private void OnRequestNextTrackEvent()
         {
             if (LoadedItem is null)
                 return;
+
+            LoadedItem.IsPlaying = false;
 
             var nextIndex = PlaylistItems.IndexOf(LoadedItem) + 1;
 
