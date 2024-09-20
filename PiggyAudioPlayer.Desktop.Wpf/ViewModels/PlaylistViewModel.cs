@@ -13,7 +13,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly PlaylistService _playlistService;
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly LoadedTrackStore _loadedTrackStore;
+        private readonly AudioProviderStore _loadedTrackStore;
 
         #endregion
         #region Properties
@@ -45,7 +45,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistService playlistService,
             AudioPlayerService audioPlayerService,
             AudioPlayerExtendedEventService eventService,
-            LoadedTrackStore loadedTrackStore
+            AudioProviderStore loadedTrackStore
         )
         {
             _playlistService = playlistService;

@@ -17,11 +17,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf
             var audioPlayerService = new AudioPlayerService(new NAudioWrapper());
             var playlistService = new PlaylistService(new PlaylistRepository());
             var eventService = new AudioPlayerExtendedEventService();
-            var loadedTrackStore = new LoadedTrackStore();
+            var audioProvider = new AudioProviderStore();
 
             // viewmodels
-            var audioPlayerViewModel = new AudioPlayerViewModel(audioPlayerService, playlistService, eventService, loadedTrackStore);
-            var playlistViewModel = new PlaylistViewModel(playlistService, audioPlayerService, eventService, loadedTrackStore);
+            var audioPlayerViewModel = new AudioPlayerViewModel(audioPlayerService, audioProvider, eventService);
+            var playlistViewModel = new PlaylistViewModel(playlistService, audioPlayerService, eventService, audioProvider);
             var settingsViewModel = new SettingsViewModel();
 
             var mainViewModel = new MainViewModel(

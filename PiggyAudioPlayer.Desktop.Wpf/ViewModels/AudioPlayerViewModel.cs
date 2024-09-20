@@ -1,7 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
-using System.Diagnostics;
-using System.Windows;
 using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
@@ -12,9 +10,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private readonly AudioPlayerService _audioPlayerService;
         private readonly TimerService _timerService;
-        private readonly PlaylistService _playlistService;
         private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly LoadedTrackStore _loadedTrackStore;
+        private readonly AudioProviderStore _audioProvider;
 
         #endregion
         #region Properties
@@ -80,40 +77,34 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            PlaylistService playlistService,
-            AudioPlayerExtendedEventService eventService,
-            LoadedTrackStore loadedTrackStore
+            AudioProviderStore audioProvider,
+            AudioPlayerExtendedEventService eventService
         )
         {
             _audioPlayerService = audioPlayerService;
-            _playlistService = playlistService;
+            _audioProvider = audioProvider;
             _eventService = eventService;
-            _loadedTrackStore = loadedTrackStore;
 
             _timerService = new TimerService(this);
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _loadedTrackStore);
+            PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _audioProvider);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
-            GoPreviousCommad = new GoPreviousCommand(_audioPlayerService, _timerService);
+            GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);
 
             _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
             _audioPlayerService.AudioPlaybackPaused += OnAudioPlaybackPaused;
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
-            //_playlistService.LoadTrackEvent += OnTrackLoaded;
-
-            _loadedTrackStore.LoadedTrackChanged += OnLoadedTrackChanged;
+            _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
         }
 
         private void OnLoadedTrackChanged()
         {
-            //MessageBox.Show("AudioPlayerViewModel: OnLoadedTrackChanged");
+            if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath)) return;
 
-            if (string.IsNullOrWhiteSpace(_loadedTrackStore.LoadedAudioPath)) return;
-
-            _audioPlayerService.PlayAudio(_loadedTrackStore.LoadedAudioPath);
+            _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath);
         }
 
         private void OnAudioPlaybackStarted()
@@ -138,11 +129,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             _timerService.StopTimer();
 
-            var nextTrack = ShuffleOn
-                ? _playlistService.GetRandomTrack()
-                : _playlistService.GetNextTrack();
-
-            _audioPlayerService.PlayAudio(nextTrack.Path); // to do: handle null
+            if (ShuffleOn)
+                _eventService.RequestRandomTrackEventPublish();
+            else
+                _eventService.RequestNextTrackEventPublish();
         }
 
         /// <summary>
@@ -155,7 +145,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
 
-            _loadedTrackStore.LoadedTrackChanged -= OnLoadedTrackChanged;
+            _audioProvider.LoadedTrackChanged -= OnLoadedTrackChanged;
 
             base.Dispose();
         }

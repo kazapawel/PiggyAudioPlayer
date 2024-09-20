@@ -6,27 +6,32 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 {
     public class GoPreviousCommand : CommandBase
     {
+        private readonly AudioPlayerViewModel _viewModel;
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly TimerService _timerService;
+        private readonly AudioPlayerExtendedEventService _eventService;
 
         //private readonly AudioPlayerEventService _audioPlayerEventService;
 
         public GoPreviousCommand(
+            AudioPlayerViewModel viewModel,
             AudioPlayerService audioPlayerService,
-            TimerService timerService
-            //AudioPlayerEventService audioPlayerEventService
+            AudioPlayerExtendedEventService eventService
         )
         {
+            _viewModel = viewModel;
             _audioPlayerService = audioPlayerService;
-            _timerService = timerService;
-            //_audioPlayerEventService = audioPlayerEventService;
+            _eventService = eventService;
         }
 
         public override void Execute(object parameter)
         {
-            _audioPlayerService.StopAudio();
-            _timerService.StopTimer();
-            //_audioPlayerEventService.PublishRequestAudio();
+            if (!_audioPlayerService.IsStopped)
+                _audioPlayerService.StopAudio();
+
+            if (_viewModel.ShuffleOn)
+                _eventService.RequestRandomTrackEventPublish();
+            else
+                _eventService.RequestPreviousTrackEventPublish();
         }
     }
 }

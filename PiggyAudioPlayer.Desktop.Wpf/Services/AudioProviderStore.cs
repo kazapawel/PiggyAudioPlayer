@@ -1,8 +1,6 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
-
-namespace PiggyAudioPlayer.Desktop.Wpf.Services
+﻿namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
-    public class LoadedTrackStore
+    public class AudioProviderStore
     {
         public string LoadedAudioPath { get; set; }
 
