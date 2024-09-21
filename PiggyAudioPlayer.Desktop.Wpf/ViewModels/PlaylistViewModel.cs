@@ -123,6 +123,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnRequestPreviousTrackEvent()
         {
+            // CREATE TRACK EMPY END END START
+            
             // when pointer is after then end
             if (LoadedItem is null && _loadedIndex < 0)
                 return;
@@ -146,8 +148,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private void OnRequestRandomTrackEvent()
         {
             MessageBox.Show("PlaylistViewModel: OnRequestRandomTrackEvent");
-            //_audioProvider.LoadedTrackChangedPublish();
-            //_playlistService.LoadTrackEventPublish();
         }
 
         public override void Dispose()
