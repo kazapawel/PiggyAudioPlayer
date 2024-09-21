@@ -9,9 +9,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region Private Fields
 
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly TimerService _timerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
+        private readonly TimerService _timerService;
 
         #endregion
         #region Properties
@@ -127,7 +127,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         }
 
         /// <summary>
-        ///     When audio ends tries to get next track and play it.
+        ///     When audio ends tries to get next track.
         /// </summary>
         private void OnAudioPlaybackEnded()
         {

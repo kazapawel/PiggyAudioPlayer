@@ -14,7 +14,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
-        private long _loadedIndex; // cached index of currently loaded track
+
+        /// <summary>
+        /// Cached index of currently loaded track.
+        /// It also helps to ... before or after
+        /// </summary>
+        private int _loadedIndex; //
 
         #endregion
         #region Properties
@@ -76,7 +81,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 return;
 
             LoadedItem.IsPlaying = true;
-
         }
 
         private void OnAudioPlaybackStopped()
@@ -97,25 +101,46 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnRequestNextTrackEvent()
         {
-            if (LoadedItem is null)
+            // when pointer is after then end
+            if (LoadedItem is null && _loadedIndex == PlaylistItems.Count)
                 return;
 
-            LoadedItem.IsPlaying = false;
+            // in the middle of playlist
+            if(LoadedItem is not null)
+                LoadedItem.IsPlaying = false;
 
-            var nextIndex = PlaylistItems.IndexOf(LoadedItem) + 1;
-
-            LoadedItem = nextIndex < PlaylistItems.Count()
-                ? PlaylistItems[nextIndex]
+            // get next index
+            _loadedIndex = PlaylistItems.IndexOf(LoadedItem) + 1;
+            
+            // get next track
+            LoadedItem = _loadedIndex < PlaylistItems.Count
+                ? PlaylistItems[_loadedIndex]
                 : null;
 
             _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
             _audioProvider.LoadedTrackChangedPublish();
         }
+
         private void OnRequestPreviousTrackEvent()
         {
-            MessageBox.Show("PlaylistViewModel: OnRequestPreviousTrackEvent");
-            //_audioProvider.LoadedTrackChangedPublish();
-            //_playlistService.LoadTrackEventPublish();
+            // when pointer is after then end
+            if (LoadedItem is null && _loadedIndex < 0)
+                return;
+
+            // in the middle of playlist
+            if (LoadedItem is not null)
+                LoadedItem.IsPlaying = false;
+
+            // get next index
+            _loadedIndex = PlaylistItems.IndexOf(LoadedItem) - 1;
+
+            // get next track
+            LoadedItem = _loadedIndex >= 0
+                ? PlaylistItems[_loadedIndex]
+                : null;
+
+            _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
+            _audioProvider.LoadedTrackChangedPublish();
         }
 
         private void OnRequestRandomTrackEvent()
