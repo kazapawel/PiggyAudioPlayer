@@ -101,11 +101,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnRequestNextTrackEvent()
         {
-            // when pointer is after then end
+            // when pointer is after the end - do not go any further
             if (LoadedItem is null && _loadedIndex == PlaylistItems.Count)
                 return;
 
-            // in the middle of playlist
+            // set playing item flag
             if(LoadedItem is not null)
                 LoadedItem.IsPlaying = false;
 
@@ -125,16 +125,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             // CREATE TRACK EMPY END END START
             
-            // when pointer is after then end
+            // when pointer is before then start - do not go back any further
             if (LoadedItem is null && _loadedIndex < 0)
                 return;
 
-            // in the middle of playlist
+            // set playing item flag
             if (LoadedItem is not null)
                 LoadedItem.IsPlaying = false;
 
             // get next index
-            _loadedIndex = PlaylistItems.IndexOf(LoadedItem) - 1;
+            _loadedIndex = _loadedIndex == PlaylistItems.Count
+                ? _loadedIndex = PlaylistItems.Count - 1 // pointer is after playlist end
+                : PlaylistItems.IndexOf(LoadedItem) - 1;
 
             // get next track
             LoadedItem = _loadedIndex >= 0

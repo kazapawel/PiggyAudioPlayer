@@ -8,7 +8,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
     {
         private readonly PlaylistViewModel _viewModel;
         private readonly PlaylistService _playlistService;
-        private readonly AudioProviderStore _loadedTrackStore;
+        private readonly AudioProviderStore _audioProvider;
 
         public LoadItemsCommand(
             PlaylistViewModel viewModel, 
@@ -18,7 +18,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         {
             _viewModel = viewModel;
             _playlistService = playlistService;
-            _loadedTrackStore = loadedTrackStore;
+            _audioProvider = loadedTrackStore;
         }
 
         /// <summary>
@@ -33,7 +33,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
             // set first track as loaded
             _viewModel.LoadedItem = _viewModel.PlaylistItems.FirstOrDefault();
-            _loadedTrackStore.LoadedAudioPath = _viewModel.LoadedItem.Path;
+            _audioProvider.LoadedAudioPath = _viewModel.LoadedItem.Path;
         }
     }
 }
