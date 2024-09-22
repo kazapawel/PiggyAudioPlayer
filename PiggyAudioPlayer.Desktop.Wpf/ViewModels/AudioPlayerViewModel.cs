@@ -87,7 +87,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _timerService = new TimerService(this);
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _audioProvider);
+            PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _audioProvider, _eventService);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);

@@ -70,6 +70,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
+            _eventService.RequestFirstTrackEvent += OnRequestFirstTrackEvent;
             _eventService.RequestNextTrackEvent += OnRequestNextTrackEvent;
             _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
@@ -99,6 +100,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             //LoadedItem.IsPlaying = false;
         }
 
+        private void OnRequestFirstTrackEvent()
+        {
+            if (PlaylistItems is null || !PlaylistItems.Any()) return;
+
+
+            LoadedItem = PlaylistItems.FirstOrDefault();
+            _loadedIndex = 0;
+
+            _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
+            _audioProvider.LoadedTrackChangedPublish();
+        }
+
         private void OnRequestNextTrackEvent()
         {
             // when pointer is after the end - do not go any further
@@ -123,8 +136,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnRequestPreviousTrackEvent()
         {
-            // CREATE TRACK EMPY END END START
-            
             // when pointer is before then start - do not go back any further
             if (LoadedItem is null && _loadedIndex < 0)
                 return;
@@ -157,6 +168,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
 
+            _eventService.RequestFirstTrackEvent += OnRequestFirstTrackEvent;
             _eventService.RequestNextTrackEvent -= OnRequestNextTrackEvent;
             _eventService.RequestPreviousTrackEvent -= OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent -= OnRequestRandomTrackEvent;

@@ -30,7 +30,7 @@ namespace AudioPlayerEngine
         /// <exception cref="AudioPathNotSetException"></exception>
         public void PlayAudio(string path, float volume)
         {
-            if (String.IsNullOrWhiteSpace(path))
+            if (string.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
 
             // do not play another audio if one is already playing
