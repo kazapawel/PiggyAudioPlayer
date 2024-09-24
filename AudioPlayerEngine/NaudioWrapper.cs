@@ -30,9 +30,9 @@ namespace AudioPlayerEngine
         /// <exception cref="AudioPathNotSetException"></exception>
         public void PlayAudio(string path, float volume)
         {
+            return;
             if (string.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
-
             // do not play another audio if one is already playing
             if (outputDevice is not null || audioFileReader is not null)
                 return;
@@ -40,7 +40,7 @@ namespace AudioPlayerEngine
             try
             {
                 // creates device
-                outputDevice = new WaveOutEvent { DesiredLatency = 100 };
+                outputDevice = new WaveOutEvent { DesiredLatency = 150 };
                 outputDevice.PlaybackStopped += OnPlaybackStopped;
 
                 // creates file reader

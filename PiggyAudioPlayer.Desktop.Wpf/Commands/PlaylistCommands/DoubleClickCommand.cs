@@ -1,7 +1,6 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using System.Transactions;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
@@ -25,9 +24,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
             var _itemViewModel = parameter as PlaylistItemViewModel;
 
-            if(_playlistViewModel.LoadedItem is not null)
+            if (_playlistViewModel.LoadedItem is not null)
                 _playlistViewModel.LoadedItem.IsPlaying = false;
 
+            _itemViewModel.IsPlaying = true; // for faster response: set flag before start playing
+            
             _audioProvider.LoadedAudioPath = _itemViewModel.Path;
             _playlistViewModel.LoadedItem = _itemViewModel;
 

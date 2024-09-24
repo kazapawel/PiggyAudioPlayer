@@ -60,7 +60,8 @@
                 Grid.Row="1"
                 HorizontalAlignment="Left"
                 FontSize="12"
-                Text="{Binding Artist, Mode=OneTime}"/>
+                Text="{Binding Artist, Mode=OneTime}"
+                TextTrimming="CharacterEllipsis"/>
         </Grid>
 
         <!-- TIME -->
