@@ -87,7 +87,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _timerService = new TimerService(this);
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _audioProvider, _eventService);
+            //PlayPauseAudioCommand = new PlayPauseAudioCommand(_audioPlayerService, _audioProvider, _eventService);
+            PlayPauseAudioCommand = new PlayAsyncCommand(_audioPlayerService, _audioProvider, _eventService);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);
@@ -100,7 +101,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
         }
 
-        private void OnLoadedTrackChanged()
+        private async void OnLoadedTrackChanged()
         {
             if (IsNotStopped)
                 _audioPlayerService.StopAudio();
@@ -108,7 +109,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath)) 
                 return;
 
-            _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath);
+            //_audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath);
+            await _audioPlayerService.PlayAudioAsync(_audioProvider.LoadedAudioPath);
         }
 
         private void OnAudioPlaybackStarted()

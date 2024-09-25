@@ -1,5 +1,6 @@
 ﻿using AudioPlayerEngine.Exceptions;
 using NAudio.Wave;
+using System.Runtime.CompilerServices;
 
 namespace AudioPlayerEngine
 {
@@ -68,6 +69,45 @@ namespace AudioPlayerEngine
             }
         }
 
+        //public Task PlayAudioAsync(string path, float volume)
+        //{
+        //    if (string.IsNullOrWhiteSpace(path))
+        //        throw new AudioPathNotSetException();
+
+        //    // do not play another audio if one is already playing
+        //    if (outputDevice is not null || audioFileReader is not null)
+        //        return Task<null>;
+
+        //    try
+        //    {
+        //        // creates device
+        //        outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+        //        outputDevice.PlaybackStopped += OnPlaybackStopped;
+
+        //        // creates file reader
+        //        audioFileReader = new MediaFoundationReader(path);
+        //        //var reader = new Mp3FileReader(path); outputDevice.Init(reader); outputDevice.Play();
+        //        // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
+        //        // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
+        //        // UnspecifiedError calling waveOutOpen
+
+        //        //outputDevice.Init(audioFileReader);
+        //        //outputDevice.Volume = volume;
+        //        //outputDevice.Play();
+
+        //        // new
+        //        /*
+        //        var reader = new Mp3FileReader(path);
+        //        outputDevice = new WaveOutEvent(); // or WaveOutEvent()
+        //        outputDevice.Init(reader);
+        //        outputDevice.Play();*/
+        //    }
+        //    catch
+        //    {
+        //        DisposeDevices();
+        //        throw;
+        //    }
+        //}
         /// <summary>
         ///     Pauses currently playing audio.
         /// </summary>
