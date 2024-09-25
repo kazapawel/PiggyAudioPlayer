@@ -30,9 +30,9 @@ namespace AudioPlayerEngine
         /// <exception cref="AudioPathNotSetException"></exception>
         public void PlayAudio(string path, float volume)
         {
-            return;
             if (string.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
+
             // do not play another audio if one is already playing
             if (outputDevice is not null || audioFileReader is not null)
                 return;
@@ -45,7 +45,7 @@ namespace AudioPlayerEngine
 
                 // creates file reader
                 audioFileReader = new MediaFoundationReader(path);
-
+                //var reader = new Mp3FileReader(path); outputDevice.Init(reader); outputDevice.Play();
                 // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
                 // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 // UnspecifiedError calling waveOutOpen
@@ -53,6 +53,13 @@ namespace AudioPlayerEngine
                 outputDevice.Init(audioFileReader);
                 outputDevice.Volume = volume;
                 outputDevice.Play();
+
+                // new
+                /*
+                var reader = new Mp3FileReader(path);
+                outputDevice = new WaveOutEvent(); // or WaveOutEvent()
+                outputDevice.Init(reader);
+                outputDevice.Play();*/
             }
             catch
             {
