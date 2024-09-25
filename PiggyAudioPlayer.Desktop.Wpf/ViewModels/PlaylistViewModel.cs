@@ -81,7 +81,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (LoadedItem is null)
                 return;
 
-            //LoadedItem.IsPlaying = true;
+            LoadedItem.IsPlaying = true;
         }
 
         private void OnAudioPlaybackStopped()
@@ -89,7 +89,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (LoadedItem is null)
                 return;
 
-            //LoadedItem.IsPlaying = false;
+            LoadedItem.IsPlaying = false;
         }
 
         private void OnAudioPlaybackEnded()
@@ -97,19 +97,22 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (LoadedItem is null)
                 return;
 
-            //LoadedItem.IsPlaying = false;
+            LoadedItem.IsPlaying = false;
         }
 
         private void OnRequestFirstTrackEvent()
         {
-            if (PlaylistItems is null || !PlaylistItems.Any()) return;
+            if (PlaylistItems is null || !PlaylistItems.Any()) 
+                return;
 
-
-            LoadedItem = PlaylistItems.FirstOrDefault();
+            LoadedItem = PlaylistItems[0];
             _loadedIndex = 0;
 
-            _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
-            _audioProvider.LoadedTrackChangedPublish();
+            if(LoadedItem is not null)
+            {
+                _audioProvider.LoadedAudioPath = LoadedItem.Path;
+                _audioProvider.LoadedTrackChangedPublish();
+            } 
         }
 
         private void OnRequestNextTrackEvent()
@@ -130,7 +133,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
-            LoadedItem.IsPlaying = true;
+            //if (LoadedItem is not null)
+            //    LoadedItem.IsPlaying = true;
+
             _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
             _audioProvider.LoadedTrackChangedPublish();
         }
@@ -154,7 +159,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             LoadedItem = _loadedIndex >= 0
                 ? PlaylistItems[_loadedIndex]
                 : null;
-            LoadedItem.IsPlaying = true;
+
+            //if (LoadedItem is not null)
+            //    LoadedItem.IsPlaying = true;
 
             _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
             _audioProvider.LoadedTrackChangedPublish();
