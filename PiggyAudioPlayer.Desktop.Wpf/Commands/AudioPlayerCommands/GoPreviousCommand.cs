@@ -23,8 +23,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 
         public override void Execute(object parameter)
         {
-            if (!_audioPlayerService.IsStopped)
-                _audioPlayerService.StopAudio();
+            //if (!_audioPlayerService.IsStopped)
+            //    _audioPlayerService.StopAudio();
 
             if (_viewModel.ShuffleOn)
                 _eventService.RequestRandomTrackEventPublish();

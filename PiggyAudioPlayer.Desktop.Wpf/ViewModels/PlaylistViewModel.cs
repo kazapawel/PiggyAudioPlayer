@@ -80,7 +80,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (LoadedItem is null)
                 return;
 
-            LoadedItem.IsPlaying = true;
+            //LoadedItem.IsPlaying = true;
         }
 
         private void OnAudioPlaybackStopped()
@@ -88,7 +88,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (LoadedItem is null)
                 return;
 
-            LoadedItem.IsPlaying = false;
+            //LoadedItem.IsPlaying = false;
         }
 
         private void OnAudioPlaybackEnded()
@@ -96,7 +96,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (LoadedItem is null)
                 return;
 
-            LoadedItem.IsPlaying = false;
+            //LoadedItem.IsPlaying = false;
         }
 
         private void OnRequestFirstTrackEvent()
@@ -132,8 +132,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
-            //if (LoadedItem is not null)
-            //    LoadedItem.IsPlaying = true;
+            if (LoadedItem is not null)
+                LoadedItem.IsPlaying = true;
 
             if (LoadedItem is not null)
             {
@@ -162,8 +162,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
-            //if (LoadedItem is not null)
-            //    LoadedItem.IsPlaying = true;
+            if (LoadedItem is not null)
+                LoadedItem.IsPlaying = true;
 
             if (LoadedItem is not null)
             {

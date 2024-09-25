@@ -27,7 +27,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             if (_playlistViewModel.LoadedItem is not null)
                 _playlistViewModel.LoadedItem.IsPlaying = false;
 
-            //_itemViewModel.IsPlaying = true; // for faster response: set flag before start playing
+            _itemViewModel.IsPlaying = true; // for faster response: set flag before start playing
             
             _audioProvider.LoadedAudioPath = _itemViewModel.Path;
             _playlistViewModel.LoadedItem = _itemViewModel;
