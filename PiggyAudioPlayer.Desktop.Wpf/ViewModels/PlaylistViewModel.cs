@@ -17,7 +17,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         /// <summary>
         /// Cached index of currently loaded track.
-        /// It also helps to ... before or after
         /// </summary>
         private int _loadedIndex; //
 
@@ -108,7 +107,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             LoadedItem = PlaylistItems[0];
             _loadedIndex = 0;
 
-            if(LoadedItem is not null)
+            if (LoadedItem is not null)
             {
                 _audioProvider.LoadedAudioPath = LoadedItem.Path;
                 _audioProvider.LoadedTrackChangedPublish();
@@ -136,8 +135,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             //if (LoadedItem is not null)
             //    LoadedItem.IsPlaying = true;
 
-            _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
-            _audioProvider.LoadedTrackChangedPublish();
+            if (LoadedItem is not null)
+            {
+                _audioProvider.LoadedAudioPath = LoadedItem.Path;
+                _audioProvider.LoadedTrackChangedPublish();
+            } 
         }
 
         private void OnRequestPreviousTrackEvent()
@@ -163,8 +165,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             //if (LoadedItem is not null)
             //    LoadedItem.IsPlaying = true;
 
-            _audioProvider.LoadedAudioPath = LoadedItem is null ? string.Empty : LoadedItem.Path;
-            _audioProvider.LoadedTrackChangedPublish();
+            if (LoadedItem is not null)
+            {
+                _audioProvider.LoadedAudioPath = LoadedItem.Path;
+                _audioProvider.LoadedTrackChangedPublish();
+            }
         }
 
         private void OnRequestRandomTrackEvent()
