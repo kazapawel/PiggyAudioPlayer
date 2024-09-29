@@ -77,24 +77,26 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackStarted()
         {
-            if (LoadedItem is null)
+            if (LoadedItem is null || LoadedItem.IsPlaying) // bool check for disable double property set
                 return;
 
-            //LoadedItem.IsPlaying = true;
+            LoadedItem.IsPlaying = true;
         }
 
         private void OnAudioPlaybackStopped()
         {
-            if (LoadedItem is null)
+            if (LoadedItem is null || LoadedItem.IsPlaying) // bool check for disable double property set
                 return;
 
-            //LoadedItem.IsPlaying = false;
+            LoadedItem.IsPlaying = false;
         }
 
         private void OnAudioPlaybackEnded()
         {
             if (LoadedItem is null)
                 return;
+
+            // not used right now
 
             //LoadedItem.IsPlaying = false;
         }

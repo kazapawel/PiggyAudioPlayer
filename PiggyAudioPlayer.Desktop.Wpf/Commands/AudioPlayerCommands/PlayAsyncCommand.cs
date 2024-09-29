@@ -34,7 +34,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                     if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
                         _eventService.RequestFirstTrackEventPublish();
                     else
-                        await Task.Run(() => _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath)); // throws if no path is set
+                        await Task.Run(() => _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath));
                 }
 
                 // pause audio
