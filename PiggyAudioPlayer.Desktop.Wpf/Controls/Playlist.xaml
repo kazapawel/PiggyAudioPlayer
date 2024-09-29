@@ -23,7 +23,8 @@
             x:Name="playlistListbox"                
             ItemsSource="{Binding PlaylistItems}"                                                
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-            SelectionMode="Extended">
+            SelectionMode="Extended"
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
             <ListBox.ItemTemplate>
                 <DataTemplate>
