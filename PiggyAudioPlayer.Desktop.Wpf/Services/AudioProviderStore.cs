@@ -2,13 +2,18 @@
 {
     public class AudioProviderStore
     {
-        public string LoadedAudioPath { get; set; }
+        private string path;
 
         public event Action LoadedTrackChanged;
 
-        public void LoadedTrackChangedPublish()
+        public string LoadedAudioPath
         {
-            LoadedTrackChanged?.Invoke();
+            get => path;
+            set 
+            {
+                path = value;
+                LoadedTrackChanged?.Invoke();
+            }
         }
     }
 }

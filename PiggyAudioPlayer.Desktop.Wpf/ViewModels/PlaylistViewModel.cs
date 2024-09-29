@@ -14,6 +14,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
+        private readonly Random _random;
 
         /// <summary>
         /// Cached index of currently loaded track.
@@ -60,6 +61,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService = audioPlayerService;
             _eventService = eventService;
             _audioProvider = audioProvider;
+            _random = new Random();
 
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
@@ -108,12 +110,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             LoadedItem = PlaylistItems[0];
             _loadedIndex = 0;
-
-            if (LoadedItem is not null)
-            {
-                _audioProvider.LoadedAudioPath = LoadedItem.Path;
-                _audioProvider.LoadedTrackChangedPublish();
-            } 
+            
+            _audioProvider.LoadedAudioPath = LoadedItem.Path;
         }
 
         private void OnRequestNextTrackEvent()
@@ -137,8 +135,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedAudioPath = LoadedItem is null
                 ? String.Empty
                 : LoadedItem.Path;
-                
-            _audioProvider.LoadedTrackChangedPublish();
         }
 
         private void OnRequestPreviousTrackEvent()
@@ -164,13 +160,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedAudioPath = LoadedItem is null
                 ? String.Empty
                 : LoadedItem.Path;
-
-            _audioProvider.LoadedTrackChangedPublish();
         }
 
         private void OnRequestRandomTrackEvent()
         {
-            MessageBox.Show("PlaylistViewModel: OnRequestRandomTrackEvent");
+            if (PlaylistItems is null || !PlaylistItems.Any())
+                return;
+
+            LoadedItem = PlaylistItems[_random.Next(PlaylistItems.Count)];
+
+            _audioProvider.LoadedAudioPath = LoadedItem.Path;
         }
 
         public override void Dispose()
