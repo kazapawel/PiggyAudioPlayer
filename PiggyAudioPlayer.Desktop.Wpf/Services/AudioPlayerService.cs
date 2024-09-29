@@ -25,6 +25,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         // or maybe AudioPlaybackChanged
         public event Action AudioPlaybackStarted;
+        public event Action AudioPlaybackStartedPreview;
         public event Action AudioPlaybackPaused;
         public event Action AudioPlaybackStopped;
         public event Action AudioPlaybackEnded;
@@ -53,6 +54,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public async Task PlayAudioAsync(string path)
         {
             // get parameters: path, volume, device_number, latency
+
+            AudioPlaybackStartedPreview?.Invoke();
 
             _audioPlayerState = AudioPlayerState.Playing;
             await Task.Run(() => _naudio.PlayAudio(path, (float)(_volume / 100)));

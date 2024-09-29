@@ -65,7 +65,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
             DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
 
-            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
+            _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
@@ -75,9 +75,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
         }
 
-        private void OnAudioPlaybackStarted()
+        private void OnAudioPlaybackStartedPreview()
         {
-            if (LoadedItem is null || LoadedItem.IsPlaying) // bool check for disable double property set
+            if (LoadedItem is null)
                 return;
 
             LoadedItem.IsPlaying = true;
@@ -85,7 +85,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackStopped()
         {
-            if (LoadedItem is null || LoadedItem.IsPlaying) // bool check for disable double property set
+            if (LoadedItem is null)
                 return;
 
             LoadedItem.IsPlaying = false;
@@ -134,14 +134,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
-            if (LoadedItem is not null)
-                LoadedItem.IsPlaying = true;
-
-            if (LoadedItem is not null)
-            {
-                _audioProvider.LoadedAudioPath = LoadedItem.Path;
-                _audioProvider.LoadedTrackChangedPublish();
-            } 
+            _audioProvider.LoadedAudioPath = LoadedItem is null
+                ? String.Empty
+                : LoadedItem.Path;
+                
+            _audioProvider.LoadedTrackChangedPublish();
         }
 
         private void OnRequestPreviousTrackEvent()
@@ -164,14 +161,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
-            if (LoadedItem is not null)
-                LoadedItem.IsPlaying = true;
+            _audioProvider.LoadedAudioPath = LoadedItem is null
+                ? String.Empty
+                : LoadedItem.Path;
 
-            if (LoadedItem is not null)
-            {
-                _audioProvider.LoadedAudioPath = LoadedItem.Path;
-                _audioProvider.LoadedTrackChangedPublish();
-            }
+            _audioProvider.LoadedTrackChangedPublish();
         }
 
         private void OnRequestRandomTrackEvent()
@@ -181,10 +175,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public override void Dispose()
         {
-            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
+            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
+            _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
 
-            _eventService.RequestFirstTrackEvent += OnRequestFirstTrackEvent;
+            _eventService.RequestFirstTrackEvent -= OnRequestFirstTrackEvent;
             _eventService.RequestNextTrackEvent -= OnRequestNextTrackEvent;
             _eventService.RequestPreviousTrackEvent -= OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent -= OnRequestRandomTrackEvent;
