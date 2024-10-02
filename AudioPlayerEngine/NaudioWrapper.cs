@@ -8,6 +8,8 @@ namespace AudioPlayerEngine
     // Maybe change method names from audio to stream
     public class NAudioWrapper
     {
+        public string TestPath { get; set; }
+
         #region PrivateFields
 
         private WaveOutEvent? outputDevice;
@@ -40,6 +42,7 @@ namespace AudioPlayerEngine
 
             try
             {
+                TestPath = path;
                 // creates device
                 outputDevice = new WaveOutEvent { DesiredLatency = 150 };
                 outputDevice.PlaybackStopped += OnPlaybackStopped;
@@ -54,6 +57,7 @@ namespace AudioPlayerEngine
                 outputDevice.Init(audioFileReader);
                 outputDevice.Volume = volume;
                 outputDevice.Play();
+                var a = 1;
 
                 // new
                 /*

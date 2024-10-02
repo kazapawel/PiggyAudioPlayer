@@ -19,7 +19,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         /// Cached index of currently loaded track.
         /// </summary>
-        private int _loadedIndex; //
+        private int _loadedIndex;
 
         #endregion
         #region Properties
@@ -38,6 +38,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         ///     Currently loaded track (from all future playlists).
         /// </summary>
         public PlaylistItemViewModel LoadedItem { get; set; }
+
+        public int LoadedIndex
+        {
+            get => _loadedIndex;
+            set
+            {
+                _loadedIndex = value;
+                OnPropertyChanged(nameof(LoadedIndex));
+            }
+        }
 
         #endregion
         #region Commands
@@ -68,7 +78,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
-            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
+            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
+            //_audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
+            _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
             _eventService.RequestFirstTrackEvent += OnRequestFirstTrackEvent;
@@ -83,6 +95,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 return;
 
             LoadedItem.IsPlaying = true;
+        }
+
+        private void OnAudioPlaybackStarted()
+        {
+            if (LoadedItem is null)
+                return;
+
+            //if()
         }
 
         private void OnAudioPlaybackStopped()
@@ -110,7 +130,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             LoadedItem = PlaylistItems[0];
             _loadedIndex = 0;
-            
+            OnPropertyChanged(nameof(LoadedIndex));
             _audioProvider.LoadedAudioPath = LoadedItem.Path;
         }
 
@@ -131,7 +151,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             LoadedItem = _loadedIndex < PlaylistItems.Count
                 ? PlaylistItems[_loadedIndex]
                 : null;
-
+            OnPropertyChanged(nameof(LoadedIndex));
             _audioProvider.LoadedAudioPath = LoadedItem is null
                 ? String.Empty
                 : LoadedItem.Path;
@@ -151,7 +171,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _loadedIndex = _loadedIndex == PlaylistItems.Count
                 ? _loadedIndex = PlaylistItems.Count - 1 // pointer is after playlist end
                 : PlaylistItems.IndexOf(LoadedItem) - 1;
-
+            OnPropertyChanged(nameof(LoadedIndex));
             // get next track
             LoadedItem = _loadedIndex >= 0
                 ? PlaylistItems[_loadedIndex]
@@ -176,6 +196,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
+            _audioPlayerService.AudioPlaybackStoppedPreview -= OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
 
             _eventService.RequestFirstTrackEvent -= OnRequestFirstTrackEvent;

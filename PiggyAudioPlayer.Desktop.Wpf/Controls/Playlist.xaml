@@ -101,6 +101,8 @@
                 </ContextMenu>
             </ListBox.ContextMenu>
         </ListBox>
+        <TextBlock Grid.Row="1"
+                   Text="{Binding LoadedIndex}"/>
 
 
         <!-- OPTIONS -->

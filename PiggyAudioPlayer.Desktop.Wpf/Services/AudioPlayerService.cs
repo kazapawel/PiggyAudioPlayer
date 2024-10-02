@@ -14,6 +14,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
     public class AudioPlayerService : IDisposable
     {
+
+        public string TestTestPath => _naudio.TestPath;
+
         private readonly NAudioWrapper _naudio;
         private AudioPlayerState _audioPlayerState;
         private double _volume;
@@ -23,11 +26,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public bool IsStopped => _audioPlayerState == AudioPlayerState.Stopped;
         public bool IsPaused => _audioPlayerState == AudioPlayerState.Paused;
 
+        public bool IsReading { get; set; }
+
         // or maybe AudioPlaybackChanged
         public event Action AudioPlaybackStarted;
         public event Action AudioPlaybackStartedPreview;
         public event Action AudioPlaybackPaused;
         public event Action AudioPlaybackStopped;
+        public event Action AudioPlaybackStoppedPreview;
         public event Action AudioPlaybackEnded;
 
         public AudioPlayerService(NAudioWrapper naudio)
@@ -42,6 +48,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public void PlayAudio(string path)
         {
             // get parameters: path, volume, device_number, latency
+            AudioPlaybackStartedPreview?.Invoke();
 
             _audioPlayerState = AudioPlayerState.Playing;
             _naudio.PlayAudio(path, (float)(_volume / 100));
@@ -55,6 +62,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         {
             // get parameters: path, volume, device_number, latency
 
+            IsReading = true;
+            
             AudioPlaybackStartedPreview?.Invoke();
 
             _audioPlayerState = AudioPlayerState.Playing;
@@ -63,6 +72,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _cachedLength = _naudio.GetAudioLength(); // caching
 
             AudioPlaybackStarted?.Invoke();
+            IsReading = false;
         }
 
         public void PauseAudio()
@@ -83,6 +93,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public void StopAudio()
         {
+            AudioPlaybackStoppedPreview?.Invoke();
+
             _audioPlayerState = AudioPlayerState.Stopped;
             _naudio.StopAudio();
 
