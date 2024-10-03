@@ -109,18 +109,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
                 return;
 
-            if (_audioPlayerService.IsReading)
-            {
+            //if (_audioPlayerService.IsReading)
+            //{
 
-                if(_audioPlayerService.TestTestPath != _audioProvider.LoadedAudioPath)
-                {
-                    _audioPlayerService.StopAudio();
-                    _audioPlayerService.Dispose();
-                    //_audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath);
-                    return;
+            //    if(_audioPlayerService.TestTestPath != _audioProvider.LoadedAudioPath)
+            //    {
+            //        _audioPlayerService.StopAudio();
+            //        _audioPlayerService.Dispose();
+            //        //_audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath);
+            //        return;
 
-                }
-            }
+            //    }
+            //}
 
             await _audioPlayerService.PlayAudioAsync(_audioProvider.LoadedAudioPath);
         }

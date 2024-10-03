@@ -37,8 +37,9 @@ namespace AudioPlayerEngine
                 throw new AudioPathNotSetException();
 
             // do not play another audio if one is already playing
-            if (outputDevice is not null || audioFileReader is not null)
-                return;
+            //if (outputDevice is not null || audioFileReader is not null)
+            //{
+            //}
 
             try
             {
@@ -54,10 +55,14 @@ namespace AudioPlayerEngine
                 // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 // UnspecifiedError calling waveOutOpen
 
-                outputDevice.Init(audioFileReader);
-                outputDevice.Volume = volume;
-                outputDevice.Play();
-                var a = 1;
+                outputDevice?.Init(audioFileReader);
+                if(outputDevice is not null)
+                {
+                    outputDevice.Volume = volume;
+                    outputDevice?.Play();
+                }
+                //outputDeviceMain = outputDevice1;
+                //audioFileReaderMain = audioFileReader1;
 
                 // new
                 /*
@@ -66,10 +71,10 @@ namespace AudioPlayerEngine
                 outputDevice.Init(reader);
                 outputDevice.Play();*/
             }
-            catch
+            catch(Exception e)
             {
                 DisposeDevices();
-                throw;
+                //throw;
             }
         }
 
