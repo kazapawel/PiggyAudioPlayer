@@ -16,6 +16,13 @@ namespace AudioPlayerEngine
         private MediaFoundationReader? audioFileReader; // wave stream
         private bool stoppedBeforeEnd;
 
+        private WaveOutEvent? firstDevice;
+        private MediaFoundationReader? firstReader; // wave stream
+
+
+        private WaveOutEvent? tempDevice;
+        private MediaFoundationReader? tempReader; // wave stream
+
         #endregion
         #region PublicProperties
 
@@ -36,40 +43,68 @@ namespace AudioPlayerEngine
             if (string.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
 
-            // do not play another audio if one is already playing
+            if (outputDevice is not null || audioFileReader is not null)
+            {
+                outputDevice.Init(audioFileReader);
+                outputDevice.Play();
+            }
+
+            // already playing
             //if (outputDevice is not null || audioFileReader is not null)
             //{
-            //}
+            //    tempDevice = new WaveOutEvent { DesiredLatency = 150 };
+            //    tempReader = new MediaFoundationReader(path);
+            //    tempDevice.Init(tempReader);
+            //    tempDevice?.Play();
+
+                //    outputDevice?.Stop();
+                //    outputDevice.PlaybackStopped -= OnPlaybackStopped;
+                //    outputDevice?.Dispose();
+                //    outputDevice = null;
+                //    audioFileReader?.Dispose();
+                //    audioFileReader = null;
+
+                //    outputDevice = tempDevice;
+                //    audioFileReader = tempReader;
+                //    //outputDevice.PlaybackStopped += OnPlaybackStopped;
+
+                //    return;
+                //}
 
             try
             {
+                if (tempDevice is not null || tempReader is not null)
+                {
+                    //outputDevice2?.Stop();
+                    tempDevice.PlaybackStopped -= OnPlaybackStopped;
+                    tempDevice?.Dispose();
+                    tempDevice = null;
+                    tempReader?.Dispose();
+                    tempReader = null;
+                }
+
                 TestPath = path;
+
                 // creates device
-                outputDevice = new WaveOutEvent { DesiredLatency = 150 };
-                outputDevice.PlaybackStopped += OnPlaybackStopped;
+                firstDevice = new WaveOutEvent { DesiredLatency = 150 };
+                firstDevice.PlaybackStopped += OnPlaybackStopped;
 
                 // creates file reader
-                audioFileReader = new MediaFoundationReader(path);
+                firstReader = new MediaFoundationReader(path);
+
                 //var reader = new Mp3FileReader(path); outputDevice.Init(reader); outputDevice.Play();
                 // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
                 // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 // UnspecifiedError calling waveOutOpen
 
-                outputDevice?.Init(audioFileReader);
-                if(outputDevice is not null)
-                {
-                    outputDevice.Volume = volume;
-                    outputDevice?.Play();
-                }
-                //outputDeviceMain = outputDevice1;
-                //audioFileReaderMain = audioFileReader1;
+                firstDevice.Init(firstReader);
+                firstDevice.Volume = volume;
+                firstDevice?.Play();
+                outputDevice = firstDevice;
+                audioFileReader = firstReader;
 
-                // new
-                /*
-                var reader = new Mp3FileReader(path);
-                outputDevice = new WaveOutEvent(); // or WaveOutEvent()
-                outputDevice.Init(reader);
-                outputDevice.Play();*/
+                firstDevice = null;
+                firstDevice = null;
             }
             catch(Exception e)
             {
@@ -78,45 +113,6 @@ namespace AudioPlayerEngine
             }
         }
 
-        //public Task PlayAudioAsync(string path, float volume)
-        //{
-        //    if (string.IsNullOrWhiteSpace(path))
-        //        throw new AudioPathNotSetException();
-
-        //    // do not play another audio if one is already playing
-        //    if (outputDevice is not null || audioFileReader is not null)
-        //        return Task<null>;
-
-        //    try
-        //    {
-        //        // creates device
-        //        outputDevice = new WaveOutEvent { DesiredLatency = 150 };
-        //        outputDevice.PlaybackStopped += OnPlaybackStopped;
-
-        //        // creates file reader
-        //        audioFileReader = new MediaFoundationReader(path);
-        //        //var reader = new Mp3FileReader(path); outputDevice.Init(reader); outputDevice.Play();
-        //        // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
-        //        // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
-        //        // UnspecifiedError calling waveOutOpen
-
-        //        //outputDevice.Init(audioFileReader);
-        //        //outputDevice.Volume = volume;
-        //        //outputDevice.Play();
-
-        //        // new
-        //        /*
-        //        var reader = new Mp3FileReader(path);
-        //        outputDevice = new WaveOutEvent(); // or WaveOutEvent()
-        //        outputDevice.Init(reader);
-        //        outputDevice.Play();*/
-        //    }
-        //    catch
-        //    {
-        //        DisposeDevices();
-        //        throw;
-        //    }
-        //}
         /// <summary>
         ///     Pauses currently playing audio.
         /// </summary>
@@ -143,8 +139,9 @@ namespace AudioPlayerEngine
         {
             if (outputDevice?.PlaybackState == PlaybackState.Stopped)
                 return;
-
+            
             stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
+
             outputDevice?.Stop();
 
             DisposeDevices();
@@ -235,6 +232,18 @@ namespace AudioPlayerEngine
             outputDevice = null;
             audioFileReader?.Dispose();
             audioFileReader = null;
+        }
+
+        private void DisposeDevices2()
+        {
+            if (tempDevice is null && tempReader is null)
+                return;
+
+            tempDevice.PlaybackStopped -= OnPlaybackStopped;
+            tempDevice?.Dispose();
+            tempDevice = null;
+            tempReader?.Dispose();
+            tempReader = null;
         }
 
         #endregion
