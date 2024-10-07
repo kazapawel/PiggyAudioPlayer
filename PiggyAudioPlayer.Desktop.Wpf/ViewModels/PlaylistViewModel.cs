@@ -78,8 +78,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
-            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
-            //_audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStopped;
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
@@ -97,13 +95,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             LoadedItem.IsPlaying = true;
         }
 
-        private void OnAudioPlaybackStarted()
-        {
-            if (LoadedItem is null)
-                return;
-
-            //if()
-        }
 
         private void OnAudioPlaybackStopped()
         {

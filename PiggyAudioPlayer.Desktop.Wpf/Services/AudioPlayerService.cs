@@ -14,9 +14,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
     public class AudioPlayerService : IDisposable
     {
-
-        public string TestTestPath => _naudio.TestPath;
-
         private readonly NAudioWrapper _naudio;
         private AudioPlayerState _audioPlayerState;
         private double _volume;
@@ -62,17 +59,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         {
             // get parameters: path, volume, device_number, latency
 
-            IsReading = true;
-            
             AudioPlaybackStartedPreview?.Invoke();
 
             _audioPlayerState = AudioPlayerState.Playing;
-            await Task.Run(() => _naudio.PlayAudio(path, (float)(_volume / 100)));
-
+            await Task.Run(() => _naudio.PlayAudio(path, (float)(_volume / 100))); // this is smoother than line below
+            //await _naudio.PlayAudioAsync(path, (float)(_volume / 100));
             _cachedLength = _naudio.GetAudioLength(); // caching
 
             AudioPlaybackStarted?.Invoke();
-            IsReading = false;
         }
 
         public void PauseAudio()

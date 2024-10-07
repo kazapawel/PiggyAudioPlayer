@@ -1,6 +1,7 @@
 ﻿using AudioPlayerEngine.Exceptions;
+using NAudio.Mixer;
 using NAudio.Wave;
-using System.Runtime.CompilerServices;
+using NAudio.Wave.SampleProviders;
 
 namespace AudioPlayerEngine
 {
@@ -8,12 +9,11 @@ namespace AudioPlayerEngine
     // Maybe change method names from audio to stream
     public class NAudioWrapper
     {
-        public string TestPath { get; set; }
-
         #region PrivateFields
 
         private WaveOutEvent? outputDevice;
         private MediaFoundationReader? audioFileReader; // wave stream
+        private MixingSampleProvider? mixer;
         private bool stoppedBeforeEnd;
 
         private WaveOutEvent? firstDevice;
@@ -32,6 +32,16 @@ namespace AudioPlayerEngine
         public event EventHandler AudioEnded;
 
         #endregion
+
+        public NAudioWrapper()
+        {
+            //outputDevice = new WaveOutEvent();
+            //mixer = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(44100, 2));
+            //mixer.ReadFully = true;
+            //outputDevice.Init(mixer);
+            //outputDevice.Play();
+        }
+
         #region PublicMethods
 
         /// <summary>
@@ -43,54 +53,64 @@ namespace AudioPlayerEngine
             if (string.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
 
-            if (outputDevice is not null || audioFileReader is not null)
-            {
-                outputDevice.Init(audioFileReader);
-                outputDevice.Play();
-            }
+
+
+            //if (outputDevice is not null || audioFileReader is not null)
+            //{
+            //    //outputDevice.Init(audioFileReader);
+            //    //outputDevice.Play();
+            //    return;
+            //}
 
             // already playing
-            //if (outputDevice is not null || audioFileReader is not null)
+            //if (outputDevice is not null)
             //{
             //    tempDevice = new WaveOutEvent { DesiredLatency = 150 };
             //    tempReader = new MediaFoundationReader(path);
             //    tempDevice.Init(tempReader);
             //    tempDevice?.Play();
 
-                //    outputDevice?.Stop();
-                //    outputDevice.PlaybackStopped -= OnPlaybackStopped;
-                //    outputDevice?.Dispose();
-                //    outputDevice = null;
-                //    audioFileReader?.Dispose();
-                //    audioFileReader = null;
+            //    outputDevice?.Stop();
+            //    outputDevice.PlaybackStopped -= OnPlaybackStopped;
+            //    outputDevice?.Dispose();
+            //    outputDevice = null;
+            //    audioFileReader?.Dispose();
+            //    audioFileReader = null;
 
-                //    outputDevice = tempDevice;
-                //    audioFileReader = tempReader;
-                //    //outputDevice.PlaybackStopped += OnPlaybackStopped;
+            //    outputDevice = tempDevice;
+            //    audioFileReader = tempReader;
+            //    //outputDevice.PlaybackStopped += OnPlaybackStopped;
 
-                //    return;
-                //}
+            //    return;
+            //}
 
             try
             {
-                if (tempDevice is not null || tempReader is not null)
+                //if (tempDevice is not null || tempReader is not null)
+                //{
+                //    //outputDevice2?.Stop();
+                //    tempDevice.PlaybackStopped -= OnPlaybackStopped;
+                //    tempDevice?.Dispose();
+                //    tempDevice = null;
+                //    tempReader?.Dispose();
+                //    tempReader = null;
+                //}
+
+                if(outputDevice is not null)
                 {
-                    //outputDevice2?.Stop();
-                    tempDevice.PlaybackStopped -= OnPlaybackStopped;
-                    tempDevice?.Dispose();
-                    tempDevice = null;
-                    tempReader?.Dispose();
-                    tempReader = null;
+                    outputDevice.Stop();
                 }
 
-                TestPath = path;
-
                 // creates device
-                firstDevice = new WaveOutEvent { DesiredLatency = 150 };
-                firstDevice.PlaybackStopped += OnPlaybackStopped;
+                if(firstDevice is null)
+                {
+                    firstDevice = new WaveOutEvent { DesiredLatency = 150 };
+                    firstDevice.PlaybackStopped += OnPlaybackStopped;
+                }
 
                 // creates file reader
                 firstReader = new MediaFoundationReader(path);
+                //var device = new MixingSampleProvider(firstReader);
 
                 //var reader = new Mp3FileReader(path); outputDevice.Init(reader); outputDevice.Play();
                 // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
@@ -99,18 +119,73 @@ namespace AudioPlayerEngine
 
                 firstDevice.Init(firstReader);
                 firstDevice.Volume = volume;
-                firstDevice?.Play();
                 outputDevice = firstDevice;
                 audioFileReader = firstReader;
+                firstDevice = null;
+                firstDevice = null;
+                outputDevice?.Play();
 
-                firstDevice = null;
-                firstDevice = null;
             }
             catch(Exception e)
             {
                 DisposeDevices();
                 //throw;
             }
+        }
+
+        public async Task PlayAudioAsync(string path, float volume)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+                throw new AudioPathNotSetException();
+
+            try
+            {
+                //if (tempDevice is not null || tempReader is not null)
+                //{
+                //    //outputDevice2?.Stop();
+                //    tempDevice.PlaybackStopped -= OnPlaybackStopped;
+                //    tempDevice?.Dispose();
+                //    tempDevice = null;
+                //    tempReader?.Dispose();
+                //    tempReader = null;
+                //}
+
+                //if (outputDevice is not null)
+                //{
+                //    outputDevice.Stop();
+                //    DisposeDevices();
+                //}
+
+                // creates device
+                firstDevice = new WaveOutEvent { DesiredLatency = 150 };
+                firstDevice.PlaybackStopped += OnPlaybackStopped;
+
+                // creates file reader
+                firstReader = new MediaFoundationReader(path);
+
+                // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
+                // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
+                // UnspecifiedError calling waveOutOpen
+
+                firstDevice.Init(firstReader);
+                firstDevice.Volume = volume;
+                await Task.Run(() => firstDevice?.Play());
+                outputDevice = firstDevice;
+                audioFileReader = firstReader;
+
+                firstDevice = null;
+                firstDevice = null;
+            }
+            catch (Exception e)
+            {
+                DisposeDevices();
+                throw;
+            }
+        }
+
+        private async Task InitDevives()
+        {
+
         }
 
         /// <summary>
@@ -228,23 +303,25 @@ namespace AudioPlayerEngine
                 return;
 
             outputDevice.PlaybackStopped -= OnPlaybackStopped;
+
             outputDevice?.Dispose();
-            outputDevice = null;
             audioFileReader?.Dispose();
+
+            outputDevice = null;
             audioFileReader = null;
         }
 
-        private void DisposeDevices2()
-        {
-            if (tempDevice is null && tempReader is null)
-                return;
+        //private void DisposeDevices2()
+        //{
+        //    if (tempDevice is null && tempReader is null)
+        //        return;
 
-            tempDevice.PlaybackStopped -= OnPlaybackStopped;
-            tempDevice?.Dispose();
-            tempDevice = null;
-            tempReader?.Dispose();
-            tempReader = null;
-        }
+        //    tempDevice.PlaybackStopped -= OnPlaybackStopped;
+        //    tempDevice?.Dispose();
+        //    tempDevice = null;
+        //    tempReader?.Dispose();
+        //    tempReader = null;
+        //}
 
         #endregion
     }

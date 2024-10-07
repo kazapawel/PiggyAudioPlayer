@@ -101,7 +101,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
         }
 
-        private async void OnLoadedTrackChanged()
+        private void OnLoadedTrackChanged()
+        {
+            OnLoadedAsync().Await();
+        }
+
+        private async Task OnLoadedAsync()
         {
             if (IsNotStopped)
                 _audioPlayerService.StopAudio();
@@ -109,21 +114,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
                 return;
 
-            //if (_audioPlayerService.IsReading)
-            //{
-
-            //    if(_audioPlayerService.TestTestPath != _audioProvider.LoadedAudioPath)
-            //    {
-            //        _audioPlayerService.StopAudio();
-            //        _audioPlayerService.Dispose();
-            //        //_audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath);
-            //        return;
-
-            //    }
-            //}
-
             await _audioPlayerService.PlayAudioAsync(_audioProvider.LoadedAudioPath);
         }
+
 
         private void OnAudioPlaybackStarted()
         {
@@ -166,6 +159,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedTrackChanged -= OnLoadedTrackChanged;
 
             base.Dispose();
+        }
+    }
+
+    public static class TaskExtensions
+    {
+        public async static void Await(this Task task)
+        {
+            await task;
         }
     }
 }
