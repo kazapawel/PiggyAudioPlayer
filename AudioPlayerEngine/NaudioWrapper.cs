@@ -53,139 +53,33 @@ namespace AudioPlayerEngine
             if (string.IsNullOrWhiteSpace(path))
                 throw new AudioPathNotSetException();
 
-
-
-            //if (outputDevice is not null || audioFileReader is not null)
-            //{
-            //    //outputDevice.Init(audioFileReader);
-            //    //outputDevice.Play();
-            //    return;
-            //}
-
-            // already playing
-            //if (outputDevice is not null)
-            //{
-            //    tempDevice = new WaveOutEvent { DesiredLatency = 150 };
-            //    tempReader = new MediaFoundationReader(path);
-            //    tempDevice.Init(tempReader);
-            //    tempDevice?.Play();
-
-            //    outputDevice?.Stop();
-            //    outputDevice.PlaybackStopped -= OnPlaybackStopped;
-            //    outputDevice?.Dispose();
-            //    outputDevice = null;
-            //    audioFileReader?.Dispose();
-            //    audioFileReader = null;
-
-            //    outputDevice = tempDevice;
-            //    audioFileReader = tempReader;
-            //    //outputDevice.PlaybackStopped += OnPlaybackStopped;
-
-            //    return;
-            //}
-
             try
             {
-                //if (tempDevice is not null || tempReader is not null)
-                //{
-                //    //outputDevice2?.Stop();
-                //    tempDevice.PlaybackStopped -= OnPlaybackStopped;
-                //    tempDevice?.Dispose();
-                //    tempDevice = null;
-                //    tempReader?.Dispose();
-                //    tempReader = null;
-                //}
 
                 if(outputDevice is not null)
                 {
-                    outputDevice.Stop();
+                    //outputDevice.Stop();
+                    //DisposeDevices();
+                    return;
                 }
 
-                // creates device
-                if(firstDevice is null)
-                {
-                    firstDevice = new WaveOutEvent { DesiredLatency = 150 };
-                    firstDevice.PlaybackStopped += OnPlaybackStopped;
-                }
-
-                // creates file reader
-                firstReader = new MediaFoundationReader(path);
-                //var device = new MixingSampleProvider(firstReader);
-
-                //var reader = new Mp3FileReader(path); outputDevice.Init(reader); outputDevice.Play();
-                // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
-                // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
-                // UnspecifiedError calling waveOutOpen
-
-                firstDevice.Init(firstReader);
-                firstDevice.Volume = volume;
-                outputDevice = firstDevice;
-                audioFileReader = firstReader;
-                firstDevice = null;
-                firstDevice = null;
+                outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+                outputDevice.PlaybackStopped += OnPlaybackStopped;
+                audioFileReader = new MediaFoundationReader(path);
+                
+                outputDevice.Init(audioFileReader);
+                outputDevice.Volume = volume;
                 outputDevice?.Play();
-
             }
             catch(Exception e)
             {
-                DisposeDevices();
-                //throw;
-            }
-        }
-
-        public async Task PlayAudioAsync(string path, float volume)
-        {
-            if (string.IsNullOrWhiteSpace(path))
-                throw new AudioPathNotSetException();
-
-            try
-            {
-                //if (tempDevice is not null || tempReader is not null)
-                //{
-                //    //outputDevice2?.Stop();
-                //    tempDevice.PlaybackStopped -= OnPlaybackStopped;
-                //    tempDevice?.Dispose();
-                //    tempDevice = null;
-                //    tempReader?.Dispose();
-                //    tempReader = null;
-                //}
-
-                //if (outputDevice is not null)
-                //{
-                //    outputDevice.Stop();
-                //    DisposeDevices();
-                //}
-
-                // creates device
-                firstDevice = new WaveOutEvent { DesiredLatency = 150 };
-                firstDevice.PlaybackStopped += OnPlaybackStopped;
-
-                // creates file reader
-                firstReader = new MediaFoundationReader(path);
-
                 // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
                 // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 // UnspecifiedError calling waveOutOpen
-
-                firstDevice.Init(firstReader);
-                firstDevice.Volume = volume;
-                await Task.Run(() => firstDevice?.Play());
-                outputDevice = firstDevice;
-                audioFileReader = firstReader;
-
-                firstDevice = null;
-                firstDevice = null;
-            }
-            catch (Exception e)
-            {
+                
                 DisposeDevices();
-                throw;
+                //throw;
             }
-        }
-
-        private async Task InitDevives()
-        {
-
         }
 
         /// <summary>
@@ -302,7 +196,8 @@ namespace AudioPlayerEngine
             if (outputDevice is null && audioFileReader is null)
                 return;
 
-            outputDevice.PlaybackStopped -= OnPlaybackStopped;
+            if(outputDevice is not null)
+                outputDevice.PlaybackStopped -= OnPlaybackStopped;
 
             outputDevice?.Dispose();
             audioFileReader?.Dispose();

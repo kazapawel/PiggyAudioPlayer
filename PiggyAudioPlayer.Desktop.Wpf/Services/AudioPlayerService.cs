@@ -1,4 +1,5 @@
 ﻿using AudioPlayerEngine;
+using System.Windows;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -58,15 +59,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public async Task PlayAudioAsync(string path)
         {
             // get parameters: path, volume, device_number, latency
+            try
+            {
+                AudioPlaybackStartedPreview?.Invoke();
 
-            AudioPlaybackStartedPreview?.Invoke();
+                _audioPlayerState = AudioPlayerState.Playing;
+                await Task.Run(() => _naudio.PlayAudio(path, (float)(_volume / 100)));
+                _cachedLength = _naudio.GetAudioLength(); // caching
 
-            _audioPlayerState = AudioPlayerState.Playing;
-            await Task.Run(() => _naudio.PlayAudio(path, (float)(_volume / 100))); // this is smoother than line below
-            //await _naudio.PlayAudioAsync(path, (float)(_volume / 100));
-            _cachedLength = _naudio.GetAudioLength(); // caching
-
-            AudioPlaybackStarted?.Invoke();
+                AudioPlaybackStarted?.Invoke();
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show(e.ToString());
+                //throw;
+            }
         }
 
         public void PauseAudio()
