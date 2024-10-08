@@ -18,7 +18,8 @@ namespace AudioPlayerEngine
 
         private WaveOutEvent? firstDevice;
         private MediaFoundationReader? firstReader; // wave stream
-
+        private WaveOutEvent? secondDevice;
+        private MediaFoundationReader? secondReader; // wave stream
 
         private WaveOutEvent? tempDevice;
         private MediaFoundationReader? tempReader; // wave stream
@@ -32,15 +33,6 @@ namespace AudioPlayerEngine
         public event EventHandler AudioEnded;
 
         #endregion
-
-        public NAudioWrapper()
-        {
-            //outputDevice = new WaveOutEvent();
-            //mixer = new MixingSampleProvider(WaveFormat.CreateIeeeFloatWaveFormat(44100, 2));
-            //mixer.ReadFully = true;
-            //outputDevice.Init(mixer);
-            //outputDevice.Play();
-        }
 
         #region PublicMethods
 
@@ -58,18 +50,35 @@ namespace AudioPlayerEngine
 
                 if(outputDevice is not null)
                 {
+                    //StopAudio();
                     //outputDevice.Stop();
+                    //firstDevice = new WaveOutEvent { DesiredLatency = 150 };
+                    ////firstDevice.PlaybackStopped += OnPlaybackStopped;
+                    //firstReader = new MediaFoundationReader(path);
+
+                    //firstDevice.Init(audioFileReader);
+                    //firstDevice.Volume = volume;
+                    //firstDevice?.Play();
+
                     //DisposeDevices();
+
                     return;
                 }
 
-                outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+
+
+                firstDevice = new WaveOutEvent { DesiredLatency = 150 };
+                firstReader = new MediaFoundationReader(path);
+                firstDevice.Volume = volume;
+                firstDevice.Init(firstReader);
+                firstDevice?.Play();
+
+                outputDevice = firstDevice;
+                audioFileReader = firstReader;
                 outputDevice.PlaybackStopped += OnPlaybackStopped;
-                audioFileReader = new MediaFoundationReader(path);
-                
-                outputDevice.Init(audioFileReader);
-                outputDevice.Volume = volume;
-                outputDevice?.Play();
+
+                firstDevice = null;
+                firstReader = null;
             }
             catch(Exception e)
             {
@@ -204,6 +213,18 @@ namespace AudioPlayerEngine
 
             outputDevice = null;
             audioFileReader = null;
+
+            //if (firstDevice is not null)
+            //{
+            //    outputDevice = firstDevice;
+            //    audioFileReader = firstReader;
+            //    outputDevice.PlaybackStopped += OnPlaybackStopped;
+
+            //    firstDevice.Dispose();
+            //    firstDevice = null;
+            //    firstReader.Dispose();
+            //    firstReader = null;
+            //}
         }
 
         //private void DisposeDevices2()
