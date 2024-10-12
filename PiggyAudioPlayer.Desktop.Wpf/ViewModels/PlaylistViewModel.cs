@@ -6,6 +6,7 @@ using System.Windows.Input;
 using System; 
 using System.Timers;
 using Timer = System.Timers.Timer;
+using System.Collections.Specialized;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
@@ -42,6 +43,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public PlaylistItemViewModel LoadedItem { get; set; }
 
+        public long ItemsQuantity => PlaylistItems.Count;
+
         #endregion
         #region Commands
 
@@ -71,6 +74,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
             DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
+            PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStopped;
@@ -85,6 +89,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _debounceTimer.AutoReset = false;
             _debounceTimer.Elapsed += timerCallback;
             callFlag = true;
+        }
+
+        private void OnPlaylistItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            OnPropertyChanged(nameof(ItemsQuantity));
         }
 
         private void timerCallback(object? sender, ElapsedEventArgs e)

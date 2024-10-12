@@ -9,15 +9,11 @@
              Loaded="UserControl_Loaded">
     <Grid>
         <Grid.RowDefinitions>
-
-            <!-- listbox -->
-            <RowDefinition Height="*"/>
-
-            <!-- options ItemContainerStyle="{StaticResource PlaylistItemStyle}"-->
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>     <!--1.listbox-->
+            <RowDefinition Height="auto"/>  <!--2.buttons-->
         </Grid.RowDefinitions>
 
-        <!-- PLAYLIST -->
+        <!-- Playlist listbox -->
         <ListBox 
             Grid.Row="0"
             x:Name="playlistListbox"                
@@ -39,7 +35,7 @@
 
                     <!-- Events handlers -->
                     <EventSetter Event="MouseDoubleClick" Handler="ListBoxItem_MouseDoubleClick"/>
-                    
+
                 </Style>
             </ListBox.ItemContainerStyle>
 
@@ -51,17 +47,18 @@
             <!--<ListBox.ItemContainerStyle>
                 <Style TargetType="ListBoxItem">
 
-                    --><!-- To not show dotted border -->
-                    <!--<Setter Property="FocusVisualStyle" Value="{x:Null}"/>-->
+                    -->
+            <!-- To not show dotted border -->
+            <!--<Setter Property="FocusVisualStyle" Value="{x:Null}"/>-->
 
-                    <!-- Events handlers -->
-                    <!--<EventSetter Event="MouseMove" Handler="Item_MouseMove"/>
+            <!-- Events handlers -->
+            <!--<EventSetter Event="MouseMove" Handler="Item_MouseMove"/>
                     <EventSetter Event="DragOver" Handler="Item_DragOver"/>
                     <EventSetter Event="MouseDoubleClick" Handler="ListBoxItem_MouseDoubleClick"/>-->
-                    <!--<EventSetter Event="Drop" Handler="Item_Drop"/>-->
+            <!--<EventSetter Event="Drop" Handler="Item_Drop"/>-->
 
-                    <!-- Template -->
-                    <!--<Setter Property="Template">
+            <!-- Template -->
+            <!--<Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="{x:Type ListBoxItem}">
                                 <local:PlaylistItem/>
@@ -69,8 +66,8 @@
                         </Setter.Value>
                     </Setter>-->
 
-                    <!-- Selection style trigger -->
-                    <!--<Style.Triggers>
+            <!-- Selection style trigger -->
+            <!--<Style.Triggers>
 
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Background" Value="#1D556D"/>
@@ -83,7 +80,8 @@
                             <Setter Property="Background" Value="#196E92"/>
                         </MultiTrigger>
 
-                    </Style.Triggers>--><!--
+                    </Style.Triggers>-->
+            <!--
                 </Style>
             </ListBox.ItemContainerStyle>-->
 
@@ -101,95 +99,65 @@
                 </ContextMenu>
             </ListBox.ContextMenu>
         </ListBox>
-        <TextBlock Grid.Row="1"
-                   Text="{Binding LoadedIndex}"/>
 
+        <!-- OPTIONS BUTTONS / MESSAGES -->
+        
+        <!-- Messages -->
+        <TextBlock 
+            Grid.Row="1"
+            Text="Adding items..."
+            FontSize="11"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Left"/>
+            <!--Visibility="{Binding Info, Converter={StaticResource BoolToVisibilityConverter}}"-->
 
-        <!-- OPTIONS -->
-        <!-- Info -->
-        <!--<TextBlock Grid.Row="1"
-                   Style="{StaticResource WhiteTextblock}"
-                   Visibility="{Binding Info, Converter={StaticResource BoolToVisibilityConverter}}"
-                   Text="Adding items..."
-                   Margin="5,0,0,0"
-                   Padding="2"
-                   FontSize="11"
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Left"
-                           />
-        <Grid Grid.Row="1"
-              Margin="5,0,5,5"
-              HorizontalAlignment="Right">
+        <Grid
+            Grid.Row="1"
+            HorizontalAlignment="Right">
             <Grid.ColumnDefinitions>
-
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-                <ColumnDefinition Width="auto"/>
-
-                --><!-- Save button--><!--
-                <ColumnDefinition Width="auto"/>
-
+                <ColumnDefinition Width="auto"/> <!-- 0.Items-->
+                <ColumnDefinition Width="auto"/> <!-- 1.Items quantity-->
+                <ColumnDefinition Width="auto"/> <!-- 2.Add button-->
+                <ColumnDefinition Width="auto"/> <!-- 3.Remove button-->
+                <ColumnDefinition Width="auto"/> <!-- 4.Clear button-->
             </Grid.ColumnDefinitions>
 
-            --><!-- Header--><!--
-            <TextBlock Grid.Column="1"
-                           Style="{StaticResource WhiteTextblock}"
-                           Text="Items:"
-                           Padding="2"
-                           FontSize="11"
-                           VerticalAlignment="Center"
-                           />
+            <!-- "Items:" -->
+            <TextBlock 
+                Grid.Column="0"
+                Text="Items:"
+                FontSize="11"
+                VerticalAlignment="Center"/>
 
-            --><!-- Items count--><!--
-            <TextBlock Grid.Column="2"
-                           Style="{StaticResource WhiteTextblock}"
-                           Text="{Binding Items}"
-                           Padding="2"
-                           FontSize="11"
-                           VerticalAlignment="Center"
-                           />
+            <!--Items quantity -->
+            <TextBlock 
+                Grid.Column="1"
+                Text="{Binding ItemsQuantity}"
+                FontSize="11"
+                VerticalAlignment="Center"/>
 
-            --><!-- Add item button --><!--
-            <Button Grid.Column="3"
-                    Style="{StaticResource ModernImageButtonSmall}"
-                    Tag="pack://application:,,,/Images/Modern/Playlist/addfile_modern.png"
-                    Click="AddButton_Click"
-                    />
-
-            --><!-- Remove items button --><!--
+            <!-- Add item button -->
+            <Button
+                Grid.Column="2"
+                Content="Add"/>
+            
+            <!-- Remove item button -->
+            <Button 
+                Grid.Column="3"
+                Content="Delete"/>
+            <!--
             <Button Grid.Column="4"
                     x:Name="removeTrackButton"
                     Style="{StaticResource ModernImageButtonSmall}"
                     Tag="pack://application:,,,/Images/Modern/Playlist/removefile_modern.png"
                     CommandParameter="{Binding ElementName=PlaylistListbox, Path=SelectedItems}"
                     Command="{Binding RemoveTracksFromPlaylistCommand}"
-                    />
-
-            --><!-- Load playlist button-->
-            <!--
-                <Button Grid.Column="4"
-                        Style="{StaticResource ImageButtonSmall}"
-                        Tag="pack://application:,,,/Images/addlist.png"
-                        />
-
-                -->
-            <!-- Save playlist button-->
-            <!--
-                <Button Grid.Column="5"
-                        Style="{StaticResource ImageButtonSmall}"
-                        Tag="pack://application:,,,/Images/addlist.png"
-                        />-->
-
-            <!-- Clear playlist button--><!--
-            <Button Grid.Column="5"
-                        Style="{StaticResource ModernImageButtonSmall}"
-                        Tag="pack://application:,,,/Images/Modern/Playlist/clear_modern.png"
-                        Command="{Binding ClearPlaylistCommand}"
-                        />
-
-        </Grid>-->
+                    />-->
+           
+            <!-- Clear playlist button-->
+            <Button 
+                Grid.Column="4"
+                Content="Clear"/>
+        </Grid>
     </Grid>
 </UserControl>
