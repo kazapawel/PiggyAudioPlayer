@@ -3,6 +3,9 @@ using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
+using System; // Import the System namespace to use general functionalities like Console and DateTime
+using System.Timers; // Import the System.Timers namespace to use Timer for scheduling events
+using Timer = System.Timers.Timer;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
@@ -57,6 +60,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         #endregion
 
+        private Timer _debounceTimer;
+        private bool callFlag;
         /// <summary>
         ///     Default constructor.
         /// </summary>
@@ -85,7 +90,24 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _eventService.RequestNextTrackEvent += OnRequestNextTrackEvent;
             _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
+
+            _debounceTimer = new Timer(160);
+            _debounceTimer.Elapsed += timerCallback;
+            callFlag = true;
         }
+
+        private void timerCallback(object? sender, ElapsedEventArgs e)
+        {
+            if (!callFlag)
+                return;
+
+            _audioProvider.LoadedAudioPath = LoadedItem is null
+                ? String.Empty
+                : LoadedItem.Path;
+            var a = 1;
+            callFlag = false;
+        }
+
 
         private void OnAudioPlaybackStartedPreview()
         {
@@ -128,6 +150,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnRequestNextTrackEvent()
         {
+            if (LoadedItem != null) LoadedItem.IsPlaying = false;
+
             // when pointer is after the end - do not go any further
             if (LoadedItem is null && _loadedIndex == PlaylistItems.Count)
                 return;
@@ -143,10 +167,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             LoadedItem = _loadedIndex < PlaylistItems.Count
                 ? PlaylistItems[_loadedIndex]
                 : null;
-            OnPropertyChanged(nameof(LoadedIndex));
-            _audioProvider.LoadedAudioPath = LoadedItem is null
-                ? String.Empty
-                : LoadedItem.Path;
+            //OnPropertyChanged(nameof(LoadedIndex));
+
+            if (LoadedItem != null) LoadedItem.IsPlaying = true;
+
+            _debounceTimer.Stop();
+            _debounceTimer.Start();
+            callFlag = true;
+
+            //_audioProvider.LoadedAudioPath = LoadedItem is null
+            //    ? String.Empty
+            //    : LoadedItem.Path;
         }
 
         private void OnRequestPreviousTrackEvent()
