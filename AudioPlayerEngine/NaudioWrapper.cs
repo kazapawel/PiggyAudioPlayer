@@ -51,7 +51,6 @@ namespace AudioPlayerEngine
                 audioFileReader = new MediaFoundationReader(path);
                 outputDevice.Init(audioFileReader);
                 outputDevice.Volume = volume;
-
                 outputDevice?.Play();
             }
             catch (Exception e)

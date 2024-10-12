@@ -110,7 +110,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 return;
 
             _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath);
-            
+
             //OnLoadedAsync().Await();
         }
 
