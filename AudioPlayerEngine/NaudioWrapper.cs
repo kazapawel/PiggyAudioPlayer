@@ -40,7 +40,6 @@ namespace AudioPlayerEngine
 
             try
             {
-
                 if (outputDevice is not null)
                 {
                     return;
