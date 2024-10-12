@@ -122,6 +122,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             LoadedItem = PlaylistItems[0];
             _loadedIndex = 0;
             OnPropertyChanged(nameof(LoadedIndex));
+
             _audioProvider.LoadedAudioPath = LoadedItem.Path;
         }
 

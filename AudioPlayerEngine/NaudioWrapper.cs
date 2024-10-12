@@ -1,7 +1,5 @@
 ﻿using AudioPlayerEngine.Exceptions;
-using NAudio.Mixer;
 using NAudio.Wave;
-using NAudio.Wave.SampleProviders;
 
 namespace AudioPlayerEngine
 {
@@ -13,13 +11,8 @@ namespace AudioPlayerEngine
 
         private WaveOutEvent? outputDevice;
         private MediaFoundationReader? audioFileReader; // wave stream
-        private MixingSampleProvider? mixer;
         private bool stoppedBeforeEnd;
 
-        private WaveOutEvent? firstDevice;
-        private MediaFoundationReader? firstReader; // wave stream
-        private WaveOutEvent? secondDevice;
-        private MediaFoundationReader? secondReader; // wave stream
 
         private WaveOutEvent? tempDevice;
         private MediaFoundationReader? tempReader; // wave stream
@@ -48,46 +41,27 @@ namespace AudioPlayerEngine
             try
             {
 
-                if(outputDevice is not null)
+                if (outputDevice is not null)
                 {
-                    //StopAudio();
-                    //outputDevice.Stop();
-                    //firstDevice = new WaveOutEvent { DesiredLatency = 150 };
-                    ////firstDevice.PlaybackStopped += OnPlaybackStopped;
-                    //firstReader = new MediaFoundationReader(path);
-
-                    //firstDevice.Init(audioFileReader);
-                    //firstDevice.Volume = volume;
-                    //firstDevice?.Play();
-
-                    //DisposeDevices();
-
                     return;
                 }
 
-
-
-                firstDevice = new WaveOutEvent { DesiredLatency = 150 };
-                firstReader = new MediaFoundationReader(path);
-                firstDevice.Volume = volume;
-                firstDevice.Init(firstReader);
-                firstDevice?.Play();
-
-                outputDevice = firstDevice;
-                audioFileReader = firstReader;
+                outputDevice = new WaveOutEvent { DesiredLatency = 150 };
                 outputDevice.PlaybackStopped += OnPlaybackStopped;
+                audioFileReader = new MediaFoundationReader(path);
+                outputDevice.Init(audioFileReader);
+                outputDevice.Volume = volume;
 
-                firstDevice = null;
-                firstReader = null;
+                outputDevice?.Play();
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
                 // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
                 // UnspecifiedError calling waveOutOpen
-                
+
                 DisposeDevices();
-                //throw;
+                throw;
             }
         }
 
@@ -117,7 +91,7 @@ namespace AudioPlayerEngine
         {
             if (outputDevice?.PlaybackState == PlaybackState.Stopped)
                 return;
-            
+
             stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
 
             outputDevice?.Stop();
@@ -205,7 +179,7 @@ namespace AudioPlayerEngine
             if (outputDevice is null && audioFileReader is null)
                 return;
 
-            if(outputDevice is not null)
+            if (outputDevice is not null)
                 outputDevice.PlaybackStopped -= OnPlaybackStopped;
 
             outputDevice?.Dispose();

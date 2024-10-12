@@ -46,11 +46,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public void PlayAudio(string path)
         {
             // get parameters: path, volume, device_number, latency
+
             AudioPlaybackStartedPreview?.Invoke();
 
             _audioPlayerState = AudioPlayerState.Playing;
             _naudio.PlayAudio(path, (float)(_volume / 100));
-
             _cachedLength = _naudio.GetAudioLength(); // caching
 
             AudioPlaybackStarted?.Invoke();
