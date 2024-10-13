@@ -6,92 +6,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
     public class PlaylistService
     {
         private readonly PlaylistRepository _playlistRepository;
-        private Playlist _playlist;
-        private AudioFile _currentTrack;
-
-        private int _currentIndex; // current item index cached
-
-        
-        public event Action LoadTrackEvent;
-
+        private readonly Playlist _playlist;
 
         public PlaylistService(PlaylistRepository playlistRepository)
         {
             _playlistRepository = playlistRepository;
             _playlist = _playlistRepository.GetPlaylistByPath("C:/first piggy playlist.txt");
-
-            _currentTrack = _playlist.Items.FirstOrDefault();
         }
-
-        
-
-        public void LoadTrackEventPublish()
-        {
-
-
-            LoadTrackEvent?.Invoke();
-        }
-
-
-
 
         public IEnumerable<AudioFile> GetPlaylistItems()
         {
             return _playlist.Items;
         }
-
-        public AudioFile GetCurrentTrack()
-        {
-            if(_currentTrack is null)
-            {
-
-            }
-
-            return _currentTrack;
-        }
-        
-        public AudioFile GetNextTrack()
-        {
-            return null;
-            
-            
-        }
-
-        public AudioFile GetPreviousTrack()
-        {
-            return null;
-        }
-
-        public AudioFile GetRandomTrack()
-        {
-            return null;
-        }
-
-        //    public PlaylistItemViewModel GetNextItem()
-        //    {
-        //        var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) + 1;
-
-        //        var loadedItem = nextIndex < CurrentPlaylist.Count
-        //            ? CurrentPlaylist[nextIndex]
-        //            : null;
-
-        //        return loadedItem;
-        //    }
-
-        //    public PlaylistItemViewModel GetPreviousItem()
-        //    {
-        //        var nextIndex = CurrentPlaylist.IndexOf(LoadedItem) - 1;
-
-        //        var loadedItem = nextIndex >= 0
-        //            ? CurrentPlaylist[nextIndex]
-        //            : null;
-
-        //        return loadedItem;
-        //    }
-
-        //    public void SetRandomItem()
-        //    {
-
-        //    }
     }
 }

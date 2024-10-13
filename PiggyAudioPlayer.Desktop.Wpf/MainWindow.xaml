@@ -32,41 +32,7 @@
             DoubleClickCommand="{Binding DoubleClickCommand}"
             LoadItemsCommand="{Binding LoadItemsCommand}"/>
 
-        <Grid
-            Grid.Row="2">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="auto"/>
-                <RowDefinition Height="auto"/>
-            </Grid.RowDefinitions>
-
-            <!-- Track info -->
-            <Grid Grid.Row="0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="auto"/>
-                    <ColumnDefinition Width="auto"/>
-                </Grid.ColumnDefinitions>
-                
-                <!-- Title -->
-                <TextBlock
-                    Grid.Column="0"
-                    Text="Title"/>
-
-                <!-- Artist -->
-                <TextBlock
-                    Grid.Column="1"
-                    Text="Artist"/>
-
-                <!-- Album -->
-                <TextBlock
-                    Grid.Column="2"
-                    Text="Album"/>
-            </Grid>
-
-            <!-- File info -->
-            <TextBlock
-                Grid.Row="1"
-                Text="MPEG Version 1 Audio, Layer3 | stereo | 44100 Hz | 192"/>
-        </Grid>
+        <controls:TrackAndFileInfoDisplay
+            Grid.Row="2"/>
     </Grid>
 </Window>

@@ -18,7 +18,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
-        private readonly Random _random;
+        private readonly Random _random; // for random track index generating
 
         /// <summary>
         /// Cached index of currently loaded track.

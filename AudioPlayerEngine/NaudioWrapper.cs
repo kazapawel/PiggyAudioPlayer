@@ -13,10 +13,6 @@ namespace AudioPlayerEngine
         private MediaFoundationReader? audioFileReader; // wave stream
         private bool stoppedBeforeEnd;
 
-
-        private WaveOutEvent? tempDevice;
-        private MediaFoundationReader? tempReader; // wave stream
-
         #endregion
         #region PublicProperties
 
