@@ -1,22 +1,30 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Application;
-using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
     public class PlaylistService
     {
-        private readonly PlaylistRepository _playlistRepository;
+        private readonly IPlaylistRepository _playlistRepository;
+        private readonly IAudioFileRepository _audioFileRepository;
         private readonly Playlist _playlist;
 
-        public PlaylistService(PlaylistRepository playlistRepository)
+        public PlaylistService(
+            IPlaylistRepository playlistRepository,
+            IAudioFileRepository audioFileRepository)
         {
             _playlistRepository = playlistRepository;
+            _audioFileRepository = audioFileRepository;
             _playlist = _playlistRepository.GetPlaylistByPath("C:/first piggy playlist.txt");
         }
 
         public IEnumerable<AudioFile> GetPlaylistItems()
         {
             return _playlist.Items;
+        }
+
+        public AudioFile GetAudioFileByPath(string path)
+        {
+            return _audioFileRepository.GetAudioFileByPath(path);
         }
     }
 }
