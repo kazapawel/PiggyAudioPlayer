@@ -35,7 +35,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
                 path: path,
                 fileName: fileName,
                 isCorrupted: isCorrupted,
-                title: tags?.Tag.Title,
+                title: tags?.Tag.Title ?? fileName,
                 artist: tags?.Tag.Performers.Length > 0 ? tags?.Tag.Performers[0] : null,
                 album: tags?.Tag.Album,
                 duration: tags != null ? tags.Properties.Duration : TimeSpan.Zero,

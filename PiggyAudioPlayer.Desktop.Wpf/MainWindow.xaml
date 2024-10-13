@@ -33,6 +33,7 @@
             LoadItemsCommand="{Binding LoadItemsCommand}"/>
 
         <controls:TrackAndFileInfoDisplay
-            Grid.Row="2"/>
+            Grid.Row="2"
+            DataContext="{Binding AudioFileViewModel}"/>
     </Grid>
 </Window>

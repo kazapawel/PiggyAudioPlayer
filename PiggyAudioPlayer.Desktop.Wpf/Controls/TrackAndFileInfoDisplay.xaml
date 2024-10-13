@@ -23,17 +23,20 @@
             <!-- Title -->
             <TextBlock
                 Grid.Column="0"
-                Text="Title"/>
+                Text="{Binding Title}"
+                Margin="0,0,5,0"/>
 
             <!-- Artist -->
             <TextBlock
                 Grid.Column="1"
-                Text="Artist"/>
+                Text="{Binding Artist}"
+                Margin="0,0,5,0"/>
 
             <!-- Album -->
             <TextBlock
                 Grid.Column="2"
-                Text="Album"/>
+                Text="{Binding Album}"
+                Margin="0,0,5,0"/>
         </Grid>
 
         <!-- File info -->

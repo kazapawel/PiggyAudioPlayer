@@ -1,28 +1,34 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Services;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+using PiggyAudioPlayer.Desktop.Wpf.Services;
+using System.Configuration;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
-    public class TrackFileInfoViewModel : ViewModelBase
+    public class AudioFileViewModel : ViewModelBase
     {
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioProviderStore _audioProviderStore;
+        private readonly PlaylistService _playlistService;
+        private AudioFile model;
 
-        public string Ttile { get; }
-        public string Artist { get; }
-        public string Album { get; }
-        public string Descritpion { get; }
-        public string AudioChannels { get; }
-        public string AudioSampleRate { get; }
-        public string BitsPerSample { get; }
+        public string Title => model?.Title;
+        public string Artist => model?.Artist ?? string.Empty;
+        public string Album => model?.Album ?? string.Empty;
+        public string Description => model?.Description ?? string.Empty;
+        public string AudioChannels => model?.AudioChannels.ToString() ?? string.Empty;
+        public string AudioSampleRate => model?.AudioSampleRate.ToString() ?? string.Empty;
+        public string BitsPerSample => model?.BitsPerSample.ToString() ?? string.Empty;
         //public string FileProperties => $"{model.Description} | {(model.AudioChannels > 1 ? "stereo" : "mono")} | {model.AudioSampleRate} Hz | {model.BitsPerSample}";
-        
-        public TrackFileInfoViewModel(
+
+        public AudioFileViewModel(
             AudioPlayerService audioPlayerService,
-            AudioProviderStore audioProviderStore
+            AudioProviderStore audioProviderStore,
+            PlaylistService playlistService
         )
         {
             _audioProviderStore = audioProviderStore;
             _audioPlayerService = audioPlayerService;
+            _playlistService = playlistService;
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
@@ -31,12 +37,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackStartedPreview()
         {
-            throw new NotImplementedException();
+            model = _playlistService.GetAudioFileByPath(_audioProviderStore.LoadedAudioPath);
+            OnPropertyChanged(null);
         }
 
         private void OnAudioPlaybackStopped()
         {
-            throw new NotImplementedException();
+            return;
+            //throw new NotImplementedException();
         }
 
         private void OnAudioPlaybackEnded()
