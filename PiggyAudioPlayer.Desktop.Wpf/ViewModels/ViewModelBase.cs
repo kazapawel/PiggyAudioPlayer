@@ -6,7 +6,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public void OnPropertyChanged(string property)
+        public void NotifyPropertyChanged(string property)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property));
         }

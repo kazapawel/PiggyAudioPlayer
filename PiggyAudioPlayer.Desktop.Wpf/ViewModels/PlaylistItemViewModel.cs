@@ -35,7 +35,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 if (isPlaying != value)
                 {
                     isPlaying = value;
-                    OnPropertyChanged(nameof(IsPlaying));
+                    NotifyPropertyChanged(nameof(IsPlaying));
                 }
             }
         }

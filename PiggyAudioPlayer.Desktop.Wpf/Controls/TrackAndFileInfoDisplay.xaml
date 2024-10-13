@@ -41,7 +41,15 @@
 
         <!-- File info -->
         <TextBlock
-            Grid.Row="1"
-            Text="MPEG Version 1 Audio, Layer3 | stereo | 44100 Hz | 192"/>
+            Grid.Row="1">
+            <TextBlock.Text>
+                <MultiBinding StringFormat="{}{0} | {1} | {2} | {3}">
+                    <Binding Path="Description" />
+                    <Binding Path="AudioChannelsDescription"/>
+                    <Binding Path="AudioSampleRate" />
+                    <Binding Path="BitsPerSample"/>
+                </MultiBinding>
+            </TextBlock.Text>
+        </TextBlock>
     </Grid>
 </UserControl>

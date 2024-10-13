@@ -24,16 +24,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _timer.Start();
 
             // updates total time on startup
-            _viewModel.OnPropertyChanged(nameof(_viewModel.TimeTotal));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeTotal));
 
             // updates current time on startup
-            _viewModel.OnPropertyChanged(nameof(_viewModel.TimeCurrent));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeCurrent));
 
             // updates audio position
-            _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.Position));
 
             // updates state flag
-            _viewModel.OnPropertyChanged(nameof(_viewModel.IsNotStopped));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.IsNotStopped));
         }
 
         public void StopTimer()
@@ -41,25 +41,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _timer?.Stop();
 
             // updates total time
-            _viewModel.OnPropertyChanged(nameof(_viewModel.TimeTotal));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeTotal));
 
             // updates current time
-            _viewModel.OnPropertyChanged(nameof(_viewModel.TimeCurrent));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeCurrent));
 
             // updates audio position
-            _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.Position));
 
             // updates state flag
-            _viewModel.OnPropertyChanged(nameof(_viewModel.IsNotStopped));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.IsNotStopped));
         }
 
         private void TimerTick(object? sender, EventArgs e)
         {
             // updates current time
-            _viewModel.OnPropertyChanged(nameof(_viewModel.TimeCurrent));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeCurrent));
 
             // updates position
-            _viewModel.OnPropertyChanged(nameof(_viewModel.Position));
+            _viewModel.NotifyPropertyChanged(nameof(_viewModel.Position));
         }
     }
 }

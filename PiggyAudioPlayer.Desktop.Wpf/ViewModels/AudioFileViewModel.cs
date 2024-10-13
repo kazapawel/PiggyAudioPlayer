@@ -16,7 +16,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public string Album => model?.Album ?? string.Empty;
         public string Description => model?.Description ?? string.Empty;
         public string AudioChannels => model?.AudioChannels.ToString() ?? string.Empty;
-        public string AudioSampleRate => model?.AudioSampleRate.ToString() ?? string.Empty;
+        public string AudioChannelsDescription => model is not null ? model?.AudioChannels > 1 ? "stereo" : "mono" : string.Empty;
+        public string AudioSampleRate => model?.AudioSampleRate.ToString() ?? string.Empty; // Hz
         public string BitsPerSample => model?.BitsPerSample.ToString() ?? string.Empty;
         //public string FileProperties => $"{model.Description} | {(model.AudioChannels > 1 ? "stereo" : "mono")} | {model.AudioSampleRate} Hz | {model.BitsPerSample}";
 
@@ -32,31 +33,26 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
+            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackStopped;
         }
 
         private void OnAudioPlaybackStartedPreview()
         {
             model = _playlistService.GetAudioFileByPath(_audioProviderStore.LoadedAudioPath);
-            OnPropertyChanged(null);
+            NotifyPropertyChanged(null);
         }
 
         private void OnAudioPlaybackStopped()
         {
-            return;
-            //throw new NotImplementedException();
-        }
-
-        private void OnAudioPlaybackEnded()
-        {
-            throw new NotImplementedException();
+            model = null;
+            NotifyPropertyChanged(null);
         }
 
         public override void Dispose()
         {
             _audioPlayerService.AudioPlaybackStartedPreview -= OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
+            _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackStopped;
 
             base.Dispose();
         }

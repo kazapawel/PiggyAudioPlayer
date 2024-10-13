@@ -93,7 +93,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnPlaylistItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
-            OnPropertyChanged(nameof(ItemsQuantity));
+            NotifyPropertyChanged(nameof(ItemsQuantity));
         }
 
         private void timerCallback(object? sender, ElapsedEventArgs e)

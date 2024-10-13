@@ -40,7 +40,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             set
             {
                 _audioPlayerService.SetAudioPosition(value);
-                OnPropertyChanged(nameof(TimeCurrent));
+                NotifyPropertyChanged(nameof(TimeCurrent));
             }
         }
 
