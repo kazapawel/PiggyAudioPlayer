@@ -1,12 +1,10 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
-using System.Windows;
-using System.Windows.Input;
-using System; 
-using System.Timers;
-using Timer = System.Timers.Timer;
 using System.Collections.Specialized;
+using System.Timers;
+using System.Windows.Input;
+using Timer = System.Timers.Timer;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
@@ -18,12 +16,26 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
-        private readonly Random _random; // for random track index generating
 
         /// <summary>
-        /// Cached index of currently loaded track.
+        ///     Random track index generating
+        /// </summary>
+        private readonly Random _random;
+
+        /// <summary>
+        ///     Cached index of currently loaded track.
         /// </summary>
         private int _loadedIndex;
+
+        /// <summary>
+        ///     Debounce timer for delaying track change.
+        /// </summary>
+        private readonly Timer _debounceTimer;
+
+        /// <summary>
+        ///     Flag used by _debounceTimer.
+        /// </summary>
+        private bool _callFlag;
 
         #endregion
         #region Properties
@@ -53,8 +65,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         #endregion
 
-        private Timer _debounceTimer;
-        private bool callFlag;
+        
+
         /// <summary>
         ///     Default constructor.
         /// </summary>
@@ -87,27 +99,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _debounceTimer = new Timer(160);
             _debounceTimer.AutoReset = false;
-            _debounceTimer.Elapsed += timerCallback;
-            callFlag = true;
+            _debounceTimer.Elapsed += TimerCallback;
+            _callFlag = true;
         }
-
-        private void OnPlaylistItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
-        {
-            NotifyPropertyChanged(nameof(ItemsQuantity));
-        }
-
-        private void timerCallback(object? sender, ElapsedEventArgs e)
-        {
-            if (!callFlag)
-                return;
-
-            _audioProvider.LoadedAudioPath = LoadedItem is null
-                ? String.Empty
-                : LoadedItem.Path;
-
-            callFlag = false;
-        }
-
 
         private void OnAudioPlaybackStartedPreview()
         {
@@ -168,9 +162,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (LoadedItem != null) LoadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
-            callFlag = true;
+            _callFlag = true;
             _debounceTimer.Start();
 
+            // uncomment this if _debounceTimer is not used:
             //_audioProvider.LoadedAudioPath = LoadedItem is null
             //    ? String.Empty
             //    : LoadedItem.Path;
@@ -199,9 +194,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (LoadedItem != null) LoadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
-            callFlag = true;
+            _callFlag = true;
             _debounceTimer.Start();
 
+            // uncomment this if _debounceTimer is not used:
             //_audioProvider.LoadedAudioPath = LoadedItem is null
             //    ? String.Empty
             //    : LoadedItem.Path;
@@ -217,6 +213,31 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedAudioPath = LoadedItem.Path;
         }
 
+        /// <summary>
+        ///     Raise PropertyChange on all properties.
+        /// </summary>
+        private void OnPlaylistItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+        {
+            NotifyPropertyChanged(nameof(ItemsQuantity));
+        }
+
+        /// <summary>
+        ///     Loads next track path into provider.
+        /// </summary>
+        private void TimerCallback(object? sender, ElapsedEventArgs e)
+        {
+            if (!_callFlag)
+                return;
+
+            _audioProvider.LoadedAudioPath = LoadedItem is null
+                ? String.Empty
+                : LoadedItem.Path;
+
+            _callFlag = false;
+        }
+        /// <summary>
+        ///     Clean up.
+        /// </summary>
         public override void Dispose()
         {
             _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStartedPreview;
