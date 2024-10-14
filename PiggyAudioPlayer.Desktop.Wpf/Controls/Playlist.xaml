@@ -139,7 +139,8 @@
             <!-- Add item button -->
             <Button
                 Grid.Column="2"
-                Content="Add"/>
+                Content="Add"
+                Click="OnAddFilesButtonClick"/>
             
             <!-- Remove item button -->
             <Button 

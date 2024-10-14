@@ -255,6 +255,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             _callFlag = false;
         }
+
         /// <summary>
         ///     Clean up.
         /// </summary>
