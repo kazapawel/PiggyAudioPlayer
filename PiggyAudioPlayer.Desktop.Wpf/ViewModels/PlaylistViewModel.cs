@@ -62,6 +62,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public ICommand LoadItemsCommand { get; set; }
         public ICommand DoubleClickCommand { get; set; }
+        public ICommand AddFilesAsyncCommand { get; set; }
 
         #endregion
 
@@ -82,9 +83,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _random = new Random();
 
             PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
+            PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
+
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
             DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
-            PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
+            AddFilesAsyncCommand = new AddFilesAsyncCommand(this);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStopped;

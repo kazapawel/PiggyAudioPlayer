@@ -30,7 +30,8 @@
             x:Name="playlist"
             DataContext="{Binding PlaylistViewModel}"
             DoubleClickCommand="{Binding DoubleClickCommand}"
-            LoadItemsCommand="{Binding LoadItemsCommand}"/>
+            LoadItemsCommand="{Binding LoadItemsCommand}"
+            AddFilesCommand="{Binding AddFilesAsyncCommand}"/>
 
         <controls:TrackAndFileInfoDisplay
             Grid.Row="2"
