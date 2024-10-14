@@ -65,8 +65,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         #endregion
 
-        
-
         /// <summary>
         ///     Default constructor.
         /// </summary>
@@ -97,7 +95,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
 
-            _debounceTimer = new Timer(160);
+            _debounceTimer = new Timer(150);
             _debounceTimer.AutoReset = false;
             _debounceTimer.Elapsed += TimerCallback;
             _callFlag = true;
@@ -110,7 +108,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             LoadedItem.IsPlaying = true;
         }
-
 
         private void OnAudioPlaybackStopped()
         {
@@ -159,6 +156,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
+            // update here when _debounceTimer is used
             if (LoadedItem != null) LoadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
@@ -191,6 +189,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
+            // update here when _debounceTimer is used
             if (LoadedItem != null) LoadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
@@ -208,9 +207,30 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (PlaylistItems is null || !PlaylistItems.Any())
                 return;
 
+            // set playing item flag
+            if (LoadedItem is not null)
+                LoadedItem.IsPlaying = false;
+
             LoadedItem = PlaylistItems[_random.Next(PlaylistItems.Count)];
 
-            _audioProvider.LoadedAudioPath = LoadedItem.Path;
+            // update here when _debounceTimer is used
+            if (LoadedItem != null) LoadedItem.IsPlaying = true;
+
+            // update here when _debounceTimer is used
+            if (LoadedItem != null) LoadedItem.IsPlaying = true;
+
+            _debounceTimer.Stop();
+            _callFlag = true;
+            _debounceTimer.Start();
+
+            
+            // old code for testing:
+            //if (PlaylistItems is null || !PlaylistItems.Any())
+            //    return;
+
+            //LoadedItem = PlaylistItems[_random.Next(PlaylistItems.Count)];
+
+            //_audioProvider.LoadedAudioPath = LoadedItem.Path;
         }
 
         /// <summary>
