@@ -165,15 +165,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
-            //if (LoadedItem != null) LoadedItem.IsPlaying = true;
+            if (LoadedItem != null) LoadedItem.IsPlaying = true;
 
-            //_debounceTimer.Stop();
-            //callFlag = true;
-            //_debounceTimer.Start();
+            _debounceTimer.Stop();
+            callFlag = true;
+            _debounceTimer.Start();
 
-            _audioProvider.LoadedAudioPath = LoadedItem is null
-                ? String.Empty
-                : LoadedItem.Path;
+            //_audioProvider.LoadedAudioPath = LoadedItem is null
+            //    ? String.Empty
+            //    : LoadedItem.Path;
         }
 
         private void OnRequestPreviousTrackEvent()
@@ -196,9 +196,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
-            _audioProvider.LoadedAudioPath = LoadedItem is null
-                ? String.Empty
-                : LoadedItem.Path;
+            if (LoadedItem != null) LoadedItem.IsPlaying = true;
+
+            _debounceTimer.Stop();
+            callFlag = true;
+            _debounceTimer.Start();
+
+            //_audioProvider.LoadedAudioPath = LoadedItem is null
+            //    ? String.Empty
+            //    : LoadedItem.Path;
         }
 
         private void OnRequestRandomTrackEvent()
