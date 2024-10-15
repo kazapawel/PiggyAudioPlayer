@@ -154,8 +154,6 @@
                     </Style>
                 </TextBlock.Style>
             </TextBlock>
-
         </Grid>
-
     </Grid>
 </UserControl>

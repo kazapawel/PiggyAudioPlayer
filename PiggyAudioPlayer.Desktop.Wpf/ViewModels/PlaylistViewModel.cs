@@ -10,7 +10,22 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistViewModel : ViewModelBase
     {
-        #region PrivateFields
+        //private PlaylistItemViewModel _loadedItem;
+
+        private PlaylistItemViewModel _doubleClickedItem;
+        public PlaylistItemViewModel DoubleClickedItem
+        {
+            get
+            {
+                return _doubleClickedItem;
+            }
+            set
+            {
+                _doubleClickedItem = value;
+                SetLoadedItem();
+            }
+        }
+            #region PrivateFields
 
         private readonly PlaylistService _playlistService;
         private readonly AudioPlayerService _audioPlayerService;
@@ -53,7 +68,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Currently loaded track (from all future playlists).
         /// </summary>
-        public PlaylistItemViewModel LoadedItem { get; set; }
+        //public PlaylistItemViewModel LoadedItem { get; set; }
+        public PlaylistItemViewModel LoadedItem
+        {
+            get;set;
+        }
 
         public long ItemsQuantity => PlaylistItems.Count;
 
@@ -86,7 +105,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
-            DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
+            //DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
             AddFilesAsyncCommand = new AddFilesAsyncCommand(this);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
@@ -277,7 +296,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             base.Dispose();
         }
 
+        private void SetLoadedItem()
+        {
+            if (DoubleClickedItem is null)
+                return;
 
+            if (LoadedItem is not null)
+                LoadedItem.IsPlaying = false;
+
+            LoadedItem = DoubleClickedItem;
+            _audioProvider.LoadedAudioPath = LoadedItem.Path;
+        }
 
 
         /// <summary>

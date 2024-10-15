@@ -29,9 +29,8 @@
             Grid.Row="1"
             x:Name="playlist"
             DataContext="{Binding PlaylistViewModel}"
-            DoubleClickCommand="{Binding DoubleClickCommand}"
-            LoadItemsCommand="{Binding LoadItemsCommand}"
-            AddFilesCommand="{Binding AddFilesAsyncCommand}"/>
+            UserControlLoadedCommand="{Binding LoadItemsCommand}"
+            DoubleClickedItem="{Binding DoubleClickedItem, Mode=OneWayToSource}"/>
 
         <controls:TrackAndFileInfoDisplay
             Grid.Row="2"

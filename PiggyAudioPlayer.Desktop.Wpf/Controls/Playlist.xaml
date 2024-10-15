@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
-             Loaded="UserControl_Loaded">
+             Loaded="OnUserControlLoaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>     <!--1.listbox-->
@@ -34,7 +34,7 @@
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
 
                     <!-- Events handlers -->
-                    <EventSetter Event="MouseDoubleClick" Handler="ListBoxItem_MouseDoubleClick"/>
+                    <EventSetter Event="MouseDoubleClick" Handler="OnListBoxItemMouseDoubleClick"/>
 
                 </Style>
             </ListBox.ItemContainerStyle>
