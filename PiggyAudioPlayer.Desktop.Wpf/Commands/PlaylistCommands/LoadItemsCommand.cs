@@ -30,9 +30,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             {
                 _viewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
             }
-
-            // set first track as loaded
-            _viewModel.LoadedItem = _viewModel.PlaylistItems.FirstOrDefault();
         }
     }
 }

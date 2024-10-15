@@ -10,7 +10,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistViewModel : ViewModelBase
     {
-        //private PlaylistItemViewModel _loadedItem;
+        
 
         private PlaylistItemViewModel _doubleClickedItem;
         public PlaylistItemViewModel DoubleClickedItem
@@ -25,7 +25,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 SetLoadedItem();
             }
         }
-            #region PrivateFields
+        #region PrivateFields
 
         private readonly PlaylistService _playlistService;
         private readonly AudioPlayerService _audioPlayerService;
@@ -36,6 +36,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         ///     Random track index generating
         /// </summary>
         private readonly Random _random;
+
+        /// <summary>
+        ///     Selected track.
+        /// </summary>
+        private PlaylistItemViewModel _loadedItem;
 
         /// <summary>
         ///     Cached index of currently loaded track.
@@ -69,10 +74,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         ///     Currently loaded track (from all future playlists).
         /// </summary>
         //public PlaylistItemViewModel LoadedItem { get; set; }
-        public PlaylistItemViewModel LoadedItem
-        {
-            get;set;
-        }
+        //public PlaylistItemViewModel LoadedItem
+        //{
+        //    get;set;
+        //}
 
         public long ItemsQuantity => PlaylistItems.Count;
 
@@ -125,23 +130,23 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackStartedPreview()
         {
-            if (LoadedItem is null || LoadedItem.IsPlaying)
+            if (_loadedItem is null || _loadedItem.IsPlaying)
                 return;
 
-            LoadedItem.IsPlaying = true;
+            _loadedItem.IsPlaying = true;
         }
 
         private void OnAudioPlaybackStopped()
         {
-            if (LoadedItem is null)
+            if (_loadedItem is null)
                 return;
 
-            LoadedItem.IsPlaying = false;
+            _loadedItem.IsPlaying = false;
         }
 
         private void OnAudioPlaybackEnded()
         {
-            if (LoadedItem is null)
+            if (_loadedItem is null)
                 return;
 
             // not used right now
@@ -154,32 +159,33 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (PlaylistItems is null || !PlaylistItems.Any()) 
                 return;
 
-            LoadedItem = PlaylistItems[0];
+            _loadedItem = PlaylistItems[0];
             _loadedIndex = 0;
 
-            _audioProvider.LoadedAudioPath = LoadedItem.Path;
+            _audioProvider.LoadedAudioPath = _loadedItem.Path;
         }
 
         private void OnRequestNextTrackEvent()
         {
             // when pointer is after the end - do not go any further
-            if (LoadedItem is null && _loadedIndex == PlaylistItems.Count)
+            if (_loadedItem is null && _loadedIndex == PlaylistItems.Count)
                 return;
 
             // set playing item flag
-            if (LoadedItem is not null)
-                LoadedItem.IsPlaying = false;
+            if (_loadedItem is not null)
+                _loadedItem.IsPlaying = false;
 
             // get next index
-            _loadedIndex = PlaylistItems.IndexOf(LoadedItem) + 1;
+            _loadedIndex = PlaylistItems.IndexOf(_loadedItem) + 1;
 
             // get next track
-            LoadedItem = _loadedIndex < PlaylistItems.Count
+            _loadedItem = _loadedIndex < PlaylistItems.Count
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
             // update here when _debounceTimer is used
-            if (LoadedItem != null) LoadedItem.IsPlaying = true;
+            if (_loadedItem is not null) 
+                _loadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
             _callFlag = true;
@@ -194,25 +200,26 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private void OnRequestPreviousTrackEvent()
         {
             // when pointer is before then start - do not go back any further
-            if (LoadedItem is null && _loadedIndex < 0)
+            if (_loadedItem is null && _loadedIndex < 0)
                 return;
 
             // set playing item flag
-            if (LoadedItem is not null)
-                LoadedItem.IsPlaying = false;
+            if (_loadedItem is not null)
+                _loadedItem.IsPlaying = false;
 
             // get next index
             _loadedIndex = _loadedIndex == PlaylistItems.Count
                 ? _loadedIndex = PlaylistItems.Count - 1 // pointer is after playlist end
-                : PlaylistItems.IndexOf(LoadedItem) - 1;
+                : PlaylistItems.IndexOf(_loadedItem) - 1;
 
             // get next track
-            LoadedItem = _loadedIndex >= 0
+            _loadedItem = _loadedIndex >= 0
                 ? PlaylistItems[_loadedIndex]
                 : null;
 
             // update here when _debounceTimer is used
-            if (LoadedItem != null) LoadedItem.IsPlaying = true;
+            if (_loadedItem is not null)
+                _loadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
             _callFlag = true;
@@ -230,16 +237,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 return;
 
             // set playing item flag
-            if (LoadedItem is not null)
-                LoadedItem.IsPlaying = false;
+            if (_loadedItem is not null)
+                _loadedItem.IsPlaying = false;
 
-            LoadedItem = PlaylistItems[_random.Next(PlaylistItems.Count)];
-
-            // update here when _debounceTimer is used
-            if (LoadedItem != null) LoadedItem.IsPlaying = true;
+            _loadedItem = PlaylistItems[_random.Next(PlaylistItems.Count)];
 
             // update here when _debounceTimer is used
-            if (LoadedItem != null) LoadedItem.IsPlaying = true;
+            if (_loadedItem is not null) 
+                _loadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
             _callFlag = true;
@@ -271,11 +276,26 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             if (!_callFlag)
                 return;
 
-            _audioProvider.LoadedAudioPath = LoadedItem is null
+            _audioProvider.LoadedAudioPath = _loadedItem is null
                 ? String.Empty
-                : LoadedItem.Path;
+                : _loadedItem.Path;
 
             _callFlag = false;
+        }
+
+        /// <summary>
+        ///     Sets _loadedItem from DoubleClickedItem.
+        /// </summary>
+        private void SetLoadedItem()
+        {
+            if (DoubleClickedItem is null)
+                return;
+
+            if (_loadedItem is not null)
+                _loadedItem.IsPlaying = false;
+
+            _loadedItem = DoubleClickedItem;
+            _audioProvider.LoadedAudioPath = _loadedItem.Path;
         }
 
         /// <summary>
@@ -296,17 +316,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             base.Dispose();
         }
 
-        private void SetLoadedItem()
-        {
-            if (DoubleClickedItem is null)
-                return;
-
-            if (LoadedItem is not null)
-                LoadedItem.IsPlaying = false;
-
-            LoadedItem = DoubleClickedItem;
-            _audioProvider.LoadedAudioPath = LoadedItem.Path;
-        }
+        
 
 
         /// <summary>
