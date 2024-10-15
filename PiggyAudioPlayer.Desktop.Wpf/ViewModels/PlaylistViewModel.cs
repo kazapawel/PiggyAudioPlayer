@@ -71,22 +71,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public PlaylistItemViewModel SelectedItem { get; set; }
 
         /// <summary>
-        ///     Currently loaded track (from all future playlists).
+        /// 
         /// </summary>
-        //public PlaylistItemViewModel LoadedItem { get; set; }
-        //public PlaylistItemViewModel LoadedItem
-        //{
-        //    get;set;
-        //}
-
         public long ItemsQuantity => PlaylistItems.Count;
 
         #endregion
         #region Commands
 
         public ICommand LoadItemsCommand { get; set; }
-        public ICommand DoubleClickCommand { get; set; }
-        public ICommand AddFilesAsyncCommand { get; set; }
 
         #endregion
 
@@ -110,8 +102,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
-            //DoubleClickCommand = new DoubleClickCommand(this, _audioProvider);
-            AddFilesAsyncCommand = new AddFilesAsyncCommand(this);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStopped;

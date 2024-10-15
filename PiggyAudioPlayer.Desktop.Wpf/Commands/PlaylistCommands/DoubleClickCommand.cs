@@ -9,7 +9,7 @@
 //        private readonly PlaylistViewModel _playlistViewModel;
 //        private readonly AudioProviderStore _audioProvider;
 
-//        public DoubleClickCommand(PlaylistViewModel playlistViewModel, 
+//        public DoubleClickCommand(PlaylistViewModel playlistViewModel,
 //            AudioProviderStore audioProviderStore
 //        )
 //        {
@@ -19,15 +19,15 @@
 
 //        public override void Execute(object parameter)
 //        {
-//            if (parameter is null) 
+//            if (parameter is null)
 //                return;
 
 //            var _itemViewModel = parameter as PlaylistItemViewModel;
 
-//            if (_playlistViewModel.LoadedItem is not null)
-//                _playlistViewModel.LoadedItem.IsPlaying = false;
+//            //if (_playlistViewModel.LoadedItem is not null)
+//            //    _playlistViewModel.LoadedItem.IsPlaying = false;
 
-//            _playlistViewModel.LoadedItem = _itemViewModel;
+//            //_playlistViewModel.LoadedItem = _itemViewModel;
 //            _audioProvider.LoadedAudioPath = _itemViewModel.Path;
 //        }
 //    }
