@@ -10,21 +10,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class PlaylistViewModel : ViewModelBase
     {
-        
-
-        private PlaylistItemViewModel _doubleClickedItem;
-        public PlaylistItemViewModel DoubleClickedItem
-        {
-            get
-            {
-                return _doubleClickedItem;
-            }
-            set
-            {
-                _doubleClickedItem = value;
-                SetLoadedItem();
-            }
-        }
         #region PrivateFields
 
         private readonly PlaylistService _playlistService;
@@ -57,6 +42,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         private bool _callFlag;
 
+        private PlaylistItemViewModel _doubleClickedItem; // for property
+
         #endregion
         #region Properties
 
@@ -71,9 +58,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public PlaylistItemViewModel SelectedItem { get; set; }
 
         /// <summary>
-        /// 
+        ///     Quantity of items in playlist.
         /// </summary>
         public long ItemsQuantity => PlaylistItems.Count;
+
+
+        public PlaylistItemViewModel DoubleClickedItem
+        {
+            get
+            {
+                return _doubleClickedItem;
+            }
+            set
+            {
+                _doubleClickedItem = value;
+                SetLoadedItem();
+            }
+        }
+
+        public string IncomingFilesPaths { get; set; }
 
         #endregion
         #region Commands
@@ -98,7 +101,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider = audioProvider;
             _random = new Random();
 
-            PlaylistItems = new ObservableCollection<PlaylistItemViewModel>();
+            PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
@@ -112,8 +115,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
 
-            _debounceTimer = new Timer(150);
-            _debounceTimer.AutoReset = false;
+            _debounceTimer = new Timer { Interval = 150, AutoReset = false };
             _debounceTimer.Elapsed += TimerCallback;
             _callFlag = true;
         }
@@ -146,7 +148,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnRequestFirstTrackEvent()
         {
-            if (PlaylistItems is null || !PlaylistItems.Any()) 
+            if (PlaylistItems is null || !PlaylistItems.Any())
                 return;
 
             _loadedItem = PlaylistItems[0];
@@ -174,7 +176,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 : null;
 
             // update here when _debounceTimer is used
-            if (_loadedItem is not null) 
+            if (_loadedItem is not null)
                 _loadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
@@ -233,14 +235,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _loadedItem = PlaylistItems[_random.Next(PlaylistItems.Count)];
 
             // update here when _debounceTimer is used
-            if (_loadedItem is not null) 
+            if (_loadedItem is not null)
                 _loadedItem.IsPlaying = true;
 
             _debounceTimer.Stop();
             _callFlag = true;
             _debounceTimer.Start();
 
-            
+
             // old code for testing:
             //if (PlaylistItems is null || !PlaylistItems.Any())
             //    return;
@@ -285,6 +287,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
                 _loadedItem.IsPlaying = false;
 
             _loadedItem = DoubleClickedItem;
+
             _audioProvider.LoadedAudioPath = _loadedItem.Path;
         }
 
@@ -306,7 +309,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             base.Dispose();
         }
 
-        
+
 
 
         /// <summary>

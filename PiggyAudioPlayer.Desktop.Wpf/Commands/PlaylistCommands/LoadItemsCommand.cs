@@ -8,7 +8,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
     {
         private readonly PlaylistViewModel _viewModel;
         private readonly PlaylistService _playlistService;
-        private readonly AudioProviderStore _audioProvider;
 
         public LoadItemsCommand(
             PlaylistViewModel viewModel, 
@@ -18,7 +17,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         {
             _viewModel = viewModel;
             _playlistService = playlistService;
-            _audioProvider = loadedTrackStore;
         }
 
         /// <summary>

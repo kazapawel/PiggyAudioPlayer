@@ -17,7 +17,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             set { SetValue(UserControlLoadedCommandProperty, value); }
         }
         public static readonly DependencyProperty UserControlLoadedCommandProperty =
-            DependencyProperty.Register("UserControlLoadedCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
+            DependencyProperty.Register(
+                "UserControlLoadedCommand", 
+                typeof(ICommand), 
+                typeof(Playlist), 
+                new PropertyMetadata(null)
+            );
 
         public object DoubleClickedItem
         {
@@ -25,7 +30,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             set { SetValue(DoubleClickedItemProperty, value); }
         }
         public static readonly DependencyProperty DoubleClickedItemProperty =
-            DependencyProperty.Register("DoubleClickedItem", typeof(object), typeof(Playlist), new PropertyMetadata(null));
+            DependencyProperty.Register(
+                "DoubleClickedItem", 
+                typeof(object),
+                typeof(Playlist), 
+                new PropertyMetadata(null)
+            );
 
         public IEnumerable<string> IncomingFiles
         {
@@ -33,7 +43,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             set { SetValue(IncomingFilesProperty, value); }
         }
         public static readonly DependencyProperty IncomingFilesProperty =
-            DependencyProperty.Register("IncomingFiles", typeof(IEnumerable<string>), typeof(Playlist), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+            DependencyProperty.Register(
+                "IncomingFiles", 
+                typeof(IEnumerable<string>), 
+                typeof(Playlist), 
+                new FrameworkPropertyMetadata(null)//, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault)
+            );
 
         /// <summary>
         ///     Default constructor
