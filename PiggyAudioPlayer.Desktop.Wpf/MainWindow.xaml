@@ -30,7 +30,8 @@
             x:Name="playlist"
             DataContext="{Binding PlaylistViewModel}"
             UserControlLoadedCommand="{Binding LoadItemsCommand}"
-            DoubleClickedItem="{Binding DoubleClickedItem, Mode=OneWayToSource}"/>
+            DoubleClickedItem="{Binding DoubleClickedItem, Mode=OneWayToSource}"
+            IncomingFiles="{Binding IncomingFilesPaths, Mode=OneWayToSource}"/>
 
         <controls:TrackAndFileInfoDisplay
             Grid.Row="2"

@@ -42,7 +42,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         private bool _callFlag;
 
-        private PlaylistItemViewModel _doubleClickedItem; // for property
+        private PlaylistItemViewModel _doubleClickedItem; 
+        private IEnumerable<string> _incomingFilesPaths;
 
         #endregion
         #region Properties
@@ -65,10 +66,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public PlaylistItemViewModel DoubleClickedItem
         {
-            get
-            {
-                return _doubleClickedItem;
-            }
+            get => _doubleClickedItem;
             set
             {
                 _doubleClickedItem = value;
@@ -76,7 +74,27 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
-        public string IncomingFilesPaths { get; set; }
+        public IEnumerable<string> IncomingFilesPaths
+        {
+            get => _incomingFilesPaths;
+            set
+            {
+                _incomingFilesPaths = value;
+                LoadItemsIntoPlaystlist(value);
+            }
+        }
+
+        private void LoadItemsIntoPlaystlist(IEnumerable<string> paths)
+        {
+            if (paths is null || !paths.Any())
+                return;
+
+            foreach(var path in paths)
+            {
+                var track = _playlistService.GetAudioFileByPath(path);
+                PlaylistItems.Add(new PlaylistItemViewModel(track));
+            }
+        }
 
         #endregion
         #region Commands
@@ -100,6 +118,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _eventService = eventService;
             _audioProvider = audioProvider;
             _random = new Random();
+            _incomingFilesPaths = [];
 
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
