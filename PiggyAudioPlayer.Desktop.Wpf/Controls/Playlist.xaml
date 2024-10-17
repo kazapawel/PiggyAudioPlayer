@@ -158,7 +158,8 @@
             <!-- Clear playlist button-->
             <Button 
                 Grid.Column="4"
-                Content="Clear"/>
+                Content="Clear"
+                Click="OnClearButtonClick"/>
         </Grid>
     </Grid>
 </UserControl>

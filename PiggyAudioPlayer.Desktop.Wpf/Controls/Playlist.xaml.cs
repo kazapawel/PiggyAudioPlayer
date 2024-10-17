@@ -24,6 +24,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 new PropertyMetadata(null)
             );
 
+        public ICommand ClearPlaylistCommand
+        {
+            get { return (ICommand)GetValue(ClearPlaylistCommandProperty); }
+            set { SetValue(ClearPlaylistCommandProperty, value); }
+        }
+
+        public static readonly DependencyProperty ClearPlaylistCommandProperty =
+            DependencyProperty.Register(
+                "ClearPlaylistCommand", 
+                typeof(ICommand), 
+                typeof(Playlist), 
+                new PropertyMetadata(null)
+            );
+
         public object DoubleClickedItem
         {
             get { return (object)GetValue(DoubleClickedItemProperty); }
@@ -136,8 +150,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             IncomingFiles = files.Where(x => extensions.Contains(Path.GetExtension(x)));
         }
 
-        #endregion
-
+        /// <summary>
+        ///     Sets IncomingFiles from drop data.
+        /// </summary>
         public void OnWindowDrop(object sender, DragEventArgs e)
         {
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
@@ -146,7 +161,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             IncomingFiles = GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop));
         }
 
-        private IEnumerable<string> GetFiles(IEnumerable<string> data)
+        #endregion
+        #region StaticHelpers
+
+        /// <summary>
+        ///     Gets all files paths from parent directory and all subdirectories.
+        /// </summary>
+        private static IEnumerable<string> GetFiles(IEnumerable<string> data)
         {
             var files = new List<string>();
 
@@ -174,6 +195,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         private static bool IsDirectory(string path)
         {
             return (File.GetAttributes(path) & FileAttributes.Directory) == FileAttributes.Directory;
+        }
+
+        #endregion
+
+        private void OnClearButtonClick(object sender, RoutedEventArgs e)
+        {
+            ClearPlaylistCommand?.Execute(null);
         }
     }
 }

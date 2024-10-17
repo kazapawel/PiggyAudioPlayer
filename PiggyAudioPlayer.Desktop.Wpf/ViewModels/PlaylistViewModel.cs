@@ -88,6 +88,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region Commands
 
         public ICommand LoadItemsCommand { get; set; }
+        public ICommand ClearPlaylistCommand { get; set; }
 
         #endregion
 
@@ -112,6 +113,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
+            ClearPlaylistCommand = new ClearPlaylistCommand(this);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStopped;
