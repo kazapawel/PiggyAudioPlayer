@@ -71,7 +71,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         /// </summary>
         private void OnListBoxItemMouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            if (sender is null) return;
+            if (sender is null) 
+                return;
 
             var item = sender as ListBoxItem;
             DoubleClickedItem = item.DataContext;
@@ -136,5 +137,43 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
 
         #endregion
+
+        public void OnWindowDrop(object sender, DragEventArgs e)
+        {
+            if (!e.Data.GetDataPresent(DataFormats.FileDrop))
+                return;
+         
+            IncomingFiles = GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop));
+        }
+
+        private IEnumerable<string> GetFiles(IEnumerable<string> data)
+        {
+            var files = new List<string>();
+
+            // first files from root directory then from subdirectories
+            foreach (var path in data.OrderBy(x => IsDirectory(x)))
+            {
+                if (IsDirectory(path))
+                {
+                    // gets all items from this directory and it's subdirectories
+                    foreach (var file in GetFiles(Directory.GetFileSystemEntries(path)))
+                        files.Add(file);
+                }
+
+                // if no directory just add files
+                else
+                    files.Add(path);
+            }
+
+            return files;
+        }
+
+        /// <summary>
+        ///     Returns true if file in given path is a directory.
+        /// </summary>
+        private static bool IsDirectory(string path)
+        {
+            return (File.GetAttributes(path) & FileAttributes.Directory) == FileAttributes.Directory;
+        }
     }
 }

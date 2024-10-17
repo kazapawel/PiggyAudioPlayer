@@ -84,18 +84,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
-        private void LoadItemsIntoPlaystlist(IEnumerable<string> paths)
-        {
-            if (paths is null || !paths.Any())
-                return;
-
-            foreach(var path in paths)
-            {
-                var track = _playlistService.GetAudioFileByPath(path);
-                PlaylistItems.Add(new PlaylistItemViewModel(track));
-            }
-        }
-
         #endregion
         #region Commands
 
@@ -308,6 +296,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _loadedItem = DoubleClickedItem;
 
             _audioProvider.LoadedAudioPath = _loadedItem.Path;
+        }
+
+        private void LoadItemsIntoPlaystlist(IEnumerable<string> paths)
+        {
+            if (paths is null || !paths.Any())
+                return;
+
+            foreach (var path in paths)
+            {
+                var track = _playlistService.GetAudioFileByPath(path);
+                PlaylistItems.Add(new PlaylistItemViewModel(track));
+            }
         }
 
         /// <summary>
