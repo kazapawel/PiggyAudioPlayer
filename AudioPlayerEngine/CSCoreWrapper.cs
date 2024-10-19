@@ -1,15 +1,36 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using CSCore.SoundOut;
+using CSCore;
+using CSCore.Codecs;
+using CSCore.CoreAudioAPI;
 
 namespace AudioPlayerEngine
 {
     public class CSCoreWrapper : IAudioEngine
     {
+        public int Volume
+        {
+            get
+            {
+                if (_soundOut != null)
+                    return Math.Min(100, Math.Max((int)(_soundOut.Volume * 100), 0));
+                return 100;
+            }
+            set
+            {
+                if (_soundOut != null)
+                {
+                    _soundOut.Volume = Math.Min(1.0f, Math.Max(value / 100f, 0f));
+                }
+            }
+        }
+
         public event EventHandler AudioEnded;
 
+        private ISoundOut _soundOut;
+        private IWaveSource _waveSource;
+
+        public event EventHandler<PlaybackStoppedEventArgs> PlaybackStopped;
+       
         public TimeSpan GetAudioCurrentTime()
         {
             throw new NotImplementedException();
@@ -17,11 +38,13 @@ namespace AudioPlayerEngine
 
         public long GetAudioLength()
         {
+            return 0;
             throw new NotImplementedException();
         }
 
         public long GetAudioPosition()
         {
+            return 0;
             throw new NotImplementedException();
         }
 
@@ -37,7 +60,33 @@ namespace AudioPlayerEngine
 
         public void PlayAudio(string path, float volume)
         {
-            throw new NotImplementedException();
+            var _devices = new List<MMDevice>();
+            using (var mmdeviceEnumerator = new MMDeviceEnumerator())
+            {
+                using (
+                    var mmdeviceCollection = mmdeviceEnumerator.EnumAudioEndpoints(DataFlow.Render, DeviceState.Active))
+                {
+                    foreach (var device in mmdeviceCollection)
+                    {
+                        _devices.Add(device);
+                    }
+                }
+            }
+
+
+            _waveSource =
+                CodecFactory.Instance.GetCodec(path)
+                        .ToSampleSource()
+                        .ToWaveSource();
+            Volume = 50;
+            _soundOut = new WasapiOut()
+            { Latency = 100, Device = _devices.First() };
+                
+            _soundOut.Initialize(_waveSource);
+
+                if (PlaybackStopped != null) _soundOut.Stopped += PlaybackStopped;
+
+            _soundOut.Play();
         }
 
         public void ResumeAudio()
@@ -57,7 +106,23 @@ namespace AudioPlayerEngine
 
         public void StopAudio()
         {
-            throw new NotImplementedException();
+            _soundOut?.Stop();
+
+            CleanupPlayback();
+        }
+
+        private void CleanupPlayback()
+        {
+            if (_soundOut != null)
+            {
+                _soundOut.Dispose();
+                _soundOut = null;
+            }
+            if (_waveSource != null)
+            {
+                _waveSource.Dispose();
+                _waveSource = null;
+            }
         }
     }
 }

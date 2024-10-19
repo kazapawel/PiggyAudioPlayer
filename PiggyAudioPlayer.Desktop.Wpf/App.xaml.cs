@@ -15,6 +15,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf
         {
             // services
             var audioPlayerService = new AudioPlayerService(new NAudioWrapper());
+            //var audioPlayerService = new AudioPlayerService(new CSCoreWrapper());
             var playlistService = new PlaylistService(new PlaylistRepository(), new AudioFileRepository());
             var eventService = new AudioPlayerExtendedEventService();
             var audioProvider = new AudioProviderStore();

@@ -42,8 +42,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         private bool _callFlag;
 
-        private PlaylistItemViewModel _doubleClickedItem; 
-        private PlaylistItemViewModel _movedItem; 
+        private PlaylistItemViewModel _doubleClickedItem;
+        private PlaylistItemViewModel _movedItem;
         private IEnumerable<string> _incomingFilesPaths;
 
         #endregion
@@ -92,7 +92,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             get => _movedItem;
             set
             {
-                if (value is null) return;
+                if (value is null)
+                    return;
 
                 _movedItem = value;
                 OnMovedItemChanged();
