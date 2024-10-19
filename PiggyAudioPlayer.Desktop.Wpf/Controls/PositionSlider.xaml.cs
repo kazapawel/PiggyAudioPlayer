@@ -11,7 +11,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     public partial class PositionSlider : UserControl
     {
         /// <summary>
-        /// Property for child slider binding.
+        ///     Property for child slider binding.
         /// </summary>
         public double Value
         {
@@ -26,7 +26,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             DependencyProperty.Register("Value", typeof(double), typeof(PositionSlider), new PropertyMetadata((double)0));
 
         /// <summary>
-        /// Property for viewmodel binding.
+        ///     Property for viewmodel binding.
         /// </summary>
         public double SliderValue
         {
@@ -44,7 +44,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         );
 
         /// <summary>
-        /// Sets SliderValue with Value.
+        ///     Sets SliderValue with Value.
         /// </summary>
         private static void SliderValueChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
@@ -56,7 +56,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
         
         /// <summary>
-        /// Parent for IsEnabled property.
+        ///     Parent for IsEnabled property.
         /// </summary>
         public bool ThumbEnabled
         {
@@ -67,7 +67,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             DependencyProperty.Register("ThumbEnabled", typeof(bool), typeof(PositionSlider), new PropertyMetadata(null));
 
         /// <summary>
-        /// Default constructor.
+        ///     Default constructor.
         /// </summary>
         public PositionSlider()
         {
@@ -75,7 +75,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
 
         /// <summary>
-        /// Sets child slider value based on mouse/track position.
+        ///     Sets child slider value based on mouse/track position.
         /// </summary>
         private void OnMouseMove(object sender, System.Windows.Input.MouseEventArgs e)
         {
@@ -95,7 +95,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
 
         /// <summary>
-        /// Gets child slider value and assigns it to SliderValue.
+        ///     Gets child slider value and assigns it to SliderValue.
         /// </summary>
         private void OnPreviewMouseUp(object sender, MouseButtonEventArgs e)
         {
@@ -107,7 +107,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
 
         /// <summary>
-        /// Sets child slider value.
+        ///     Sets child slider value.
         /// </summary>
         private void SetChildSliderValue(double value)
         {

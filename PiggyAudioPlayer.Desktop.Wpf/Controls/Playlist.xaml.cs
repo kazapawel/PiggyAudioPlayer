@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 {
@@ -11,6 +12,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
     /// </summary>
     public partial class Playlist : UserControl
     {
+        #region DependencyProperties
+
         public ICommand UserControlLoadedCommand
         {
             get { return (ICommand)GetValue(UserControlLoadedCommandProperty); }
@@ -18,9 +21,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
         public static readonly DependencyProperty UserControlLoadedCommandProperty =
             DependencyProperty.Register(
-                "UserControlLoadedCommand", 
-                typeof(ICommand), 
-                typeof(Playlist), 
+                "UserControlLoadedCommand",
+                typeof(ICommand),
+                typeof(Playlist),
                 new PropertyMetadata(null)
             );
 
@@ -32,9 +35,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
 
         public static readonly DependencyProperty ClearPlaylistCommandProperty =
             DependencyProperty.Register(
-                "ClearPlaylistCommand", 
-                typeof(ICommand), 
-                typeof(Playlist), 
+                "ClearPlaylistCommand",
+                typeof(ICommand),
+                typeof(Playlist),
                 new PropertyMetadata(null)
             );
 
@@ -45,9 +48,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
         public static readonly DependencyProperty DoubleClickedItemProperty =
             DependencyProperty.Register(
-                "DoubleClickedItem", 
+                "DoubleClickedItem",
                 typeof(object),
-                typeof(Playlist), 
+                typeof(Playlist),
                 new PropertyMetadata(null)
             );
 
@@ -58,19 +61,49 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
         public static readonly DependencyProperty IncomingFilesProperty =
             DependencyProperty.Register(
-                "IncomingFiles", 
-                typeof(IEnumerable<string>), 
-                typeof(Playlist), 
+                "IncomingFiles",
+                typeof(IEnumerable<string>),
+                typeof(Playlist),
                 new FrameworkPropertyMetadata(null)//, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault)
             );
 
+        public object MovedItem
+        {
+            get { return (object)GetValue(MovedItemProperty); }
+            set { SetValue(MovedItemProperty, value); }
+        }
+        public static readonly DependencyProperty MovedItemProperty =
+            DependencyProperty.Register(
+                "MovedItem",
+                typeof(object),
+                typeof(Playlist),
+                new PropertyMetadata(null)
+            );
+
+        public object TargetItem
+        {
+            get { return (object)GetValue(TargetItemProperty); }
+            set { SetValue(TargetItemProperty, value); }
+        }
+        public static readonly DependencyProperty TargetItemProperty =
+            DependencyProperty.Register(
+                "TargetItem",
+                typeof(object),
+                typeof(Playlist),
+                new PropertyMetadata(null)
+            );
+
+        #endregion
+
         /// <summary>
-        ///     Default constructor
+        ///     Default constructor.
         /// </summary>
         public Playlist()
         {
             InitializeComponent();
         }
+
+        #region PlaylistEventHandlers
 
         /// <summary>
         ///     Invokes UserControlLoadedCommand.
@@ -93,13 +126,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         /// </summary>
         private void OnListBoxItemMouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if (sender is null) 
+            if (sender is null)
                 return;
 
             var item = sender as ListBoxItem;
             DoubleClickedItem = item.DataContext;
         }
 
+        #endregion
         #region AddFilesToPlaylist
 
         /// <summary>
@@ -189,6 +223,39 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 default: return;
             }
         }
+        #endregion
+        #region ListboxItemsDragAndDrop
+
+        private void OnListBoxItemMouseMove(object sender, MouseEventArgs e)
+        {
+            if (e.LeftButton == MouseButtonState.Pressed && sender is FrameworkElement frameworkElement)
+            {
+                DragDrop.DoDragDrop(
+                    frameworkElement,
+                    new DataObject(
+                        DataFormats.Serializable,
+                        frameworkElement.DataContext
+                    ),
+                    DragDropEffects.Move
+                );
+            }
+        }
+
+        private void OnListBoxItemDrop(object sender, DragEventArgs e)
+        {
+            if (sender is not FrameworkElement element)
+                return;
+
+            TargetItem = element.DataContext; // item to drop on (sender)
+            MovedItem = e.Data.GetData(DataFormats.Serializable); // item moved
+        }
+
+        private void OnListBoxItemDragOver(object sender, DragEventArgs e)
+        {
+            if (!e.Data.GetDataPresent(DataFormats.FileDrop))
+                return;
+        }
+
         #endregion
         #region StaticHelpers
 

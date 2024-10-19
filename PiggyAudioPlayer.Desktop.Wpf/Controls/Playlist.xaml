@@ -20,8 +20,9 @@
             ItemsSource="{Binding PlaylistItems}"                                                
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
             SelectionMode="Extended"
-            
-            ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            AllowDrop="True"
+            FocusVisualStyle="{x:Null}">
 
             <ListBox.ItemTemplate>
                 <DataTemplate>
@@ -36,7 +37,9 @@
 
                     <!-- Events handlers -->
                     <EventSetter Event="MouseDoubleClick" Handler="OnListBoxItemMouseDoubleClick"/>
-
+                    <EventSetter Event="MouseMove" Handler="OnListBoxItemMouseMove"/>
+                    <EventSetter Event="Drop" Handler="OnListBoxItemDrop"/>
+                    <EventSetter Event="DragOver" Handler="OnListBoxItemDragOver"/>
                 </Style>
             </ListBox.ItemContainerStyle>
 
