@@ -12,8 +12,7 @@
         MinHeight="203"
         Width="320"
         Height="450"
-        AllowDrop="True"
-        KeyDown="OnWindowKeyDown">
+        AllowDrop="True">
 
     <Grid>
         <Grid.RowDefinitions>

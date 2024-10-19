@@ -146,6 +146,7 @@
             <!-- Remove items button -->
             <Button 
                 Grid.Column="3"
+                x:Name="removeItemsButton"
                 Content="Delete"
                 Command="{Binding RemoveItemsCommand}"
                 CommandParameter="{Binding ElementName=playlistListbox, Path=SelectedItems}"/>

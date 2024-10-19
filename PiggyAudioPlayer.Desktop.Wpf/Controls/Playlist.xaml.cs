@@ -91,7 +91,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         /// <summary>
         ///     Sets DoubleClikedItem.
         /// </summary>
-        private void OnListBoxItemMouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void OnListBoxItemMouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (sender is null) 
                 return;
@@ -179,7 +179,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         {
             switch (e.Key)
             {
-                case Key.Delete: DeletePressedEvent?.Invoke(this, null); break;
+                case Key.Delete: removeItemsButton.Command?.Execute(playlistListbox.SelectedItems); break;
                 //case Key.Space: this.playButton.Command?.Execute(null);break;
                 //case Key.Enter: EnterPressedEvent?.Invoke(this, null); break;
                 //case Key.Up: UpArrowPressedEvent?.Invoke(this, null); break;
@@ -226,6 +226,5 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
 
         #endregion
-        
     }
 }

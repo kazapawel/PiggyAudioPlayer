@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf
 {
@@ -15,15 +14,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf
             // redirects drop event to playlist control so user can drop files anywhere on the application window
             Drop += playlist.OnWindowDrop;
 
-            // redire
+            // playlist control listener
             KeyDown += playlist.OnWindowKeyDown;
         }
-
-        
-
-        //private void OnWindowDrop(object sender, DragEventArgs e)
-        //{
-        //    WindowFilesDropEvent += playlistControl.PlaylistListbox_Drop;
-        //}
     }
 }
