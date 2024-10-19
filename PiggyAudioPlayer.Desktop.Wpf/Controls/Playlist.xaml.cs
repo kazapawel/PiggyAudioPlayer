@@ -81,6 +81,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
 
         /// <summary>
+        ///     Invokes ClearPlaylistCommand.
+        /// </summary>
+        private void OnClearButtonClick(object sender, RoutedEventArgs e)
+        {
+            ClearPlaylistCommand?.Execute(null);
+        }
+
+        /// <summary>
         ///     Sets DoubleClikedItem.
         /// </summary>
         private void OnListBoxItemMouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
@@ -92,7 +100,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             DoubleClickedItem = item.DataContext;
         }
 
-        #region ADD FILES TO PLAYLIST / DRAG AND DROP FILES INTO PLAYLIST
+        #region AddFilesToPlaylist
 
         /// <summary>
         ///     Opens new file dialog for files selection.
@@ -150,6 +158,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             IncomingFiles = files.Where(x => extensions.Contains(Path.GetExtension(x)));
         }
 
+        #endregion
+        #region MainWindowEventsHandlers
+
         /// <summary>
         ///     Sets IncomingFiles from drop data.
         /// </summary>
@@ -157,17 +168,34 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         {
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
-         
+
             IncomingFiles = GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop));
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        public void OnWindowKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            switch (e.Key)
+            {
+                case Key.Delete: DeletePressedEvent?.Invoke(this, null); break;
+                //case Key.Space: this.playButton.Command?.Execute(null);break;
+                //case Key.Enter: EnterPressedEvent?.Invoke(this, null); break;
+                //case Key.Up: UpArrowPressedEvent?.Invoke(this, null); break;
+                //case Key.Down: DownArrowPressedEvent?.Invoke(this, null); break;
+                //case Key.Left: LeftArrowPressedEvent?.Invoke(this, null); break;
+                //case Key.Right: RightArrowPressedEvent?.Invoke(this, null); break;
+                default: return;
+            }
+        }
         #endregion
         #region StaticHelpers
 
         /// <summary>
         ///     Gets all files paths from parent directory and all subdirectories.
         /// </summary>
-        private static IEnumerable<string> GetFiles(IEnumerable<string> data)
+        private static List<string> GetFiles(IEnumerable<string> data)
         {
             var files = new List<string>();
 
@@ -198,10 +226,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         }
 
         #endregion
-
-        private void OnClearButtonClick(object sender, RoutedEventArgs e)
-        {
-            ClearPlaylistCommand?.Execute(null);
-        }
+        
     }
 }
