@@ -88,6 +88,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #region Commands
 
         public ICommand LoadItemsCommand { get; set; }
+        public ICommand RemoveItemsCommand { get; set; }
         public ICommand ClearPlaylistCommand { get; set; }
 
         #endregion
@@ -113,6 +114,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
             LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
+            RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
@@ -124,7 +126,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
 
-            _debounceTimer = new Timer { Interval = 150, AutoReset = false };
+            _debounceTimer = new Timer { Interval = 160, AutoReset = false };
             _debounceTimer.Elapsed += TimerCallback;
             _callFlag = true;
         }

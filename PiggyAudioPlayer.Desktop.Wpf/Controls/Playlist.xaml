@@ -9,8 +9,8 @@
              Loaded="OnUserControlLoaded">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>     <!--1.listbox-->
-            <RowDefinition Height="auto"/>  <!--2.buttons-->
+            <RowDefinition Height="*"/>     <!-- 1. listbox -->
+            <RowDefinition Height="auto"/>  <!-- 2. buttons -->
         </Grid.RowDefinitions>
 
         <!-- Playlist listbox -->
@@ -20,6 +20,7 @@
             ItemsSource="{Binding PlaylistItems}"                                                
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
             SelectionMode="Extended"
+            
             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
             <ListBox.ItemTemplate>
@@ -142,10 +143,13 @@
                 Content="Add"
                 Click="OnAddFilesButtonClick"/>
             
-            <!-- Remove item button -->
+            <!-- Remove items button -->
             <Button 
                 Grid.Column="3"
-                Content="Delete"/>
+                Content="Delete"
+                Command="{Binding RemoveItemsCommand}"
+                CommandParameter="{Binding ElementName=playlistListbox, Path=SelectedItems}"/>
+            
             <!--
             <Button Grid.Column="4"
                     x:Name="removeTrackButton"
