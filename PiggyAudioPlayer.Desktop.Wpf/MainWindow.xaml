@@ -32,7 +32,9 @@
             UserControlLoadedCommand="{Binding LoadItemsCommand}"
             ClearPlaylistCommand="{Binding ClearPlaylistCommand }"
             DoubleClickedItem="{Binding DoubleClickedItem, Mode=OneWayToSource}"
-            IncomingFiles="{Binding IncomingFilesPaths, Mode=OneWayToSource}"/>
+            IncomingFiles="{Binding IncomingFilesPaths, Mode=OneWayToSource}"
+            TargetItem="{Binding TargetItem, Mode=OneWayToSource}"
+            MovedItem="{Binding MovedItem, Mode=OneWayToSource}"/>
 
         <controls:TrackAndFileInfoDisplay
             Grid.Row="2"

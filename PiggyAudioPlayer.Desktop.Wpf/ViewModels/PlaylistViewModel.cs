@@ -43,6 +43,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private bool _callFlag;
 
         private PlaylistItemViewModel _doubleClickedItem; 
+        private PlaylistItemViewModel _movedItem; 
         private IEnumerable<string> _incomingFilesPaths;
 
         #endregion
@@ -81,6 +82,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             {
                 _incomingFilesPaths = value;
                 LoadItemsIntoPlaystlist(value);
+            }
+        }
+
+        public PlaylistItemViewModel TargetItem { get; set; }
+
+        public PlaylistItemViewModel MovedItem
+        {
+            get => _movedItem;
+            set
+            {
+                _movedItem = value;
+                OnMovedItemChanged();
             }
         }
 
@@ -130,6 +143,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _debounceTimer.Elapsed += TimerCallback;
             _callFlag = true;
         }
+
+        #region AudioPlayerEventHandlers
 
         private void OnAudioPlaybackStartedPreview()
         {
@@ -263,27 +278,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             //_audioProvider.LoadedAudioPath = LoadedItem.Path;
         }
 
+        #endregion
+        #region PropertiesChangeEventHandlers
+
         /// <summary>
         ///     Raise PropertyChange on all properties.
         /// </summary>
         private void OnPlaylistItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             NotifyPropertyChanged(nameof(ItemsQuantity));
-        }
-
-        /// <summary>
-        ///     Loads next track path into provider.
-        /// </summary>
-        private void TimerCallback(object? sender, ElapsedEventArgs e)
-        {
-            if (!_callFlag)
-                return;
-
-            _audioProvider.LoadedAudioPath = _loadedItem is null
-                ? String.Empty
-                : _loadedItem.Path;
-
-            _callFlag = false;
         }
 
         /// <summary>
@@ -314,6 +317,28 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
+        private void OnMovedItemChanged()
+        {
+            PlaylistItems.Move(PlaylistItems.IndexOf(MovedItem), PlaylistItems.IndexOf(TargetItem));
+        }
+
+        #endregion
+
+        /// <summary>
+        ///     Loads next track path into provider.
+        /// </summary>
+        private void TimerCallback(object? sender, ElapsedEventArgs e)
+        {
+            if (!_callFlag)
+                return;
+
+            _audioProvider.LoadedAudioPath = _loadedItem is null
+                ? String.Empty
+                : _loadedItem.Path;
+
+            _callFlag = false;
+        }
+
         /// <summary>
         ///     Clean up.
         /// </summary>
@@ -331,9 +356,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             base.Dispose();
         }
-
-
-
 
         /// <summary>
         /// Adds tracks to observable collection.
@@ -355,27 +377,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         //    Info = false;
 
         //    GC.Collect();
-        //}
-
-        /// <summary>
-        /// 
-        /// </summary>
-        //private ObservableCollection<PlaylistItemViewModel> AddItems(IEnumerable<string> tracksPaths)
-        //{
-        //    var tracksCollection = new ObservableCollection<PlaylistItemViewModel>();
-
-        //    // adds present items to new collection
-        //    foreach (var item in Playlist)
-        //        tracksCollection.Add(item);
-
-        //    // creates and adds new items
-        //    foreach (var path in tracksPaths)
-        //    {
-        //        var track = new PlaylistItemViewModel();
-        //        tracksCollection.Add(track);
-        //    }
-
-        //    return tracksCollection;
         //}
     }
 }
