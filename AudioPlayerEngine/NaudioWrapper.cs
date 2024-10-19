@@ -5,7 +5,7 @@ namespace AudioPlayerEngine
 {
     // Wrapper class around NAudio.
     // Maybe change method names from audio to stream
-    public class NAudioWrapper
+    public class NAudioWrapper : IAudioEngine
     {
         #region PrivateFields
 

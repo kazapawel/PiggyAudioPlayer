@@ -1,5 +1,4 @@
 ﻿using AudioPlayerEngine;
-using System.Windows;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -13,9 +12,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         Paused = 2,
     }
 
-    public class AudioPlayerService : IDisposable
+    public class AudioPlayerService
     {
-        private readonly NAudioWrapper _naudio;
+        private readonly IAudioEngine _audioEngine;
         private AudioPlayerState _audioPlayerState;
         private double _volume;
         private long _cachedLength; // this is for caching and slightly better performance maybe
@@ -26,7 +25,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public bool IsReading { get; set; }
 
-        // or maybe AudioPlaybackChanged
         public event Action AudioPlaybackStarted;
         public event Action AudioPlaybackStartedPreview;
         public event Action AudioPlaybackPaused;
@@ -34,10 +32,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public event Action AudioPlaybackStoppedPreview;
         public event Action AudioPlaybackEnded;
 
-        public AudioPlayerService(NAudioWrapper naudio)
+        public AudioPlayerService(IAudioEngine audioEngine)
         {
-            _naudio = naudio;
-            _naudio.AudioEnded += OnAudioEnded;
+            _audioEngine = audioEngine;
+            _audioEngine.AudioEnded += OnAudioEnded;
         }
 
         /// <summary>
@@ -51,14 +49,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
                 AudioPlaybackStartedPreview?.Invoke();
 
                 _audioPlayerState = AudioPlayerState.Playing;
-                _naudio.PlayAudio(path, (float)(_volume / 100));
-                _cachedLength = _naudio.GetAudioLength(); // caching
+                _audioEngine.PlayAudio(path, (float)(_volume / 100));
+                _cachedLength = _audioEngine.GetAudioLength(); // caching
 
                 AudioPlaybackStarted?.Invoke();
             }
             catch (Exception e)
             {
-                MessageBox.Show(e.ToString());
+                // TO DO: implement
             }
         }
 
@@ -70,29 +68,29 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
                 AudioPlaybackStartedPreview?.Invoke();
 
                 _audioPlayerState = AudioPlayerState.Playing;
-                await Task.Run(() => _naudio.PlayAudio(path, (float)(_volume / 100)));
-                _cachedLength = _naudio.GetAudioLength(); // caching
+                await Task.Run(() => _audioEngine.PlayAudio(path, (float)(_volume / 100)));
+                _cachedLength = _audioEngine.GetAudioLength(); // caching
 
                 AudioPlaybackStarted?.Invoke();
             }
             catch (Exception e)
             {
-                MessageBox.Show(e.ToString());
-                //throw;
+                // TO DO: implement
+                throw;
             }
         }
 
         public void PauseAudio()
         {
             _audioPlayerState = AudioPlayerState.Paused;
-            _naudio.PauseAudio();
+            _audioEngine.PauseAudio();
 
             AudioPlaybackPaused?.Invoke();
         }
 
         public void ResumeAudio()
         {
-            _naudio.ResumeAudio();
+            _audioEngine.ResumeAudio();
             _audioPlayerState = AudioPlayerState.Playing;
 
             AudioPlaybackStarted?.Invoke();
@@ -103,7 +101,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             AudioPlaybackStoppedPreview?.Invoke();
 
             _audioPlayerState = AudioPlayerState.Stopped;
-            _naudio.StopAudio();
+            _audioEngine.StopAudio();
 
             _cachedLength = 0; // reset cache
 
@@ -112,12 +110,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public TimeSpan GetAudioCurrentTime()
         {
-            return _naudio.GetAudioCurrentTime();
+            return _audioEngine.GetAudioCurrentTime();
         }
 
         public TimeSpan GetAudioTotalTime()
         {
-            return _naudio.GetAudioTotalTime();
+            return _audioEngine.GetAudioTotalTime();
         }
 
         /// <summary>
@@ -128,7 +126,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             if(_audioPlayerState == AudioPlayerState.Stopped)
                     return 0;
 
-            return (double)(_naudio.GetAudioPosition() * 100) / _cachedLength;
+            return (double)(_audioEngine.GetAudioPosition() * 100) / _cachedLength;
         }
 
         /// <summary>
@@ -136,17 +134,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// </summary>
         public void SetAudioPosition(double value)
         {
-            _naudio.SetAudioPosition((long)value * (_cachedLength/100));
+            _audioEngine.SetAudioPosition((long)value * (_cachedLength/100));
         }
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="volume"></param>
         public void SetAudioVolume(double volume)
         {
             _volume = volume;
-            _naudio.SetAudioVolume((float)(_volume / 100));
+            _audioEngine.SetAudioVolume((float)(_volume / 100));
         }
 
         private void OnAudioEnded(object? sender, EventArgs eventArgs)
@@ -154,11 +151,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _audioPlayerState = AudioPlayerState.Stopped;
 
             AudioPlaybackEnded?.Invoke();
-        }
-
-        public void Dispose()
-        {
-            _naudio.AudioEnded -= OnAudioEnded;
         }
     }
 }

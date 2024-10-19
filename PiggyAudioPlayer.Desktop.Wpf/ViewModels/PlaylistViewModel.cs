@@ -92,6 +92,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             get => _movedItem;
             set
             {
+                if (value is null) return;
+
                 _movedItem = value;
                 OnMovedItemChanged();
             }
