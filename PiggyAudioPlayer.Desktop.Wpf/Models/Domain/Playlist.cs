@@ -1,6 +1,4 @@
-﻿using System.Windows.Forms.VisualStyles;
-
-namespace PiggyAudioPlayer.Desktop.Wpf.Models.Domain
+﻿namespace PiggyAudioPlayer.Desktop.Wpf.Models.Domain
 {
     public class Playlist
     {

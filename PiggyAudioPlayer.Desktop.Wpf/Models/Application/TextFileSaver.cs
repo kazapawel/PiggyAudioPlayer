@@ -3,7 +3,7 @@
 namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
 {
     /// <summary>
-    /// Saves and loads playlist from textfile.
+    ///     Saves and loads playlist from textfile.
     /// </summary>
     public class TextFileSaver
     {
