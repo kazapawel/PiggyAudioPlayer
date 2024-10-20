@@ -147,67 +147,6 @@ namespace AudioPlayerEngine
         }
 
         #endregion
-
-        /// <summary>
-        ///     Gets stream position.
-        /// </summary>
-        //public long GetAudioPosition()
-        //{
-        //    return outputDevice is null || audioFileReader is null
-        //        ? 0
-        //        : audioFileReader.Position;
-        //}
-
-        /// <summary>
-        ///     Sets stream position.
-        /// </summary>
-        //public void SetAudioPosition(long value)
-        //{
-        //    if (outputDevice != null && audioFileReader != null)
-        //        audioFileReader.Position = value;
-        //}
-
-        /// <summary>
-        ///     Gets stream length.
-        /// </summary>
-        /// <returns></returns>
-        //public long GetAudioLength()
-        //{
-        //    return outputDevice is null || audioFileReader is null
-        //        ? 0
-        //        : audioFileReader.Length;
-        //}
-
-        /// <summary>
-        ///     Gets current time of stream which is playing.
-        /// </summary>
-        //public TimeSpan GetAudioCurrentTime()
-        //{
-        //    return audioFileReader != null
-        //        ? audioFileReader.CurrentTime
-        //        : TimeSpan.Zero;
-        //}
-
-        /// <summary>
-        ///     Gets total time of stream which is playing.
-        /// </summary>
-        //public TimeSpan GetAudioTotalTime()
-        //{
-        //    return audioFileReader != null
-        //        ? audioFileReader.TotalTime
-        //        : TimeSpan.Zero;
-        //}
-
-        /// <summary>
-        ///     Sets output device volume.
-        /// </summary>
-        //public void SetAudioVolume(float volume)
-        //{
-        //    if (outputDevice is not null)
-        //        outputDevice.Volume = volume;
-        //}
-
-
         #region PrivateMethods
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
