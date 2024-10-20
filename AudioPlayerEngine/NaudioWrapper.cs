@@ -9,12 +9,66 @@ namespace AudioPlayerEngine
     {
         #region PrivateFields
 
-        private WaveOutEvent? outputDevice;
-        private MediaFoundationReader? audioFileReader; // wave stream
-        private bool stoppedBeforeEnd;
+        private WaveOutEvent? _outputDevice;
+        private MediaFoundationReader? _audioFileReader; // wave stream
+        private bool _stoppedBeforeEnd;
 
         #endregion
-        #region PublicProperties
+        #region Properties
+
+        public long AudioPosition
+        {
+            get
+            {
+                return _outputDevice is null || _audioFileReader is null
+                    ? 0
+                    : _audioFileReader.Position;
+            }
+            set
+            {
+                if (_outputDevice != null && _audioFileReader != null)
+                    _audioFileReader.Position = value;
+            }
+        }
+
+        public long AudioLength
+        {
+            get
+            {
+                return _outputDevice is null || _audioFileReader is null
+                    ? 0
+                    : _audioFileReader.Length;
+            }
+        }
+
+        public TimeSpan AudioCurrentTime
+        {
+            get
+            {
+                return _audioFileReader != null
+                    ? _audioFileReader.CurrentTime
+                    : TimeSpan.Zero;
+            }
+        }
+
+        public TimeSpan AudioTotalTime
+        {
+            get
+            {
+                return _audioFileReader != null
+                    ? _audioFileReader.TotalTime
+                    : TimeSpan.Zero;
+            }
+        }
+
+        public float Volume
+        {
+            set
+            {
+                if (_outputDevice is not null)
+                    _outputDevice.Volume = value;
+            }
+        }
 
         /// <summary>
         ///     Triggered when audio stream reaches and end.
@@ -22,8 +76,7 @@ namespace AudioPlayerEngine
         public event EventHandler AudioEnded;
 
         #endregion
-
-        #region PublicMethods
+        #region PlaybackMethods
 
         /// <summary>
         ///     Plays audio located under audio path.
@@ -36,17 +89,17 @@ namespace AudioPlayerEngine
 
             try
             {
-                if (outputDevice is not null)
+                if (_outputDevice is not null)
                 {
                     return;
                 }
 
-                outputDevice = new WaveOutEvent { DesiredLatency = 150 };
-                outputDevice.PlaybackStopped += OnPlaybackStopped;
-                audioFileReader = new MediaFoundationReader(path);
-                outputDevice.Init(audioFileReader);
-                outputDevice.Volume = volume;
-                outputDevice?.Play();
+                _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+                _outputDevice.PlaybackStopped += OnPlaybackStopped;
+                _audioFileReader = new MediaFoundationReader(path);
+                _outputDevice.Init(_audioFileReader);
+                _outputDevice.Volume = volume;
+                _outputDevice?.Play();
             }
             catch (Exception e)
             {
@@ -64,8 +117,8 @@ namespace AudioPlayerEngine
         /// </summary>
         public void PauseAudio()
         {
-            if (outputDevice?.PlaybackState == PlaybackState.Playing)
-                outputDevice.Pause();
+            if (_outputDevice?.PlaybackState == PlaybackState.Playing)
+                _outputDevice.Pause();
         }
 
         /// <summary>
@@ -74,8 +127,8 @@ namespace AudioPlayerEngine
         public void ResumeAudio()
         {
             // unpause audio    
-            if (outputDevice?.PlaybackState == PlaybackState.Paused)
-                outputDevice.Play();
+            if (_outputDevice?.PlaybackState == PlaybackState.Paused)
+                _outputDevice.Play();
         }
 
         /// <summary>
@@ -83,129 +136,107 @@ namespace AudioPlayerEngine
         /// </summary>
         public void StopAudio()
         {
-            if (outputDevice?.PlaybackState == PlaybackState.Stopped)
+            if (_outputDevice?.PlaybackState == PlaybackState.Stopped)
                 return;
 
-            stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
+            _stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
 
-            outputDevice?.Stop();
+            _outputDevice?.Stop();
 
             DisposeDevices();
         }
 
+        #endregion
+
         /// <summary>
         ///     Gets stream position.
         /// </summary>
-        public long GetAudioPosition()
-        {
-            return outputDevice is null || audioFileReader is null
-                ? 0
-                : audioFileReader.Position;
-        }
+        //public long GetAudioPosition()
+        //{
+        //    return outputDevice is null || audioFileReader is null
+        //        ? 0
+        //        : audioFileReader.Position;
+        //}
 
         /// <summary>
         ///     Sets stream position.
         /// </summary>
-        public void SetAudioPosition(long value)
-        {
-            if (outputDevice != null && audioFileReader != null)
-                audioFileReader.Position = value;
-        }
+        //public void SetAudioPosition(long value)
+        //{
+        //    if (outputDevice != null && audioFileReader != null)
+        //        audioFileReader.Position = value;
+        //}
 
         /// <summary>
         ///     Gets stream length.
         /// </summary>
         /// <returns></returns>
-        public long GetAudioLength()
-        {
-            return outputDevice is null || audioFileReader is null
-                ? 0
-                : audioFileReader.Length;
-        }
+        //public long GetAudioLength()
+        //{
+        //    return outputDevice is null || audioFileReader is null
+        //        ? 0
+        //        : audioFileReader.Length;
+        //}
 
         /// <summary>
         ///     Gets current time of stream which is playing.
         /// </summary>
-        public TimeSpan GetAudioCurrentTime()
-        {
-            return audioFileReader != null
-                ? audioFileReader.CurrentTime
-                : TimeSpan.Zero;
-        }
+        //public TimeSpan GetAudioCurrentTime()
+        //{
+        //    return audioFileReader != null
+        //        ? audioFileReader.CurrentTime
+        //        : TimeSpan.Zero;
+        //}
 
         /// <summary>
         ///     Gets total time of stream which is playing.
         /// </summary>
-        public TimeSpan GetAudioTotalTime()
-        {
-            return audioFileReader != null
-                ? audioFileReader.TotalTime
-                : TimeSpan.Zero;
-        }
+        //public TimeSpan GetAudioTotalTime()
+        //{
+        //    return audioFileReader != null
+        //        ? audioFileReader.TotalTime
+        //        : TimeSpan.Zero;
+        //}
 
         /// <summary>
         ///     Sets output device volume.
         /// </summary>
-        public void SetAudioVolume(float volume)
-        {
-            if (outputDevice is not null)
-                outputDevice.Volume = volume;
-        }
+        //public void SetAudioVolume(float volume)
+        //{
+        //    if (outputDevice is not null)
+        //        outputDevice.Volume = volume;
+        //}
 
-        #endregion
+
         #region PrivateMethods
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
         {
             // if audio stream reached it's end - raises an event
-            if (!stoppedBeforeEnd)
+            if (!_stoppedBeforeEnd)
             {
                 // it is important to dispose before raising an event
                 DisposeDevices();
                 AudioEnded?.Invoke(this, null);
             }
             else
-                stoppedBeforeEnd = false;
+                _stoppedBeforeEnd = false;
         }
 
         private void DisposeDevices()
         {
-            if (outputDevice is null && audioFileReader is null)
+            if (_outputDevice is null && _audioFileReader is null)
                 return;
 
-            if (outputDevice is not null)
-                outputDevice.PlaybackStopped -= OnPlaybackStopped;
+            if (_outputDevice is not null)
+                _outputDevice.PlaybackStopped -= OnPlaybackStopped;
 
-            outputDevice?.Dispose();
-            audioFileReader?.Dispose();
+            _outputDevice?.Dispose();
+            _audioFileReader?.Dispose();
 
-            outputDevice = null;
-            audioFileReader = null;
-
-            //if (firstDevice is not null)
-            //{
-            //    outputDevice = firstDevice;
-            //    audioFileReader = firstReader;
-            //    outputDevice.PlaybackStopped += OnPlaybackStopped;
-
-            //    firstDevice.Dispose();
-            //    firstDevice = null;
-            //    firstReader.Dispose();
-            //    firstReader = null;
-            //}
+            _outputDevice = null;
+            _audioFileReader = null;
         }
-
-        //private void DisposeDevices2()
-        //{
-        //    if (tempDevice is null && tempReader is null)
-        //        return;
-
-        //    tempDevice.PlaybackStopped -= OnPlaybackStopped;
-        //    tempDevice?.Dispose();
-        //    tempDevice = null;
-        //    tempReader?.Dispose();
-        //    tempReader = null;
-        //}
 
         #endregion
     }

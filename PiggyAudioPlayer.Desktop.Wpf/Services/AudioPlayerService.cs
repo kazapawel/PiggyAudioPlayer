@@ -50,7 +50,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
                 _audioPlayerState = AudioPlayerState.Playing;
                 _audioEngine.PlayAudio(path, (float)(_volume / 100));
-                _cachedLength = _audioEngine.GetAudioLength(); // caching
+                _cachedLength = _audioEngine.AudioLength; // caching
 
                 AudioPlaybackStarted?.Invoke();
             }
@@ -69,7 +69,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
                 _audioPlayerState = AudioPlayerState.Playing;
                 await Task.Run(() => _audioEngine.PlayAudio(path, (float)(_volume / 100)));
-                _cachedLength = _audioEngine.GetAudioLength(); // caching
+                _cachedLength = _audioEngine.AudioLength; // caching
 
                 AudioPlaybackStarted?.Invoke();
             }
@@ -110,12 +110,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public TimeSpan GetAudioCurrentTime()
         {
-            return _audioEngine.GetAudioCurrentTime();
+            return _audioEngine.AudioCurrentTime;
         }
 
         public TimeSpan GetAudioTotalTime()
         {
-            return _audioEngine.GetAudioTotalTime();
+            return _audioEngine.AudioTotalTime;
         }
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             if(_audioPlayerState == AudioPlayerState.Stopped)
                     return 0;
 
-            return (double)(_audioEngine.GetAudioPosition() * 100) / _cachedLength;
+            return (double)(_audioEngine.AudioPosition * 100) / _cachedLength;
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// </summary>
         public void SetAudioPosition(double value)
         {
-            _audioEngine.SetAudioPosition((long)value * (_cachedLength/100));
+            _audioEngine.AudioPosition = (long)value * (_cachedLength/100);
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public void SetAudioVolume(double volume)
         {
             _volume = volume;
-            _audioEngine.SetAudioVolume((float)(_volume / 100));
+            _audioEngine.Volume = (float)(_volume / 100);
         }
 
         private void OnAudioEnded(object? sender, EventArgs eventArgs)
