@@ -30,6 +30,7 @@
             x:Name="playlist"
             DataContext="{Binding PlaylistViewModel}"
             UserControlLoadedCommand="{Binding LoadItemsCommand}"
+            ClosingCommand="{Binding SavePlaylistCommand }"
             ClearPlaylistCommand="{Binding ClearPlaylistCommand }"
             DoubleClickedItem="{Binding DoubleClickedItem, Mode=OneWayToSource}"
             IncomingFiles="{Binding IncomingFilesPaths, Mode=OneWayToSource}"

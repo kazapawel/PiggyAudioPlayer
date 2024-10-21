@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using System.ComponentModel;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,6 +24,19 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 "UserControlLoadedCommand",
                 typeof(ICommand),
                 typeof(Playlist),
+                new PropertyMetadata(null)
+            );
+
+        public ICommand ClosingCommand
+        {
+            get { return (ICommand)GetValue(ClosingCommandProperty); }
+            set { SetValue(ClosingCommandProperty, value); }
+        }
+        public static readonly DependencyProperty ClosingCommandProperty =
+            DependencyProperty.Register(
+                "ClosingCommand", 
+                typeof(ICommand), 
+                typeof(Playlist), 
                 new PropertyMetadata(null)
             );
 
@@ -63,7 +77,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 "IncomingFiles",
                 typeof(IEnumerable<string>),
                 typeof(Playlist),
-                new FrameworkPropertyMetadata(null)//, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault)
+                new FrameworkPropertyMetadata(null)
             );
 
         public object MovedItem
@@ -195,7 +209,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         #region MainWindowEventsHandlers
 
         /// <summary>
-        ///     Sets IncomingFiles from drop data.
+        ///     Drag and drop handling. Sets IncomingFiles from drop data.
         /// </summary>
         public void OnWindowDrop(object sender, DragEventArgs e)
         {
@@ -222,6 +236,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 default: return;
             }
         }
+
+        /// <summary>
+        ///     Invokes ClosingCommand.
+        /// </summary>
+        public void OnWindowClosing(object? sender, CancelEventArgs e)
+        {
+            ClosingCommand?.Execute(null);
+        }
+
         #endregion
         #region ListboxItemsDragAndDrop
 
