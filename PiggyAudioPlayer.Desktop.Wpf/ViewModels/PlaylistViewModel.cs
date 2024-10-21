@@ -103,7 +103,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         #endregion
         #region Commands
 
-        public ICommand LoadItemsCommand { get; set; }
+        public ICommand LoadPlaylistCommand { get; set; }
         public ICommand RemoveItemsCommand { get; set; }
         public ICommand ClearPlaylistCommand { get; set; }
         public ICommand SavePlaylistCommand { get; set; }
@@ -130,7 +130,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
-            LoadItemsCommand = new LoadItemsCommand(this, _playlistService, _audioProvider);
+            LoadPlaylistCommand = new LoadPlaylistCommand(this, _playlistService, _audioProvider);
             SavePlaylistCommand = new SavePlaylistCommand();
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);

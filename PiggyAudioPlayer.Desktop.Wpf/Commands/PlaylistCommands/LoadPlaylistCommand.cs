@@ -4,12 +4,12 @@ using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
-    public class LoadItemsCommand : CommandBase
+    public class LoadPlaylistCommand : CommandBase
     {
         private readonly PlaylistViewModel _viewModel;
         private readonly PlaylistService _playlistService;
 
-        public LoadItemsCommand(
+        public LoadPlaylistCommand(
             PlaylistViewModel viewModel, 
             PlaylistService playlistService, 
             AudioProviderStore loadedTrackStore
