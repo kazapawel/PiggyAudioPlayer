@@ -1,13 +1,13 @@
 ﻿namespace PiggyAudioPlayer.Desktop.Wpf.Models.Domain
 {
-    public class AudioFile
+    public class AudioFileMetadata
     {
         #region PUBLIC PROPERTIES
 
         /// <summary>
         ///     Unique identifier.
         /// </summary>
-        public int Id { get; }
+        //public int Id { get; }
 
         /// <summary>
         ///     Audio file's path.
@@ -59,8 +59,8 @@
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public AudioFile(
-            int id,
+        public AudioFileMetadata(
+            //int id,
             string path,
             string fileName,
             bool isCorrupted,
@@ -76,7 +76,7 @@
             string exceptionName
         )
         {
-            Id = id;
+            //Id = id;
             Path = path;
             FileName = fileName;
             IsCorrupted = isCorrupted;

@@ -9,7 +9,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region PRIVATE MEMBERS
 
-        private AudioFile model;
+        private AudioFileMetadata model;
         private bool isPlaying;
 
         #endregion
@@ -45,7 +45,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public PlaylistItemViewModel(AudioFile audioFileDto)
+        public PlaylistItemViewModel(AudioFileMetadata audioFileDto)
         {
             model = audioFileDto;
         }

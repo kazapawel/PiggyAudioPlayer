@@ -8,10 +8,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
         {
             var paths = TextFileSaver.ImportFromFile(path);
 
-            var tracks = paths.Select((path, index) => TagLibService.CreateAudioFile(index, path));
-            
-            
-            var playlist = new Playlist { Path = path, Items = tracks,};
+            //var tracks = paths.Select((path, index) => TagLibService.CreateAudioFile(index, path));
+
+
+            var playlist = new Playlist { Path = path, Items = paths };
 
             return playlist;
         }

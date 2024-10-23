@@ -44,40 +44,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         public void PlayAudio(string path)
         {
             // get parameters: path, volume, device_number, latency
-            try
-            {
-                AudioPlaybackStartedPreview?.Invoke();
+            AudioPlaybackStartedPreview?.Invoke();
 
-                _audioPlayerState = AudioPlayerState.Playing;
-                _audioEngine.PlayAudio(path, (float)(_volume / 100));
-                _cachedLength = _audioEngine.AudioLength; // caching
+            _audioPlayerState = AudioPlayerState.Playing;
+            _audioEngine.PlayAudio(path, (float)(_volume / 100));
+            _cachedLength = _audioEngine.AudioLength; // caching
 
-                AudioPlaybackStarted?.Invoke();
-            }
-            catch (Exception e)
-            {
-                // TO DO: implement
-            }
+            AudioPlaybackStarted?.Invoke();
         }
 
         public async Task PlayAudioAsync(string path)
         {
             // get parameters: path, volume, device_number, latency
-            try
-            {
-                AudioPlaybackStartedPreview?.Invoke();
+            AudioPlaybackStartedPreview?.Invoke();
 
-                _audioPlayerState = AudioPlayerState.Playing;
-                await Task.Run(() => _audioEngine.PlayAudio(path, (float)(_volume / 100)));
-                _cachedLength = _audioEngine.AudioLength; // caching
+            _audioPlayerState = AudioPlayerState.Playing;
+            await Task.Run(() => _audioEngine.PlayAudio(path, (float)(_volume / 100)));
+            _cachedLength = _audioEngine.AudioLength; // caching
 
-                AudioPlaybackStarted?.Invoke();
-            }
-            catch (Exception e)
-            {
-                // TO DO: implement
-                throw;
-            }
+            AudioPlaybackStarted?.Invoke();
         }
 
         public void PauseAudio()
@@ -123,8 +108,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// </summary>
         public double GetAudioPosition()
         {
-            if(_audioPlayerState == AudioPlayerState.Stopped)
-                    return 0;
+            if (_audioPlayerState == AudioPlayerState.Stopped)
+                return 0;
 
             return (double)(_audioEngine.AudioPosition * 100) / _cachedLength;
         }
@@ -134,7 +119,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// </summary>
         public void SetAudioPosition(double value)
         {
-            _audioEngine.AudioPosition = (long)value * (_cachedLength/100);
+            _audioEngine.AudioPosition = (long)value * (_cachedLength / 100);
         }
 
         /// <summary>

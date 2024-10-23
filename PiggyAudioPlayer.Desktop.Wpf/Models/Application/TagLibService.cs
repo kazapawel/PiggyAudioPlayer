@@ -6,7 +6,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
     public class TagLibService
     {
         // quick and dirty...
-        public static AudioFile CreateAudioFile(int id, string path)
+        public static AudioFileMetadata CreateAudioFile(string path)
         {
             string errorMessage = null;
             string exceptionName = null;
@@ -30,8 +30,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
 
             // TO DO: throw IsCorruptedException with error message and then add them to viewmodel
             // TO DO: not like this...
-            var audioFile = new AudioFile(
-                id: id,
+            var audioFile = new AudioFileMetadata(
+                //id: id,
                 path: path,
                 fileName: fileName,
                 isCorrupted: isCorrupted,

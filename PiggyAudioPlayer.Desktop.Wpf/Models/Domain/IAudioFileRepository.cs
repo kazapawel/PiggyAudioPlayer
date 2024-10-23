@@ -2,6 +2,6 @@
 {
     public interface IAudioFileRepository
     {
-        AudioFile GetAudioFileByPath(string path);
+        AudioFileMetadata GetAudioFileByPath(string path);
     }
 }

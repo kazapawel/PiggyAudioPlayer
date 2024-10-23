@@ -7,7 +7,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
     {
         private readonly IPlaylistRepository _playlistRepository;
         private readonly IAudioFileRepository _audioFileRepository;
-        private readonly Playlist _playlist;
+        //private readonly Playlist _playlist;
 
         public PlaylistService(
             IPlaylistRepository playlistRepository,
@@ -15,12 +15,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         {
             _playlistRepository = playlistRepository;
             _audioFileRepository = audioFileRepository;
-            _playlist = _playlistRepository.GetPlaylistByPath("C:/first piggy playlist.txt");
         }
 
-        public IEnumerable<AudioFile> GetPlaylistByPath(string path)
+        public Playlist GetPlaylistByPath(string path)
         {
-            return _playlist.Items;
+            return _playlistRepository.GetPlaylistByPath(path);
         }
 
         public void SavePlaylist(Playlist playlist)
@@ -28,7 +27,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _playlistRepository.SavePlaylist(playlist);
         }
 
-        public AudioFile GetAudioFileByPath(string path)
+        public AudioFileMetadata GetAudioFileByPath(string path)
         {
             return _audioFileRepository.GetAudioFileByPath(path);
         }

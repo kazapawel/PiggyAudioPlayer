@@ -9,7 +9,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioProviderStore _audioProviderStore;
         private readonly PlaylistService _playlistService;
-        private AudioFile model;
+        private AudioFileMetadata model;
 
         public string Title => model?.Title;
         public string Artist => model?.Artist ?? string.Empty;

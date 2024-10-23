@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
+using PiggyAudioPlayer.Desktop.Wpf.Models.Application;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
@@ -11,8 +12,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
         public LoadPlaylistCommand(
             PlaylistViewModel viewModel, 
-            PlaylistService playlistService, 
-            AudioProviderStore loadedTrackStore
+            PlaylistService playlistService
         )
         {
             _viewModel = viewModel;
@@ -24,10 +24,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         /// </summary>
         public override void Execute(object parameter)
         {
-            foreach (var item in _playlistService.GetPlaylistByPath("C:/first piggy playlist.txt"))
+            try
             {
-                _viewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
+                var playlist = _playlistService.GetPlaylistByPath("C:/first piggy playlist.txt");
+
+                foreach (var item in playlist.Items) // parameter or settings
+                {
+                    var audioFileItem = TagLibService.CreateAudioFile(item);
+                    _viewModel.PlaylistItems.Add(new PlaylistItemViewModel(audioFileItem));
+                }
             }
+            catch (Exception e)
+            {
+                throw; // implement
+            }
+            
         }
     }
 }
