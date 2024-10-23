@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+using System.Windows.Media;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -17,9 +18,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _playlist = _playlistRepository.GetPlaylistByPath("C:/first piggy playlist.txt");
         }
 
-        public IEnumerable<AudioFile> GetPlaylistItems()
+        public IEnumerable<AudioFile> GetPlaylistByPath(string path)
         {
             return _playlist.Items;
+        }
+
+        public void SavePlaylist(Playlist playlist)
+        {
+            _playlistRepository.SavePlaylist(playlist);
         }
 
         public AudioFile GetAudioFileByPath(string path)

@@ -24,7 +24,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         /// </summary>
         public override void Execute(object parameter)
         {
-            foreach (var item in _playlistService.GetPlaylistItems())
+            foreach (var item in _playlistService.GetPlaylistByPath("C:/first piggy playlist.txt"))
             {
                 _viewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
             }
