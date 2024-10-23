@@ -3,6 +3,6 @@
     public interface IPlaylistRepository
     {
         Playlist GetPlaylistByPath(string path);
-        void SavePlaylist(Playlist playList);
+        void SavePlaylist(string path, Playlist playList);
     }
 }

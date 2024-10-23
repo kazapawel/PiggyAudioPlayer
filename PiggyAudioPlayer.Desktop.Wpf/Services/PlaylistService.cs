@@ -1,5 +1,4 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
-using System.Windows.Media;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -7,7 +6,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
     {
         private readonly IPlaylistRepository _playlistRepository;
         private readonly IAudioFileRepository _audioFileRepository;
-        //private readonly Playlist _playlist;
 
         public PlaylistService(
             IPlaylistRepository playlistRepository,
@@ -22,9 +20,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             return _playlistRepository.GetPlaylistByPath(path);
         }
 
-        public void SavePlaylist(Playlist playlist)
+        public void SavePlaylist(string path, Playlist playlist)
         {
-            _playlistRepository.SavePlaylist(playlist);
+            _playlistRepository.SavePlaylist(path, playlist);
         }
 
         public AudioFileMetadata GetAudioFileByPath(string path)

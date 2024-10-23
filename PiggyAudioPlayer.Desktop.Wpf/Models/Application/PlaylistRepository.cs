@@ -7,18 +7,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
         public Playlist GetPlaylistByPath(string path)
         {
             var paths = TextFileSaver.ImportFromFile(path);
-
-            //var tracks = paths.Select((path, index) => TagLibService.CreateAudioFile(index, path));
-
-
             var playlist = new Playlist { Path = path, Items = paths };
 
             return playlist;
         }
 
-        public void SavePlaylist(Playlist playList)
+        public void SavePlaylist(string path, Playlist playlist)
         {
-            throw new NotImplementedException();
+            TextFileSaver.ExportToFile(path, playlist.Items);
         }
     }
 }
