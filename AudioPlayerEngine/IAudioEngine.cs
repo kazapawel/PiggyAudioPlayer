@@ -13,6 +13,7 @@ namespace AudioPlayerEngine
 
         void PauseAudio();
         void PlayAudio(string path, float volume);
+        Task PlayAudioAsync(string path, float volume);
         void ResumeAudio();
         void StopAudio();
     }

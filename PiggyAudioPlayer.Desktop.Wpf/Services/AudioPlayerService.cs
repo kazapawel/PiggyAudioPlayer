@@ -59,7 +59,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             AudioPlaybackStartedPreview?.Invoke();
 
             _audioPlayerState = AudioPlayerState.Playing;
-            await Task.Run(() => _audioEngine.PlayAudio(path, (float)(_volume / 100)));
+            //await Task.Run(() => _audioEngine.PlayAudio(path, (float)(_volume / 100)));
+            await  _audioEngine.PlayAudioAsync(path, (float)(_volume / 100));
             _cachedLength = _audioEngine.AudioLength; // caching
 
             AudioPlaybackStarted?.Invoke();

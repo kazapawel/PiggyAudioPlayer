@@ -12,7 +12,7 @@ namespace AudioPlayerEngine
         private WaveOutEvent? _outputDevice;
         private MediaFoundationReader? _audioFileReader; // wave stream
         private bool _stoppedBeforeEnd;
-
+        private bool _isLoading;
         #endregion
         #region Properties
 
@@ -110,6 +110,49 @@ namespace AudioPlayerEngine
                 DisposeDevices();
                 throw;
             }
+        }
+
+        public async Task PlayAudioAsync(string path, float volume)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+                throw new AudioPathNotSetException();
+
+            try
+            {
+                if (_outputDevice is not null)
+                {
+                    return;
+                }
+
+                _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+                _outputDevice.PlaybackStopped += OnPlaybackStopped;
+                _audioFileReader = new MediaFoundationReader(path);
+
+                if (_isLoading)
+                    return;
+
+                await Task.Run(Init);
+
+                _isLoading = false;
+
+                _outputDevice.Volume = volume;
+                _outputDevice?.Play();
+            }
+            catch (Exception e)
+            {
+                // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
+                // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
+                // UnspecifiedError calling waveOutOpen
+
+                DisposeDevices();
+                throw;
+            }
+        }
+
+        private void Init()
+        {
+            _isLoading = true;
+            _outputDevice.Init(_audioFileReader);
         }
 
         /// <summary>

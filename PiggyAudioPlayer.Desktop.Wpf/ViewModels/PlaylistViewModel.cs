@@ -361,27 +361,5 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
             base.Dispose();
         }
-
-        /// <summary>
-        /// Adds tracks to observable collection.
-        /// </summary>
-        /// <param name="tracksPaths"></param>
-        /// <returns></returns>
-        //public async Task AddTracksToPlaylistAsync(IEnumerable<string> tracksPaths)
-        //{
-        //    Info = true;
-
-        //    SongsListObservable = await Task.Run(() => AddItems(tracksPaths));
-
-        //    //CollectionChanged does not work for new-ing collection
-        //    OnPropertyChanged(nameof(SongsListObservable));
-
-        //    //Raises property changed on read only property
-        //    OnPropertyChanged(nameof(Items));
-
-        //    Info = false;
-
-        //    GC.Collect();
-        //}
     }
 }
