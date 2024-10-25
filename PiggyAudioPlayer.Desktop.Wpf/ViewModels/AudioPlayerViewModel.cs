@@ -125,7 +125,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             await _audioPlayerService.PlayAudioAsync(_audioProvider.LoadedAudioPath);
         }
 
-
         private void OnAudioPlaybackStarted()
         {
             _timerService.StartTimer();
@@ -172,6 +171,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
     public static class TaskExtensions
     {
+        /// <summary>
+        ///     This is used instead of async void.
+        /// </summary>
         public async static void Await(this Task task)
         {
             await task;

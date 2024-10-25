@@ -13,6 +13,7 @@ namespace AudioPlayerEngine
         private MediaFoundationReader? _audioFileReader; // wave stream
         private bool _stoppedBeforeEnd;
         private bool _isLoading;
+
         #endregion
         #region Properties
 
@@ -112,6 +113,10 @@ namespace AudioPlayerEngine
             }
         }
 
+        /// <summary>
+        ///     What causes freeze is _outputDevice.Init() - it should probably be awaited and it is for now.
+        /// </summary>
+        /// <exception cref="AudioPathNotSetException"></exception>
         public async Task PlayAudioAsync(string path, float volume)
         {
             if (string.IsNullOrWhiteSpace(path))
@@ -128,8 +133,7 @@ namespace AudioPlayerEngine
                 _outputDevice.PlaybackStopped += OnPlaybackStopped;
                 _audioFileReader = new MediaFoundationReader(path);
 
-                if (_isLoading)
-                    return;
+                if (_isLoading) return;
 
                 await Task.Run(Init);
 

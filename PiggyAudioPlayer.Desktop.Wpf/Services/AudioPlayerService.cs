@@ -53,6 +53,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             AudioPlaybackStarted?.Invoke();
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         public async Task PlayAudioAsync(string path)
         {
             // get parameters: path, volume, device_number, latency

@@ -1,10 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 {
@@ -34,7 +29,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                     if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
                         _eventService.RequestFirstTrackEventPublish();
                     else
-                        await  _audioPlayerService.PlayAudioAsync(_audioProvider.LoadedAudioPath);
+                        await _audioPlayerService.PlayAudioAsync(_audioProvider.LoadedAudioPath);
                 }
 
                 // pause audio
