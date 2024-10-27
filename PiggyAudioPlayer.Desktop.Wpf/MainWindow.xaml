@@ -32,6 +32,7 @@
             UserControlLoadedCommand="{Binding LoadPlaylistCommand}"
             ClosingCommand="{Binding SavePlaylistCommand }"
             ClearPlaylistCommand="{Binding ClearPlaylistCommand }"
+            IncomingFilesChangedCommand="{Binding AddItemsAsyncCommand}"
             DoubleClickedItem="{Binding DoubleClickedItem, Mode=OneWayToSource}"
             IncomingFiles="{Binding IncomingFilesPaths, Mode=OneWayToSource}"
             TargetItem="{Binding TargetItem, Mode=OneWayToSource}"

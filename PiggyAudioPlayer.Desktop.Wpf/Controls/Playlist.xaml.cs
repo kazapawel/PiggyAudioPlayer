@@ -45,7 +45,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             get { return (ICommand)GetValue(ClearPlaylistCommandProperty); }
             set { SetValue(ClearPlaylistCommandProperty, value); }
         }
-
         public static readonly DependencyProperty ClearPlaylistCommandProperty =
             DependencyProperty.Register(
                 "ClearPlaylistCommand",
@@ -53,6 +52,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 typeof(Playlist),
                 new PropertyMetadata(null)
             );
+
+        public ICommand IncomingFilesChangedCommand
+        {
+            get { return (ICommand)GetValue(IncomingFilesChangedCommandProperty); }
+            set { SetValue(IncomingFilesChangedCommandProperty, value); }
+        }
+        public static readonly DependencyProperty IncomingFilesChangedCommandProperty =
+            DependencyProperty.Register("IncomingFilesChangedCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
+
 
         public object DoubleClickedItem
         {
@@ -217,6 +225,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 return;
 
             IncomingFiles = GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop));
+
+            IncomingFilesChangedCommand?.Execute(null);
         }
 
         /// <summary>

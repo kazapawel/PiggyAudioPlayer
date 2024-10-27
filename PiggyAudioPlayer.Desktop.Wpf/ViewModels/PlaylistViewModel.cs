@@ -82,7 +82,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             set
             {
                 _incomingFilesPaths = value;
-                LoadItemsIntoPlaystlist();
+                //LoadItemsIntoPlaystlist();
             }
         }
 
@@ -108,6 +108,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public ICommand RemoveItemsCommand { get; set; }
         public ICommand ClearPlaylistCommand { get; set; }
         public ICommand SavePlaylistCommand { get; set; }
+        public ICommand AddItemsAsyncCommand { get; set; }
 
         #endregion
 
@@ -135,6 +136,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             SavePlaylistCommand = new SavePlaylistCommand(this, _playlistService);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
+            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _playlistService);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStopped;
@@ -311,12 +313,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedAudioPath = _loadedItem.Path;
         }
 
-        private async void LoadItemsIntoPlaystlist()
+        private void LoadItemsIntoPlaystlist()
         {
             if (IncomingFilesPaths is null || !IncomingFilesPaths.Any())
                 return;
-
-            LoadItemsIntoPlaylistAsync().Await();
             //foreach (var path in paths)
             //{
             //    var track = _playlistService.GetAudioFileByPath(path);
@@ -324,22 +324,20 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             //}
         }
 
-        private void OnMovedItemChanged()
+        private void AddItemsToPlaylist()
         {
-            PlaylistItems.Move(PlaylistItems.IndexOf(MovedItem), PlaylistItems.IndexOf(TargetItem));
-        }
-
-        private async Task LoadItemsIntoPlaylistAsync()
-        {
-            if (IncomingFilesPaths is null || !IncomingFilesPaths.Any())
-                return;
-
             foreach (var path in IncomingFilesPaths)
             {
                 var track = _playlistService.GetAudioFileByPath(path);
                 PlaylistItems.Add(new PlaylistItemViewModel(track));
             }
         }
+
+        private void OnMovedItemChanged()
+        {
+            PlaylistItems.Move(PlaylistItems.IndexOf(MovedItem), PlaylistItems.IndexOf(TargetItem));
+        }
+        
         #endregion
 
         /// <summary>
