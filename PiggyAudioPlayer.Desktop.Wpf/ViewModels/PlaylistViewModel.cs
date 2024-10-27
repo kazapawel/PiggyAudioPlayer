@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands;
+using PiggyAudioPlayer.Desktop.Wpf.Extensions;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -81,7 +82,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             set
             {
                 _incomingFilesPaths = value;
-                LoadItemsIntoPlaystlist(value);
+                LoadItemsIntoPlaystlist();
             }
         }
 
@@ -310,16 +311,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedAudioPath = _loadedItem.Path;
         }
 
-        private void LoadItemsIntoPlaystlist(IEnumerable<string> paths)
+        private async void LoadItemsIntoPlaystlist()
         {
-            if (paths is null || !paths.Any())
+            if (IncomingFilesPaths is null || !IncomingFilesPaths.Any())
                 return;
 
-            foreach (var path in paths)
-            {
-                var track = _playlistService.GetAudioFileByPath(path);
-                PlaylistItems.Add(new PlaylistItemViewModel(track));
-            }
+            LoadItemsIntoPlaylistAsync().Await();
+            //foreach (var path in paths)
+            //{
+            //    var track = _playlistService.GetAudioFileByPath(path);
+            //    PlaylistItems.Add(new PlaylistItemViewModel(track));
+            //}
         }
 
         private void OnMovedItemChanged()
@@ -327,6 +329,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems.Move(PlaylistItems.IndexOf(MovedItem), PlaylistItems.IndexOf(TargetItem));
         }
 
+        private async Task LoadItemsIntoPlaylistAsync()
+        {
+            if (IncomingFilesPaths is null || !IncomingFilesPaths.Any())
+                return;
+
+            foreach (var path in IncomingFilesPaths)
+            {
+                var track = _playlistService.GetAudioFileByPath(path);
+                PlaylistItems.Add(new PlaylistItemViewModel(track));
+            }
+        }
         #endregion
 
         /// <summary>

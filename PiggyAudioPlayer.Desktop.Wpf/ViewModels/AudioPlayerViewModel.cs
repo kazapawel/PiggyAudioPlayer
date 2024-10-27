@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
+using PiggyAudioPlayer.Desktop.Wpf.Extensions;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Windows.Input;
 
@@ -166,17 +167,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedTrackChanged -= OnLoadedTrackChanged;
 
             base.Dispose();
-        }
-    }
-
-    public static class TaskExtensions
-    {
-        /// <summary>
-        ///     This is used instead of async void.
-        /// </summary>
-        public async static void Await(this Task task)
-        {
-            await task;
         }
     }
 }

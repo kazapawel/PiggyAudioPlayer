@@ -29,5 +29,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         {
             return _audioFileRepository.GetAudioFileByPath(path);
         }
+
+       
     }
 }
