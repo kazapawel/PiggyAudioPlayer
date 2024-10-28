@@ -209,7 +209,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
 
-            IncomingFiles = GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop));
+            AddFiles(GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)));
 
             IncomingFilesChangedCommand?.Execute(null);
         }
