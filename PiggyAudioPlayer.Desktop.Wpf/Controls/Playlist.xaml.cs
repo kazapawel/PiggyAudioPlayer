@@ -20,12 +20,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             set { SetValue(UserControlLoadedCommandProperty, value); }
         }
         public static readonly DependencyProperty UserControlLoadedCommandProperty =
-            DependencyProperty.Register(
-                "UserControlLoadedCommand",
-                typeof(ICommand),
-                typeof(Playlist),
-                new PropertyMetadata(null)
-            );
+            DependencyProperty.Register("UserControlLoadedCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
 
         public ICommand ClosingCommand
         {
@@ -33,12 +28,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             set { SetValue(ClosingCommandProperty, value); }
         }
         public static readonly DependencyProperty ClosingCommandProperty =
-            DependencyProperty.Register(
-                "ClosingCommand", 
-                typeof(ICommand), 
-                typeof(Playlist), 
-                new PropertyMetadata(null)
-            );
+            DependencyProperty.Register("ClosingCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
 
         public ICommand ClearPlaylistCommand
         {
@@ -46,12 +36,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             set { SetValue(ClearPlaylistCommandProperty, value); }
         }
         public static readonly DependencyProperty ClearPlaylistCommandProperty =
-            DependencyProperty.Register(
-                "ClearPlaylistCommand",
-                typeof(ICommand),
-                typeof(Playlist),
-                new PropertyMetadata(null)
-            );
+            DependencyProperty.Register("ClearPlaylistCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
 
         public ICommand IncomingFilesChangedCommand
         {
@@ -232,7 +217,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         /// <summary>
         /// 
         /// </summary>
-        public void OnWindowKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        public void OnWindowKeyDown(object sender, KeyEventArgs e)
         {
             switch (e.Key)
             {
@@ -279,7 +264,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
                 return;
 
             TargetItem = element.DataContext; // item to drop on (sender)
-            MovedItem = e.Data.GetData(DataFormats.Serializable); // item moved
+            MovedItem = e.Data.GetData(DataFormats.Serializable); // item that was draged and moved
         }
 
         private void OnListBoxItemDragOver(object sender, DragEventArgs e)

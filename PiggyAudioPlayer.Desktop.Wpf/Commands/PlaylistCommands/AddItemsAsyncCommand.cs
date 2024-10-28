@@ -2,7 +2,6 @@
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 using System.Collections.ObjectModel;
-using TagLib.Mpeg;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
