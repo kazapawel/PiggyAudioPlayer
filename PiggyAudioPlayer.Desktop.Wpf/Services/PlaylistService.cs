@@ -35,6 +35,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             return await _audioFileRepository.GetAudioFileByPathAsync(path);
         }
 
-
-    }
+        public async Task<List<AudioFileMetadata>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
+        {
+            return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
+        }
+    } 
 }

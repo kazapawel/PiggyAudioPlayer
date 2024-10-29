@@ -4,6 +4,6 @@
     {
         AudioFileMetadata GetAudioFileByPath(string path);
         Task<AudioFileMetadata> GetAudioFileByPathAsync(string path);
-        IEnumerable<AudioFileMetadata> GetAudioFilesByPathsAsync(string path);
+        IEnumerable<AudioFileMetadata> GetAudioFilesByPathsAsync(IEnumerable<string> paths);
     }
 }

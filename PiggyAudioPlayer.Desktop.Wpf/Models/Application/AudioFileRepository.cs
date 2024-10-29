@@ -15,7 +15,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
             return TagLibService.CreateAudioFileAsync(path);
         }
 
-        public IEnumerable<AudioFileMetadata> GetAudioFilesByPathsAsync(string path)
+        public IEnumerable<AudioFileMetadata> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
         {
             throw new NotImplementedException();
         }
