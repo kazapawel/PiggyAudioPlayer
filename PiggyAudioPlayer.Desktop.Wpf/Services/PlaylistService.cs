@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+using System.Linq.Expressions;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -37,7 +38,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public async Task<List<AudioFileMetadata>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
         {
-            return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
+            throw new NotImplementedException();
+            //return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
         }
     } 
 }
