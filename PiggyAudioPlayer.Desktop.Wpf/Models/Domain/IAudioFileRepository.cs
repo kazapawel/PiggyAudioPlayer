@@ -3,7 +3,7 @@
     public interface IAudioFileRepository
     {
         AudioFileMetadata GetAudioFileByPath(string path);
-        AudioFileMetadata GetAudioFileByPathAsync(string path);
+        Task<AudioFileMetadata> GetAudioFileByPathAsync(string path);
         IEnumerable<AudioFileMetadata> GetAudioFilesByPathsAsync(string path);
     }
 }
