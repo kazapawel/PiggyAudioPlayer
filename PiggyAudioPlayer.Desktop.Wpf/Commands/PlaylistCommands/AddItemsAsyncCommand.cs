@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
+using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
@@ -23,23 +24,35 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
                 return;
 
-            var newPlaylist  = await AddItems(_playlistViewModel.IncomingFilesPaths);
+            //var audioFiles  = await GetAudioFiles(_playlistViewModel.IncomingFilesPaths);
+            var audioFiles  = await GetAudioFiles();
             
-            foreach (var item in newPlaylist)
-                _playlistViewModel.PlaylistItems.Add(item);
+            foreach (var item in audioFiles)
+                _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
 
             _playlistViewModel.NotifyPropertyChanged(nameof(_playlistViewModel.PlaylistItems));
         }
 
-        private async Task<List<PlaylistItemViewModel>> AddItems(IEnumerable<string> paths)
+        //private async Task<IEnumerable<AudioFileMetadata>> GetAudioFiles(IEnumerable<string> paths)
+        //{
+        //    var tracksCollection = new List<AudioFileMetadata>();
+
+        //    foreach (var path in paths)
+        //    {
+        //        var item = await Task.Run(() => _playlistService.GetAudioFileByPath(path));
+        //        tracksCollection.Add(item);
+        //    }
+
+        //    return tracksCollection;
+        //}
+
+        private async Task<IEnumerable<AudioFileMetadata>> GetAudioFiles()
         {
-            var tracksCollection = new List<PlaylistItemViewModel>();
-            
-            foreach (var path in paths)
+            var tracksCollection = new List<AudioFileMetadata>();
+
+            foreach (var path in _playlistViewModel.IncomingFilesPaths)
             {
-                var track = await Task.Run(() => _playlistService.GetAudioFileByPath(path));
-                var item = new PlaylistItemViewModel(track);
-                
+                var item = await Task.Run(() => _playlistService.GetAudioFileByPath(path));
                 tracksCollection.Add(item);
             }
 
