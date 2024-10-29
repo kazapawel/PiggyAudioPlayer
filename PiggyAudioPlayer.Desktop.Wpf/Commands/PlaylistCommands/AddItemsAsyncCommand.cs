@@ -28,23 +28,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             
             foreach (var item in audioFiles)
                 _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
-
-            _playlistViewModel.NotifyPropertyChanged(nameof(_playlistViewModel.PlaylistItems));
         }
 
-        //private async Task<IEnumerable<AudioFileMetadata>> GetAudioFiles()
-        //{
-        //    var tracksCollection = new List<AudioFileMetadata>();
-
-        //    foreach (var path in _playlistViewModel.IncomingFilesPaths)
-        //    {
-        //        var item = await Task.Run(() => _playlistService.GetAudioFileByPath(path));
-        //        tracksCollection.Add(item);
-        //    }
-
-        //    return tracksCollection;
-        //}
-
+        /// <summary>
+        ///     Gets audio files metadata async.
+        /// </summary>
         private async Task<IEnumerable<AudioFileMetadata>> GetAudioFiles()
         {
             var tracksCollection = new List<AudioFileMetadata>();

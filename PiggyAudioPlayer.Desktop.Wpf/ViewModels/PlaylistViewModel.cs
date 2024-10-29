@@ -1,5 +1,4 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands;
-using PiggyAudioPlayer.Desktop.Wpf.Extensions;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -45,7 +44,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private PlaylistItemViewModel _doubleClickedItem;
         private PlaylistItemViewModel _movedItem;
-        private IEnumerable<string> _incomingFilesPaths;
 
         #endregion
         #region Properties
@@ -76,15 +74,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             }
         }
 
-        public IEnumerable<string> IncomingFilesPaths
-        {
-            get => _incomingFilesPaths;
-            set
-            {
-                _incomingFilesPaths = value;
-                //LoadItemsIntoPlaystlist();
-            }
-        }
+        public IEnumerable<string> IncomingFilesPaths { get; set; }
 
         public PlaylistItemViewModel TargetItem { get; set; }
 
@@ -127,7 +117,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _eventService = eventService;
             _audioProvider = audioProvider;
             _random = new Random();
-            _incomingFilesPaths = [];
 
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
@@ -313,26 +302,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioProvider.LoadedAudioPath = _loadedItem.Path;
         }
 
-        private void LoadItemsIntoPlaystlist()
-        {
-            if (IncomingFilesPaths is null || !IncomingFilesPaths.Any())
-                return;
-        //    foreach (var path in paths)
-        //    {
-        //        var track = _playlistService.GetAudioFileByPath(path);
-        //        PlaylistItems.Add(new PlaylistItemViewModel(track));
-        //    }
-        }
-
-        private void AddItemsToPlaylist()
-        {
-            foreach (var path in IncomingFilesPaths)
-            {
-                var track = _playlistService.GetAudioFileByPath(path);
-                PlaylistItems.Add(new PlaylistItemViewModel(track));
-            }
-        }
-
+        /// <summary>
+        ///     Replace TargetItem with MovedItem. TargetItem goes to the old MovedItem position.
+        /// </summary>
         private void OnMovedItemChanged()
         {
             PlaylistItems.Move(PlaylistItems.IndexOf(MovedItem), PlaylistItems.IndexOf(TargetItem));

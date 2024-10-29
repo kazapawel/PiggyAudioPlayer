@@ -5,6 +5,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
 {
     public class TagLibService
     {
+        public static async Task<AudioFileMetadata> CreateAudioFileAsync(string path)
+        {
+            return await Task.Run(() => CreateAudioFile(path));
+        }
+
         // quick and dirty...
         public static AudioFileMetadata CreateAudioFile(string path)
         {
@@ -48,10 +53,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
             );
 
             return audioFile;
-        }
-        public static async Task<AudioFileMetadata> CreateAudioFileAsync(string path)
-        {
-            return await Task.Run(() => CreateAudioFile(path));
         }
     }
 }

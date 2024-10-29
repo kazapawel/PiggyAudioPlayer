@@ -1,6 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
-using System.Configuration;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
@@ -9,16 +8,16 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioProviderStore _audioProviderStore;
         private readonly PlaylistService _playlistService;
-        private AudioFileMetadata model;
+        private AudioFileMetadata _model;
 
-        public string Title => model?.Title;
-        public string Artist => model?.Artist ?? string.Empty;
-        public string Album => model?.Album ?? string.Empty;
-        public string Description => model?.Description ?? string.Empty;
-        public string AudioChannels => model?.AudioChannels.ToString() ?? string.Empty;
-        public string AudioChannelsDescription => model is not null ? model?.AudioChannels > 1 ? "stereo" : "mono" : string.Empty;
-        public string AudioSampleRate => model?.AudioSampleRate.ToString() ?? string.Empty; // Hz
-        public string BitsPerSample => model?.BitsPerSample.ToString() ?? string.Empty;
+        public string Title => _model?.Title;
+        public string Artist => _model?.Artist ?? string.Empty;
+        public string Album => _model?.Album ?? string.Empty;
+        public string Description => _model?.Description ?? string.Empty;
+        public string AudioChannels => _model?.AudioChannels.ToString() ?? string.Empty;
+        public string AudioChannelsDescription => _model is not null ? _model?.AudioChannels > 1 ? "stereo" : "mono" : string.Empty;
+        public string AudioSampleRate => _model?.AudioSampleRate.ToString() ?? string.Empty; // Hz
+        public string BitsPerSample => _model?.BitsPerSample.ToString() ?? string.Empty;
         //public string FileProperties => $"{model.Description} | {(model.AudioChannels > 1 ? "stereo" : "mono")} | {model.AudioSampleRate} Hz | {model.BitsPerSample}";
 
         public AudioFileViewModel(
@@ -38,13 +37,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackStartedPreview()
         {
-            model = _playlistService.GetAudioFileByPath(_audioProviderStore.LoadedAudioPath);
+            _model = _playlistService.GetAudioFileByPath(_audioProviderStore.LoadedAudioPath); // maybe async
             NotifyPropertyChanged(null);
         }
 
         private void OnAudioPlaybackStopped()
         {
-            model = null;
+            _model = null;
             NotifyPropertyChanged(null);
         }
 

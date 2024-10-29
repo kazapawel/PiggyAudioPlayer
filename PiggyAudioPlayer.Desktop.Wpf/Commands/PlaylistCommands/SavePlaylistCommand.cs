@@ -23,7 +23,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         public override void Execute(object parameter)
         {
             var playlist = CreatePlaylist(_playlistViewModel.PlaylistItems);
-            _playlistService.SavePlaylist("C:/first piggy playlist.txt", playlist);
+            _playlistService.SavePlaylist("C:/first piggy playlist.txt", playlist); // get path from settings
         }
 
         private Playlist CreatePlaylist(ObservableCollection<PlaylistItemViewModel> playlistItems)
