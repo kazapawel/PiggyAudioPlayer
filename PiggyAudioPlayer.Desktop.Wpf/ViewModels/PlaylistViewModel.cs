@@ -317,11 +317,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         {
             if (IncomingFilesPaths is null || !IncomingFilesPaths.Any())
                 return;
-            //foreach (var path in paths)
-            //{
-            //    var track = _playlistService.GetAudioFileByPath(path);
-            //    PlaylistItems.Add(new PlaylistItemViewModel(track));
-            //}
+        //    foreach (var path in paths)
+        //    {
+        //        var track = _playlistService.GetAudioFileByPath(path);
+        //        PlaylistItems.Add(new PlaylistItemViewModel(track));
+        //    }
         }
 
         private void AddItemsToPlaylist()

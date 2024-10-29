@@ -63,7 +63,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
         public IEnumerable<string> IncomingFiles
         {
             get { return (IEnumerable<string>)GetValue(IncomingFilesProperty); }
-            set { SetValue(IncomingFilesProperty, value); }
+            set 
+            { 
+                SetValue(IncomingFilesProperty, value);
+                IncomingFilesChangedCommand?.Execute(null);
+            }
         }
         public static readonly DependencyProperty IncomingFilesProperty =
             DependencyProperty.Register(
@@ -209,9 +213,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Controls
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
 
-            AddFiles(GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)));
-
-            IncomingFilesChangedCommand?.Execute(null);
+            //AddFiles(GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)));
+            IncomingFiles = GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop));
         }
 
         /// <summary>

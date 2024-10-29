@@ -9,5 +9,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
             // TO DO: if something is null replace data with other data lol
             return TagLibService.CreateAudioFile(path);
         }
+
+        public AudioFileMetadata GetAudioFileByPathAsync(string path)
+        {
+            throw new NotImplementedException();
+        }
+
+        public IEnumerable<AudioFileMetadata> GetAudioFilesByPathsAsync(string path)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

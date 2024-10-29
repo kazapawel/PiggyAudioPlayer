@@ -1,7 +1,6 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using System.Collections.ObjectModel;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
@@ -24,25 +23,23 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
                 return;
 
-            _playlistViewModel.PlaylistItems = await Task.Run(() => AddItems());
+            var newPlaylist  = await AddItems(_playlistViewModel.IncomingFilesPaths);
+            
+            foreach (var item in newPlaylist)
+                _playlistViewModel.PlaylistItems.Add(item);
+
             _playlistViewModel.NotifyPropertyChanged(nameof(_playlistViewModel.PlaylistItems));
         }
 
-        private ObservableCollection<PlaylistItemViewModel> AddItems()
+        private async Task<List<PlaylistItemViewModel>> AddItems(IEnumerable<string> paths)
         {
-            var tracksCollection = new ObservableCollection<PlaylistItemViewModel>();
-
-            //Adds present items to new collection
-            foreach (var item in _playlistViewModel.PlaylistItems)
+            var tracksCollection = new List<PlaylistItemViewModel>();
+            
+            foreach (var path in paths)
             {
-                tracksCollection.Add(item);
-            }
-
-            // creates and adds new items
-            foreach (var path in _playlistViewModel.IncomingFilesPaths)
-            {
-                var track = _playlistService.GetAudioFileByPath(path);
+                var track = await Task.Run(() => _playlistService.GetAudioFileByPath(path));
                 var item = new PlaylistItemViewModel(track);
+                
                 tracksCollection.Add(item);
             }
 
