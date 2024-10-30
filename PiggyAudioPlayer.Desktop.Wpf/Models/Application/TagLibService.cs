@@ -10,6 +10,19 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
             return await Task.Run(() => CreateAudioFile(path));
         }
 
+        public static async Task<List<AudioFileMetadata>> CreateAudioFilesAsync(string[] paths)
+        {
+            var result = new List<AudioFileMetadata>();
+            
+            foreach(var path in paths)
+            {
+                var item = await CreateAudioFileAsync(path);
+                await Task.Run(() => result.Add(item));
+            }
+
+            return result;
+        }
+
         // quick and dirty...
         public static AudioFileMetadata CreateAudioFile(string path)
         {
@@ -33,7 +46,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
                 isCorrupted = true;
             }
 
-            // TO DO: throw IsCorruptedException with error message and then add them to viewmodel
+            // TO DO: throw IsCorruptedException with error message
             // TO DO: not like this...
             var audioFile = new AudioFileMetadata(
                 //id: id,
@@ -53,19 +66,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
             );
 
             return audioFile;
-        }
-
-        public static async Task<List<AudioFileMetadata>> CreateAudioFilesAsync(string[] paths)
-        {
-            var result = new List<AudioFileMetadata>();
-            
-            foreach(var path in paths)
-            {
-                var item = await CreateAudioFileAsync(path);
-                await Task.Run(() => result.Add(item));
-            }
-
-            return result;
         }
     }
 }
