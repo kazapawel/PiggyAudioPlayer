@@ -24,7 +24,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
                 return;
 
-            var audioFiles  = await GetAudioFiles();
+            //var audioFiles  = await GetAudioFiles();
+            var audioFiles = await GetAudioFiles2();
             
             foreach (var item in audioFiles)
                 _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
@@ -43,6 +44,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
                 tracksCollection.Add(item);
             }
 
+            return tracksCollection;
+        }
+
+        /// <summary>
+        ///     Gets audio files metadata async.
+        /// </summary>
+        private async Task<IEnumerable<AudioFileMetadata>> GetAudioFiles2()
+        {
+            var tracksCollection = await _playlistService.GetAudioFilesByPathsAsync(_playlistViewModel.IncomingFilesPaths);
             return tracksCollection;
         }
     }

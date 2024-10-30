@@ -10,14 +10,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
             return TagLibService.CreateAudioFile(path);
         }
 
-        public Task<AudioFileMetadata> GetAudioFileByPathAsync(string path)
+        public async Task<AudioFileMetadata> GetAudioFileByPathAsync(string path)
         {
-            return TagLibService.CreateAudioFileAsync(path);
+            return await TagLibService.CreateAudioFileAsync(path);
         }
 
-        public IEnumerable<AudioFileMetadata> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
+        public async Task<List<AudioFileMetadata>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
         {
-            throw new NotImplementedException();
+            return await TagLibService.CreateAudioFilesAsync(paths.ToArray());
         }
     }
 }

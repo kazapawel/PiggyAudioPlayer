@@ -38,8 +38,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public async Task<List<AudioFileMetadata>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
         {
-            throw new NotImplementedException();
-            //return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
+            return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
         }
     } 
 }

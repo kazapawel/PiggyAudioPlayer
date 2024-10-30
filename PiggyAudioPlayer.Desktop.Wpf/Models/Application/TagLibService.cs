@@ -54,5 +54,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
 
             return audioFile;
         }
+
+        public static async Task<List<AudioFileMetadata>> CreateAudioFilesAsync(string[] paths)
+        {
+            var result = new List<AudioFileMetadata>();
+            
+            foreach(var path in paths)
+            {
+                var item = await CreateAudioFileAsync(path);
+                await Task.Run(() => result.Add(item));
+            }
+
+            return result;
+        }
     }
 }
