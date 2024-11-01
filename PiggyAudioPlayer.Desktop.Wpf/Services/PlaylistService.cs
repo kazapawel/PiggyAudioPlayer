@@ -1,5 +1,4 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
-using System.Linq.Expressions;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
@@ -10,11 +9,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
 
         public PlaylistService(
             IPlaylistRepository playlistRepository,
-            IAudioFileRepository audioFileRepository)
+            IAudioFileRepository audioFileRepository
+        )
         {
             _playlistRepository = playlistRepository;
             _audioFileRepository = audioFileRepository;
         }
+
+        #region Playlist
 
         public Playlist GetPlaylistByPath(string path)
         {
@@ -26,19 +28,33 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _playlistRepository.SavePlaylist(path, playlist);
         }
 
+        #endregion
+        #region AudioFileMetadata
+
+        /// <summary>
+        ///     Gets audio file's metadata.
+        /// </summary>
         public AudioFileMetadata GetAudioFileByPath(string path)
         {
             return _audioFileRepository.GetAudioFileByPath(path);
         }
 
+        /// <summary>
+        ///     Gets single audiofile's metadata asynchronously.
+        /// </summary>
         public async Task<AudioFileMetadata> GetAudioFileByPathAsync(string path)
         {
             return await _audioFileRepository.GetAudioFileByPathAsync(path);
         }
 
+        /// <summary>
+        ///     Gets audiofiles metadata asynchronously.
+        /// </summary>
         public async Task<List<AudioFileMetadata>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
         {
             return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
         }
-    } 
+
+        #endregion
+    }
 }

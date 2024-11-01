@@ -303,7 +303,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         }
 
         /// <summary>
-        ///     Replace TargetItem with MovedItem. TargetItem goes to the old MovedItem position.
+        ///     Moves MovedItem into TargetItem position
         /// </summary>
         private void OnMovedItemChanged()
         {

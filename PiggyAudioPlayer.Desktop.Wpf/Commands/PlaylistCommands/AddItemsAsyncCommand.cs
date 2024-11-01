@@ -1,5 +1,4 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
-using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
@@ -24,19 +23,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
                 return;
 
-            var audioFiles  = await GetAudioFiles();
-            
+            var audioFiles  = await _playlistService.GetAudioFilesByPathsAsync(_playlistViewModel.IncomingFilesPaths);
+
             foreach (var item in audioFiles)
                 _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
-        }
-
-        /// <summary>
-        ///     Gets audio files metadata async.
-        /// </summary>
-        private async Task<IEnumerable<AudioFileMetadata>> GetAudioFiles()
-        {
-            var tracksCollection = await _playlistService.GetAudioFilesByPathsAsync(_playlistViewModel.IncomingFilesPaths);
-            return tracksCollection;
         }
     }
 }
