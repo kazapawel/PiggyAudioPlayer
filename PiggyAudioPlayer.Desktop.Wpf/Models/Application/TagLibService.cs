@@ -13,8 +13,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
         public static async Task<List<AudioFileMetadata>> CreateAudioFilesAsync(string[] paths)
         {
             var result = new List<AudioFileMetadata>();
-            
-            foreach(var path in paths)
+
+            foreach (var path in paths)
             {
                 var item = await CreateAudioFileAsync(path);
                 await Task.Run(() => result.Add(item));
@@ -37,6 +37,25 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
             try
             {
                 tags = File.Create(path);
+
+                var audioFile = new AudioFileMetadata(
+                    //id: id,
+                    path: path,
+                    fileName: fileName,
+                    title: tags?.Tag.Title ?? fileName,
+                    artist: tags?.Tag.Performers.Length > 0 ? tags?.Tag.Performers[0] : null,
+                    album: tags?.Tag.Album,
+                    duration: tags != null ? tags.Properties.Duration : TimeSpan.Zero,
+                    description: tags?.Properties.Description,
+                    audioChannels: tags != null ? tags.Properties.AudioChannels : 0,
+                    audioSampleRate: tags != null ? tags.Properties.AudioSampleRate : 0,
+                    bitsPerSample: tags != null ? tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample : 0,
+                    isCorrupted: isCorrupted,
+                    errorMessage: errorMessage,
+                    exceptionName: exceptionName
+                );
+
+                return audioFile;
             }
             catch (Exception e)
             {
@@ -48,22 +67,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
 
             // TO DO: throw IsCorruptedException with error message
             // TO DO: not like this...
-            var audioFile = new AudioFileMetadata(
-                //id: id,
-                path: path,
-                fileName: fileName,
-                isCorrupted: isCorrupted,
-                title: tags?.Tag.Title ?? fileName,
-                artist: tags?.Tag.Performers.Length > 0 ? tags?.Tag.Performers[0] : null,
-                album: tags?.Tag.Album,
-                duration: tags != null ? tags.Properties.Duration : TimeSpan.Zero,
-                description: tags?.Properties.Description,
-                audioChannels: tags != null ? tags.Properties.AudioChannels : 0,
-                audioSampleRate: tags != null ? tags.Properties.AudioSampleRate : 0,
-                bitsPerSample: tags != null ? tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample : 0,
-                errorMessage: errorMessage,
-                exceptionName: exceptionName
-            );
+
 
             return audioFile;
         }
