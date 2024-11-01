@@ -5,34 +5,33 @@ using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
-    public class LoadPlaylistCommand : CommandBase
+    public class LoadPlaylistAsyncCommand : CommandBaseAsync
     {
-        private readonly PlaylistViewModel _viewModel;
+        private readonly PlaylistViewModel _playlistViewModel;
         private readonly PlaylistService _playlistService;
 
-        public LoadPlaylistCommand(
+        public LoadPlaylistAsyncCommand(
             PlaylistViewModel viewModel, 
             PlaylistService playlistService
         )
         {
-            _viewModel = viewModel;
+            _playlistViewModel = viewModel;
             _playlistService = playlistService;
         }
 
         /// <summary>
         ///     It will be async method.
         /// </summary>
-        public override void Execute(object parameter)
+        protected override async Task ExecuteAsync(object parameter)
         {
             try
             {
                 var playlist = _playlistService.GetPlaylistByPath("C:/first piggy playlist.txt"); // path from settings and default path
+                
+                var audioFiles = await _playlistService.GetAudioFilesByPathsAsync(playlist.Items);
 
-                foreach (var item in playlist.Items) // parameter or settings
-                {
-                    var audioFileItem = TagLibService.CreateAudioFile(item);
-                    _viewModel.PlaylistItems.Add(new PlaylistItemViewModel(audioFileItem));
-                }
+                foreach (var item in audioFiles)
+                    _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
             }
             catch (Exception e)
             {

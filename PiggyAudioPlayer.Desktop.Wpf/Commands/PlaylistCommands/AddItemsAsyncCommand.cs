@@ -20,6 +20,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
         protected override async Task ExecuteAsync(object parameter)
         {
+            // TO DO: try catch
             if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
                 return;
 

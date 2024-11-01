@@ -121,7 +121,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
-            LoadPlaylistCommand = new LoadPlaylistCommand(this, _playlistService);
+            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistService);
             SavePlaylistCommand = new SavePlaylistCommand(this, _playlistService);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
