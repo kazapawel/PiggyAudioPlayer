@@ -1,6 +1,6 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
+namespace PiggyAudioPlayer.Desktop.Wpf.Model.Infrastructure
 {
     public class AudioFileRepository : IAudioFileRepository
     {

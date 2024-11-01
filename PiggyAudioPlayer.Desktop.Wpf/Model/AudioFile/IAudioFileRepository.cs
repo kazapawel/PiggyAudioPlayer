@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Desktop.Wpf.Models.Domain
+﻿namespace PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile
 {
     public interface IAudioFileRepository
     {

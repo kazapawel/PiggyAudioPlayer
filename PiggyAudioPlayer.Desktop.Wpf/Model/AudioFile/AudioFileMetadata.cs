@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Desktop.Wpf.Models.Domain
+﻿namespace PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile
 {
     public class AudioFileMetadata
     {
@@ -88,6 +88,23 @@
             AudioChannels = audioChannels;
             AudioSampleRate = audioSampleRate;
             BitsPerSample = bitsPerSample;
+            ErrorMessage = errorMessage;
+            ExceptionName = exceptionName;
+        }
+
+        public AudioFileMetadata(
+            string path,
+            string fileName,
+            string title,
+            bool isCorrupted,
+            string errorMessage,
+            string exceptionName
+        )
+        {
+            Path = path;
+            FileName = fileName;
+            Title = title;
+            IsCorrupted = isCorrupted;
             ErrorMessage = errorMessage;
             ExceptionName = exceptionName;
         }

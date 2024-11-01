@@ -1,5 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
-using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+using PiggyAudioPlayer.Desktop.Wpf.Model.Playlist;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 using System.Collections.ObjectModel;
@@ -34,7 +34,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             {
                 Path = "",
                 Name = "my playlist",
-                Items = paths,
+                Items = paths.ToArray(),
             };
 
             return playlist;

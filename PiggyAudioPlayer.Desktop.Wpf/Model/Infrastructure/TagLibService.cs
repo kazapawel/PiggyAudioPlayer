@@ -1,7 +1,7 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile;
 using TagLib;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
+namespace PiggyAudioPlayer.Desktop.Wpf.Model.Infrastructure
 {
     public class TagLibService
     {
@@ -59,17 +59,18 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Models.Application
             }
             catch (Exception e)
             {
-                // info about file corruption
-                errorMessage = e.Message;
-                exceptionName = e.GetType().FullName;
-                isCorrupted = true;
+                var audioFile = new AudioFileMetadata(
+                    path: path,
+                    fileName: fileName,
+                    title: fileName,
+                    isCorrupted: true,
+                    errorMessage:e.Message,
+                    exceptionName: e.GetType().FullName
+                );
+
+                return audioFile;
             }
-
             // TO DO: throw IsCorruptedException with error message
-            // TO DO: not like this...
-
-
-            return audioFile;
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Domain;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile;
+using PiggyAudioPlayer.Desktop.Wpf.Model.Playlist;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
