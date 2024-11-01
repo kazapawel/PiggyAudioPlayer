@@ -1,5 +1,4 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
-using PiggyAudioPlayer.Desktop.Wpf.Models.Application;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 

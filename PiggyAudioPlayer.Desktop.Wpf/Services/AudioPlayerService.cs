@@ -62,8 +62,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             AudioPlaybackStartedPreview?.Invoke();
 
             _audioPlayerState = AudioPlayerState.Playing;
-            //await Task.Run(() => _audioEngine.PlayAudio(path, (float)(_volume / 100)));
-            await  _audioEngine.PlayAudioAsync(path, (float)(_volume / 100));
+            await _audioEngine.PlayAudioAsync(path, (float)(_volume / 100));
             _cachedLength = _audioEngine.AudioLength; // caching
 
             AudioPlaybackStarted?.Invoke();
@@ -127,7 +126,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         }
 
         /// <summary>
-        /// 
+        ///     Sets audio's volume from 'percentage'.
         /// </summary>
         public void SetAudioVolume(double volume)
         {
@@ -135,6 +134,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
             _audioEngine.Volume = (float)(_volume / 100);
         }
 
+        /// <summary>
+        ///     Changes state and invokes AudioPlaybackEnded event.
+        /// </summary>
         private void OnAudioEnded(object? sender, EventArgs eventArgs)
         {
             _audioPlayerState = AudioPlayerState.Stopped;

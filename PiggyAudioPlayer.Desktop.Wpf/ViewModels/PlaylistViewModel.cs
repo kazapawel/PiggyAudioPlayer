@@ -128,8 +128,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _playlistService);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
-            _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
+            _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStoppedPreview;
 
             _eventService.RequestFirstTrackEvent += OnRequestFirstTrackEvent;
             _eventService.RequestNextTrackEvent += OnRequestNextTrackEvent;
@@ -151,22 +150,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _loadedItem.IsPlaying = true;
         }
 
-        private void OnAudioPlaybackStopped()
+        private void OnAudioPlaybackStoppedPreview()
         {
             if (_loadedItem is null)
                 return;
 
             _loadedItem.IsPlaying = false;
-        }
-
-        private void OnAudioPlaybackEnded()
-        {
-            if (_loadedItem is null)
-                return;
-
-            // not used right now
-
-            //LoadedItem.IsPlaying = false;
         }
 
         private void OnRequestFirstTrackEvent()
@@ -264,15 +253,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _debounceTimer.Stop();
             _callFlag = true;
             _debounceTimer.Start();
-
-
-            // old code for testing:
-            //if (PlaylistItems is null || !PlaylistItems.Any())
-            //    return;
-
-            //LoadedItem = PlaylistItems[_random.Next(PlaylistItems.Count)];
-
-            //_audioProvider.LoadedAudioPath = LoadedItem.Path;
         }
 
         #endregion
@@ -333,9 +313,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public override void Dispose()
         {
             _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStartedPreview;
-            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackStoppedPreview -= OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
+            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStoppedPreview;
+            _audioPlayerService.AudioPlaybackStoppedPreview -= OnAudioPlaybackStoppedPreview;
 
             _eventService.RequestFirstTrackEvent -= OnRequestFirstTrackEvent;
             _eventService.RequestNextTrackEvent -= OnRequestNextTrackEvent;

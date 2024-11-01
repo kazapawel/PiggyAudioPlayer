@@ -1,5 +1,8 @@
 ﻿namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
+    /// <summary>
+    ///     Service for invoking additional audio playback events.
+    /// </summary>
     public class AudioPlayerExtendedEventService
     {
         public event Action RequestFirstTrackEvent;

@@ -13,7 +13,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private bool isPlaying;
 
         #endregion
-
         #region PUBLIC PROPERTIES
 
         public bool IsCorrupted => model.IsCorrupted;
