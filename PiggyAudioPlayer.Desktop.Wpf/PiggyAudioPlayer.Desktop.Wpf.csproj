@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AudioPlayerEngine\NAudioService.csproj" />
+    <ProjectReference Include="..\TagLibSharpService\TagLibSharpService.csproj" />
   </ItemGroup>
 
 </Project>

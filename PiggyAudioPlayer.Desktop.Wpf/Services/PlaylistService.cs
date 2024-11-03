@@ -35,7 +35,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// <summary>
         ///     Gets audio file's metadata.
         /// </summary>
-        public AudioFileMetadata GetAudioFileByPath(string path)
+        public AudioFileDto GetAudioFileByPath(string path)
         {
             return _audioFileRepository.GetAudioFileByPath(path);
         }
@@ -43,7 +43,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// <summary>
         ///     Gets single audiofile's metadata asynchronously.
         /// </summary>
-        public async Task<AudioFileMetadata> GetAudioFileByPathAsync(string path)
+        public async Task<AudioFileDto> GetAudioFileByPathAsync(string path)
         {
             return await _audioFileRepository.GetAudioFileByPathAsync(path);
         }
@@ -51,7 +51,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// <summary>
         ///     Gets audiofiles metadata asynchronously.
         /// </summary>
-        public async Task<List<AudioFileMetadata>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
+        public async Task<List<AudioFileDto>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
         {
             return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
         }

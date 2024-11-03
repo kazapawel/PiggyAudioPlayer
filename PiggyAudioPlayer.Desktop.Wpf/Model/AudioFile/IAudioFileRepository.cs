@@ -2,8 +2,8 @@
 {
     public interface IAudioFileRepository
     {
-        AudioFileMetadata GetAudioFileByPath(string path);
-        Task<AudioFileMetadata> GetAudioFileByPathAsync(string path);
-        Task<List<AudioFileMetadata>> GetAudioFilesByPathsAsync(IEnumerable<string> paths);
+        AudioFileDto GetAudioFileByPath(string path);
+        Task<AudioFileDto> GetAudioFileByPathAsync(string path);
+        Task<List<AudioFileDto>> GetAudioFilesByPathsAsync(IEnumerable<string> paths);
     }
 }

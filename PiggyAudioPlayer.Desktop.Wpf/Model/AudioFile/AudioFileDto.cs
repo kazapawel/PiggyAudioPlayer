@@ -1,6 +1,6 @@
 ﻿namespace PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile
 {
-    public class AudioFileMetadata
+    public class AudioFileDto
     {
         #region PUBLIC PROPERTIES
 
@@ -59,7 +59,7 @@
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public AudioFileMetadata(
+        public AudioFileDto(
             //int id,
             string path,
             string fileName,
@@ -92,7 +92,7 @@
             ExceptionName = exceptionName;
         }
 
-        public AudioFileMetadata(
+        public AudioFileDto(
             string path,
             string fileName,
             string title,
