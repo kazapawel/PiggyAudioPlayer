@@ -1,5 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile;
-using TagLib;
+;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Model.Infrastructure
 {
@@ -37,6 +37,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Model.Infrastructure
             try
             {
                 tags = File.Create(path);
+
+                // TO DO: if tags is null
 
                 var audioFile = new AudioFileMetadata(
                     //id: id,
