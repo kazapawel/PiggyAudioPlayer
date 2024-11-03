@@ -7,7 +7,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Model.Infrastructure
     {
         public AudioFileDto GetAudioFileByPath(string path)
         {
-            // TO DO: if something is null replace data with other data lol
             var metadata = TagLibSharpAudioFileService.GetAudioFileMetadata(path);
         }
 

@@ -1,4 +1,6 @@
-﻿namespace TagLibSharpService
+﻿using System.Collections;
+
+namespace TagLibSharpService
 {
     public class TagLibSharpAudioFileService
     {
@@ -7,7 +9,7 @@
             return await Task.Run(() => GetAudioFileMetadata(path));
         }
 
-        public static async Task<List<AudioFileMetadata>> GetMultipleAudioFilesMetadataAsync(string[] paths)
+        public static async Task<List<AudioFileMetadata>> GetMultipleAudioFilesMetadataAsync(IEnumerable<string> paths)
         {
             var result = new List<AudioFileMetadata>();
 
