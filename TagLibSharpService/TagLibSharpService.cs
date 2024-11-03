@@ -22,9 +22,6 @@
 
         public static AudioFileMetadata GetAudioFileMetadata(string path)
         {
-            string errorMessage = null;
-            string exceptionName = null;
-            var isCorrupted = false;
             TagLib.File tags = null;
 
             var fileName = System.IO.Path.GetFileName(path);
@@ -33,8 +30,6 @@
             try
             {
                 tags = TagLib.File.Create(path);
-
-                // TO DO: if tags is null
 
                 var audioFile = new AudioFileMetadata(
                     path: path,
@@ -53,6 +48,7 @@
             }
             catch (Exception e)
             {
+                throw;
             }
             // TO DO: throw IsCorruptedException with error message
         }

@@ -13,11 +13,6 @@
         public string FileName { get; }
 
         /// <summary>
-        ///     True if file is corrupted or is not an audio file or is not supported by player.
-        /// </summary>
-        public bool IsCorrupted { get; }
-
-        /// <summary>
         ///     Audio's title. If title is not set gets file's name.
         /// </summary>
         public string Title { get; }
