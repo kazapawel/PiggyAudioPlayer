@@ -1,5 +1,7 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile;
 using PiggyAudioPlayer.Desktop.Wpf.Model.Playlist;
+using System.IO;
+using TagLib;
 using TagLibSharpService;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
@@ -7,15 +9,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
     public class PlaylistService
     {
         private readonly IPlaylistRepository _playlistRepository;
-        private readonly IAudioFileRepository _audioFileRepository;
 
-        public PlaylistService(
-            IPlaylistRepository playlistRepository,
-            IAudioFileRepository audioFileRepository
-        )
+        public PlaylistService(IPlaylistRepository playlistRepository)
         {
             _playlistRepository = playlistRepository;
-            _audioFileRepository = audioFileRepository;
         }
 
         #region Playlist
@@ -38,7 +35,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
         /// </summary>
         public AudioFileDto GetAudioFileByPath(string path)
         {
-            return _audioFileRepository.GetAudioFileByPath(path);
+            var response = TagLibSharpService.AudioFileService.GetAudioFileMetadata(path);
+            return MapToAudioFileDto(response);
         }
 
         /// <summary>
@@ -46,7 +44,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
         /// </summary>
         public async Task<AudioFileDto> GetAudioFileByPathAsync(string path)
         {
-            return await _audioFileRepository.GetAudioFileByPathAsync(path);
+            var response = await TagLibSharpService.AudioFileService.GetAudioFileMetadataAsync(path);
+            return MapToAudioFileDto(response);
         }
 
         /// <summary>
@@ -56,8 +55,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
         {
             var result = new List<AudioFileDto>();
 
-            var metadata = await TagLibSharpService.AudioFileService.GetMultipleAudioFilesMetadataAsync(paths);
-            foreach(var item in metadata)
+            var responses = await TagLibSharpService.AudioFileService.GetMultipleAudioFilesMetadataAsync(paths);
+            foreach (var item in responses)
             {
                 result.Add(MapToAudioFileDto(item));
                 //await Task.Run(() => result.Add(item));
@@ -71,19 +70,24 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
 
         private AudioFileDto MapToAudioFileDto(AudioFileServiceResponse response)
         {
-            //var fileName = Path.GetFileName(path);
-            var result = new AudioFileMetadata(
-            path: response.Metadata.Path,
-            fileName: fileName,
-            title: tags?.Tag.Title ?? fileName,
-            artist: tags?.Tag.Performers.Length > 0 ? tags?.Tag.Performers[0] : null,
-            album: tags?.Tag.Album,
-            duration: tags != null ? tags.Properties.Duration : TimeSpan.Zero,
-                description: tags?.Properties.Description,
-            audioChannels: tags != null ? tags.Properties.AudioChannels : 0,
-            audioSampleRate: tags != null ? tags.Properties.AudioSampleRate : 0,
-                bitsPerSample: tags != null ? tags.Properties.BitsPerSample == 0 ? tags.Properties.AudioBitrate : tags.Properties.BitsPerSample : 0
+            var fileName = response.Ok ? response.AudioFileMetadata.FileName : Path.GetFileName(response.Path);
+            
+            var result = new AudioFileDto(
+                path: response.Path,
+                fileName: fileName,
+                title: response.Ok ? response.AudioFileMetadata.Title : null,
+                artist: response.Ok ? response.AudioFileMetadata.Artist : null,
+                album: response.Ok ? response.AudioFileMetadata.Album : null,
+                duration: response.Ok ? response.AudioFileMetadata.Duration : TimeSpan.Zero,
+                description: response.Ok ? response.AudioFileMetadata.Description : null,
+                audioChannels: response.Ok ? response.AudioFileMetadata.AudioChannels : 0,
+                audioSampleRate: response.Ok ? response.AudioFileMetadata.AudioSampleRate : 0,
+                audioBitrate: response.Ok ? response.AudioFileMetadata.AudioBitrate : 0,
+                bitsPerSample: response.Ok ? response.AudioFileMetadata.BitsPerSample : 0,
+                isCorrupted: !response.Ok
             );
+
+            return result;
         }
 
         #endregion

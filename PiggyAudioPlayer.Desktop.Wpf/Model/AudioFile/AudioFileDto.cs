@@ -47,10 +47,8 @@
         public string Description { get; }
         public int AudioChannels { get; }
         public int AudioSampleRate { get; }
+        public int AudioBitrate { get; }
         public int BitsPerSample { get; }
-
-        public string ErrorMessage { get; }
-        public string ExceptionName { get; }
 
         #endregion
 
@@ -63,7 +61,6 @@
             //int id,
             string path,
             string fileName,
-            bool isCorrupted,
             string title,
             string artist,
             string album,
@@ -71,9 +68,9 @@
             string description,
             int audioChannels,
             int audioSampleRate,
+            int audioBitrate,
             int bitsPerSample,
-            string errorMessage,
-            string exceptionName
+            bool isCorrupted
         )
         {
             //Id = id;
@@ -87,26 +84,8 @@
             Description = description;
             AudioChannels = audioChannels;
             AudioSampleRate = audioSampleRate;
+            AudioBitrate = audioBitrate;
             BitsPerSample = bitsPerSample;
-            ErrorMessage = errorMessage;
-            ExceptionName = exceptionName;
-        }
-
-        public AudioFileDto(
-            string path,
-            string fileName,
-            string title,
-            bool isCorrupted,
-            string errorMessage,
-            string exceptionName
-        )
-        {
-            Path = path;
-            FileName = fileName;
-            Title = title;
-            IsCorrupted = isCorrupted;
-            ErrorMessage = errorMessage;
-            ExceptionName = exceptionName;
         }
 
         #endregion

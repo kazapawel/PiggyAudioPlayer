@@ -17,10 +17,22 @@
         /// </summary>
         public AudioFileMetadata AudioFileMetadata { get; }
 
-        public AudioFileServiceResponse(bool ok, AudioFileMetadata metadata = null)
+        public string ErrorMessage { get; }
+        public string ExceptionName { get; }
+
+        public AudioFileServiceResponse(
+            string path, 
+            bool ok, 
+            AudioFileMetadata metadata = null,
+            string errorMessage = null,
+            string exceptionName = null
+        )
         {
+            Path = path;
             Ok = ok;
             AudioFileMetadata = metadata;
+            ErrorMessage = errorMessage;
+            ExceptionName = exceptionName;
         }
     }
 }
