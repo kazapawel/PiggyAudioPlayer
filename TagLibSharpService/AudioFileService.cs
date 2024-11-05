@@ -25,10 +25,10 @@
             var tags = TagLib.File.Create(path);
 
             if (tags is null)
-                return new AudioFileServiceResponse(false);
+                return new AudioFileServiceResponse(path, false);
 
             var metadata = new AudioFileMetadata(
-                path: path,
+                fileName: tags.Name,
                 title: tags.Tag.Title,
                 artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
                 album: tags.Tag.Album,
@@ -40,7 +40,7 @@
                 bitsPerSample: tags.Properties.BitsPerSample
             );
 
-            return new AudioFileServiceResponse(true, metadata);
+            return new AudioFileServiceResponse(path, true, metadata);
         }
     }
 }

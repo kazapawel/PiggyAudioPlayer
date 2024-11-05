@@ -3,9 +3,9 @@
     public class AudioFileMetadata
     {
         /// <summary>
-        ///     Audio file's path.
+        ///     Audio file's name ex: audiofile.wav
         /// </summary>
-        public string Path { get; }
+        public string FileName { get; }
 
         /// <summary>
         ///     Audio's title. If title is not set gets file's name.
@@ -40,7 +40,7 @@
         ///     Default constructor.
         /// </summary>
         public AudioFileMetadata(
-            string path,
+            string fileName,
             string title,
             string artist,
             string album,
@@ -52,7 +52,7 @@
             int bitsPerSample
         )
         {
-            Path = path;
+            FileName = fileName;
             Title = title;
             Artist = artist;
             Album = album;
