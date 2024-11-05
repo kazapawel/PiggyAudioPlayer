@@ -38,6 +38,7 @@
         public string Description { get; }
         public int AudioChannels { get; }
         public int AudioSampleRate { get; }
+        public int AudioBitrate { get; }
         public int BitsPerSample { get; }
 
         /// <summary>
@@ -53,6 +54,7 @@
             string description,
             int audioChannels,
             int audioSampleRate,
+            int audioBitrate,
             int bitsPerSample
         )
         {
@@ -65,6 +67,7 @@
             Description = description;
             AudioChannels = audioChannels;
             AudioSampleRate = audioSampleRate;
+            AudioBitrate = audioBitrate;
             BitsPerSample = bitsPerSample;
         }
     }

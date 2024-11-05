@@ -1,7 +1,7 @@
 ﻿using AudioPlayerEngine;
 using PiggyAudioPlayer.Desktop.Wpf.Model.Infrastructure;
-using PiggyAudioPlayer.Desktop.Wpf.Services;
-using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
+using PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services;
+using PiggyAudioPlayer.Desktop.Wpf.ViewModel.ViewModels;
 using System.Windows;
 
 namespace PiggyAudioPlayer.Desktop.Wpf
