@@ -56,13 +56,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
         public async Task<List<AudioFileDto>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
         {
             //var metadata = await TagLibSharpService.TagLibSharpAudioFileService.GetMultipleAudioFilesMetadataAsync(paths);
-            return await TagLibSharpService.TagLibSharpAudioFileService.GetMultipleAudioFilesMetadataAsync(paths);
+            return await TagLibSharpService.AudioFileService.GetMultipleAudioFilesMetadataAsync(paths);
 
             //return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
         }
 
         private void map()
-        {
+        {//var fileName = Path.GetFileName(path);
             return new AudioFileMetadata(
             path: path,
             fileName: fileName,

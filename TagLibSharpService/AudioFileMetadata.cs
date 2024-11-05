@@ -8,11 +8,6 @@
         public string Path { get; }
 
         /// <summary>
-        ///     Audio file's name ex: audiofile.wav
-        /// </summary>
-        public string FileName { get; }
-
-        /// <summary>
         ///     Audio's title. If title is not set gets file's name.
         /// </summary>
         public string Title { get; }
@@ -46,7 +41,6 @@
         /// </summary>
         public AudioFileMetadata(
             string path,
-            string fileName,
             string title,
             string artist,
             string album,
@@ -59,7 +53,6 @@
         )
         {
             Path = path;
-            FileName = fileName;
             Title = title;
             Artist = artist;
             Album = album;
