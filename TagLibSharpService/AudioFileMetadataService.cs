@@ -1,15 +1,17 @@
-﻿namespace TagLibSharpService
+﻿using TagLibSharpService.Models;
+
+namespace TagLibSharpService
 {
-    public class AudioFileService
+    public class AudioFileMetadataService : IAudioFileMetadataService
     {
-        public static async Task<AudioFileServiceResponse> GetAudioFileMetadataAsync(string path)
+        public async Task<AudioFileMetadataServiceResponse> GetAudioFileMetadataAsync(string path)
         {
             return await Task.Run(() => GetAudioFileMetadata(path));
         }
 
-        public static async Task<List<AudioFileServiceResponse>> GetMultipleAudioFilesMetadataAsync(IEnumerable<string> paths)
+        public async Task<List<AudioFileMetadataServiceResponse>> GetMultipleAudioFilesMetadataAsync(IEnumerable<string> paths)
         {
-            var result = new List<AudioFileServiceResponse>();
+            var result = new List<AudioFileMetadataServiceResponse>();
 
             foreach (var path in paths)
             {
@@ -20,14 +22,14 @@
             return result;
         }
 
-        public static AudioFileServiceResponse GetAudioFileMetadata(string path)
+        public AudioFileMetadataServiceResponse GetAudioFileMetadata(string path)
         {
             try
             {
                 var tags = TagLib.File.Create(path);
 
                 if (tags is null)
-                    return new AudioFileServiceResponse(path, false);
+                    return new AudioFileMetadataServiceResponse(path, false);
 
                 var metadata = new AudioFileMetadata(
                     fileName: tags.Name,
@@ -42,11 +44,17 @@
                     bitsPerSample: tags.Properties.BitsPerSample
                 );
 
-                return new AudioFileServiceResponse(path, true, metadata);
+                return new AudioFileMetadataServiceResponse(path, true, metadata);
             }
-            catch(Exception e)
+            catch (Exception e)
             {
-                return new AudioFileServiceResponse(path, false, null, e.Message, e.GetType().FullName);
+                return new AudioFileMetadataServiceResponse(
+                    path: path,
+                    ok: false,
+                    metadata: null,
+                    errorMessage: e.Message,
+                    exceptionName: e.GetType().FullName
+                );
             }
         }
     }

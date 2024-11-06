@@ -1,6 +1,6 @@
-﻿namespace TagLibSharpService
+﻿namespace TagLibSharpService.Models
 {
-    public class AudioFileServiceResponse
+    public class AudioFileMetadataServiceResponse
     {
         /// <summary>
         ///     Audio file's path.
@@ -20,9 +20,9 @@
         public string ErrorMessage { get; }
         public string ExceptionName { get; }
 
-        public AudioFileServiceResponse(
-            string path, 
-            bool ok, 
+        public AudioFileMetadataServiceResponse(
+            string path,
+            bool ok,
             AudioFileMetadata metadata = null,
             string errorMessage = null,
             string exceptionName = null

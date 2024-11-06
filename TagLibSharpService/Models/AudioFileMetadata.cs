@@ -1,4 +1,4 @@
-﻿namespace TagLibSharpService
+﻿namespace TagLibSharpService.Models
 {
     public class AudioFileMetadata
     {

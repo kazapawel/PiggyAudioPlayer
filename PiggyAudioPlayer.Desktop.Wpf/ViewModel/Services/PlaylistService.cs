@@ -1,18 +1,23 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile;
 using PiggyAudioPlayer.Desktop.Wpf.Model.Playlist;
 using System.IO;
-using TagLib;
 using TagLibSharpService;
+using TagLibSharpService.Models;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
 {
     public class PlaylistService
     {
         private readonly IPlaylistRepository _playlistRepository;
+        private readonly IAudioFileMetadataService _metadataService;
 
-        public PlaylistService(IPlaylistRepository playlistRepository)
+        public PlaylistService(
+            IPlaylistRepository playlistRepository,
+            IAudioFileMetadataService metadataService
+        )
         {
             _playlistRepository = playlistRepository;
+            _metadataService = metadataService;    
         }
 
         #region Playlist
@@ -35,7 +40,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
         /// </summary>
         public AudioFileDto GetAudioFileByPath(string path)
         {
-            var response = TagLibSharpService.AudioFileService.GetAudioFileMetadata(path);
+            var response = _metadataService.GetAudioFileMetadata(path);
             return MapToAudioFileDto(response);
         }
 
@@ -44,7 +49,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
         /// </summary>
         public async Task<AudioFileDto> GetAudioFileByPathAsync(string path)
         {
-            var response = await TagLibSharpService.AudioFileService.GetAudioFileMetadataAsync(path);
+            var response = await _metadataService.GetAudioFileMetadataAsync(path);
             return MapToAudioFileDto(response);
         }
 
@@ -55,7 +60,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
         {
             var result = new List<AudioFileDto>();
 
-            var responses = await TagLibSharpService.AudioFileService.GetMultipleAudioFilesMetadataAsync(paths);
+            var responses = await _metadataService.GetMultipleAudioFilesMetadataAsync(paths);
             foreach (var item in responses)
             {
                 result.Add(MapToAudioFileDto(item));
@@ -68,7 +73,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
             //return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
         }
 
-        private AudioFileDto MapToAudioFileDto(AudioFileServiceResponse response)
+        private AudioFileDto MapToAudioFileDto(AudioFileMetadataServiceResponse response)
         {
             var fileName = response.Ok ? response.AudioFileMetadata.FileName : Path.GetFileName(response.Path);
             
