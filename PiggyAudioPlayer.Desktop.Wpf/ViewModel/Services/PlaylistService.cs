@@ -27,9 +27,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
             return _playlistRepository.GetPlaylistByPath(path);
         }
 
-        public Task<Playlist> GetPlaylistByPathAsync(string path)
+        public async Task<Playlist> GetPlaylistByPathAsync(string path)
         {
-            return _playlistRepository.GetPlaylistByPathAsync(path);
+            return await _playlistRepository.GetPlaylistByPathAsync(path);
         }
 
         public void SavePlaylist(string path, Playlist playlist)
