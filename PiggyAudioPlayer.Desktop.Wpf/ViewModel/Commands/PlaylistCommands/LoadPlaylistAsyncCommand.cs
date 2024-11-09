@@ -25,7 +25,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Commands.PlaylistCommands
         {
             try
             {
-                var playlist = _playlistService.GetPlaylistByPath("C:/first piggy playlist.txt"); // path from settings and default path
+                var playlist = await _playlistService.GetPlaylistByPathAsync("C:/first piggy playlist.txt"); // path from settings and default path
 
                 var audioFiles = await _playlistService.GetAudioFilesByPathsAsync(playlist.Items);
 

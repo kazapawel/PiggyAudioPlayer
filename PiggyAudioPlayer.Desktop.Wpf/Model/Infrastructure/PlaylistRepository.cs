@@ -12,6 +12,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Model.Infrastructure
             return playlist;
         }
 
+        public async Task<Playlist.Playlist> GetPlaylistByPathAsync(string path)
+        {
+            var paths = await TextFileSaver.ImportFromFileAsync(path);
+            var playlist = new Playlist.Playlist { Path = path, Items = paths };
+
+            return playlist;
+        }
+
         public void SavePlaylist(string path, Playlist.Playlist playlist)
         {
             TextFileSaver.ExportToFile(path, playlist.Items);

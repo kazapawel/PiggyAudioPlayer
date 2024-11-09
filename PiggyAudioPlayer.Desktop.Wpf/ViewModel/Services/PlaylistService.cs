@@ -27,6 +27,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
             return _playlistRepository.GetPlaylistByPath(path);
         }
 
+        public Task<Playlist> GetPlaylistByPathAsync(string path)
+        {
+            return _playlistRepository.GetPlaylistByPathAsync(path);
+        }
+
         public void SavePlaylist(string path, Playlist playlist)
         {
             _playlistRepository.SavePlaylist(path, playlist);
@@ -64,13 +69,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModel.Services
             foreach (var item in responses)
             {
                 result.Add(MapToAudioFileDto(item));
-                //await Task.Run(() => result.Add(item));
+                //await Task.Run(() => result.Add(MapToAudioFileDto(item)));
             }
 
             return result;
-            //return await TagLibSharpService.AudioFileService.GetMultipleAudioFilesMetadataAsync(paths);
-
-            //return await _audioFileRepository.GetAudioFilesByPathsAsync(paths);
         }
 
         private AudioFileDto MapToAudioFileDto(AudioFileMetadataServiceResponse response)
