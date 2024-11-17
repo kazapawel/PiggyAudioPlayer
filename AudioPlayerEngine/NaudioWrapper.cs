@@ -12,8 +12,9 @@ namespace AudioPlayerEngine
         private WaveOutEvent? _outputDevice;
         private MediaFoundationReader? _audioFileReader; // wave stream
         private bool _stoppedBeforeEnd;
-        private bool _isLoading;
 
+        private MediaFoundationReader? _audioFileReader2; // wave stream
+        private CancellationTokenSource _cancellationTokenSource;
         #endregion
         #region Properties
 
@@ -126,18 +127,20 @@ namespace AudioPlayerEngine
             {
                 if (_outputDevice is not null)
                 {
+                    // create second wave stream and delete first
+                    //_audioFileReader2 = new MediaFoundationReader(path);
+                    //await Task.Run(Init);
+                    _cancellationTokenSource.Cancel();
                     return;
                 }
 
+                _cancellationTokenSource = new CancellationTokenSource();
                 _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
                 _outputDevice.PlaybackStopped += OnPlaybackStopped;
                 _audioFileReader = new MediaFoundationReader(path);
 
-                if (_isLoading) return;
-
-                await Task.Run(Init);
-
-                _isLoading = false;
+                await Task.Run(() => Init(_cancellationTokenSource.Token));
+                //await InitAsync(_cancellationTokenSource.Token).ConfigureAwait(false);
 
                 _outputDevice.Volume = volume;
                 _outputDevice?.Play();
@@ -153,10 +156,18 @@ namespace AudioPlayerEngine
             }
         }
 
-        private void Init()
+        private void Init(CancellationToken token)
         {
-            _isLoading = true;
             _outputDevice.Init(_audioFileReader);
+            if (token.IsCancellationRequested)
+            {
+                var a = 5;
+            }
+        }
+
+        private async Task InitAsync(CancellationToken token)
+        {
+            await Task.Run(()=> _outputDevice.Init(_audioFileReader));
         }
 
         /// <summary>
