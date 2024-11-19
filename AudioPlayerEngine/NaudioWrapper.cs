@@ -130,7 +130,7 @@ namespace AudioPlayerEngine
                     // create second wave stream and delete first
                     //_audioFileReader2 = new MediaFoundationReader(path);
                     //await Task.Run(Init);
-                    _cancellationTokenSource.Cancel();
+                    //_cancellationTokenSource.Cancel();
                     return;
                 }
 
@@ -141,6 +141,9 @@ namespace AudioPlayerEngine
 
                 await Task.Run(() => Init(_cancellationTokenSource.Token));
                 //await InitAsync(_cancellationTokenSource.Token).ConfigureAwait(false);
+
+                if (_cancellationTokenSource.IsCancellationRequested)
+                    return;
 
                 _outputDevice.Volume = volume;
                 _outputDevice?.Play();
