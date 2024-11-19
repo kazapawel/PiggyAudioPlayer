@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.View.Controls"
              xmlns:controls="clr-namespace:PiggyAudioPlayer.Desktop.Wpf.View.Controls" 
              mc:Ignorable="d" 
+             Loaded="OnUserControlLoaded"
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Grid.RowDefinitions>

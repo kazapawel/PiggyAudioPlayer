@@ -72,6 +72,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public ICommand StopAudioCommand { get; set; }
         public ICommand GoNextCommad { get; set; }
         public ICommand GoPreviousCommad { get; set; }
+        public ICommand LoadUserSettingsCommand { get; set; }
 
         #endregion
 
@@ -88,13 +89,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService = audioPlayerService;
             _audioProvider = audioProvider;
             _eventService = eventService;
-
             _timerService = new TimerService(this);
+            _userSettingsService = userSettingsService;
 
-            PlayPauseAudioCommand = new PlayAsyncCommand(_audioPlayerService, _audioProvider, _eventService);
+            PlayPauseAudioCommand = new PlayAudioAsyncCommand(_audioPlayerService, _audioProvider, _eventService);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);
+            LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _userSettingsService);
 
             _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
             _audioPlayerService.AudioPlaybackPaused += OnAudioPlaybackPaused;

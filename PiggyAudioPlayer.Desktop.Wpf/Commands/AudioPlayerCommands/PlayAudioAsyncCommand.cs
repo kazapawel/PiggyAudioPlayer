@@ -3,13 +3,13 @@ using PiggyAudioPlayer.Desktop.Wpf.Services;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
 {
-    public class PlayAsyncCommand : CommandBaseAsync
+    public class PlayAudioAsyncCommand : CommandBaseAsync
     {
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioProviderStore _audioProvider;
         private readonly AudioPlayerExtendedEventService _eventService;
 
-        public PlayAsyncCommand(
+        public PlayAudioAsyncCommand(
             AudioPlayerService audioPlayerService,
             AudioProviderStore audioProvider,
             AudioPlayerExtendedEventService eventService
