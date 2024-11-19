@@ -23,8 +23,10 @@
 
         <controls:AudioPlayer
             Grid.Row="0"
+            x:Name="audioPlayer"
             DataContext="{Binding AudioPlayerViewModel}"
-            UserControlLoadedCommand="{Binding LoadUserSettingsCommand}"/>
+            UserControlLoadedCommand="{Binding LoadUserSettingsCommand}"
+            ClosingCommand="{Binding SaveUserSettingsCommand}"/>
 
         <controls:Playlist
             Grid.Row="1"

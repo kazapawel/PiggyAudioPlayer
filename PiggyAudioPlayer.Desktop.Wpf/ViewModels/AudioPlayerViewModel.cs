@@ -52,7 +52,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// </summary>
         public double Volume
         {
-            set => _audioPlayerService.SetAudioVolume(value);
+            get => _audioPlayerService.GetAudioVolume();
+            set
+            {
+                _audioPlayerService.SetAudioVolume(value);
+                NotifyPropertyChanged(nameof(Volume));
+            }
         }
 
         /// <summary>
@@ -73,6 +78,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public ICommand GoNextCommad { get; set; }
         public ICommand GoPreviousCommad { get; set; }
         public ICommand LoadUserSettingsCommand { get; set; }
+        public ICommand SaveUserSettingsCommand { get; set; }
 
         #endregion
 
@@ -97,6 +103,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);
             LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _userSettingsService);
+            SaveUserSettingsCommand = new SaveUserSettingsCommand(this, _userSettingsService);
 
             _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
             _audioPlayerService.AudioPlaybackPaused += OnAudioPlaybackPaused;

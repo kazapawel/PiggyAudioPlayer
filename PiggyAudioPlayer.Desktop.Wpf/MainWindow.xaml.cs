@@ -14,6 +14,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf
             Drop += playlist.OnWindowDrop; // redirects drop event to playlist control so user can drop files anywhere
             KeyDown += playlist.OnWindowKeyDown;
             Closing += playlist.OnWindowClosing;
+            Closing += audioPlayer.OnWindowClosing;
         }
     }
 }

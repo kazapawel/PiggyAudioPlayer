@@ -92,6 +92,7 @@
         Content="S"
         IsChecked="{Binding ShuffleOn}"/>
 
+            <!-- Volume slider -->
             <Slider
         Grid.Column="6"
         x:Name="volumeSlider"
@@ -100,7 +101,7 @@
         IsMoveToPointEnabled="True"
         Minimum="0"
         Maximum="100"
-        Value="{Binding Volume, Mode=OneWayToSource}"/>
+        Value="{Binding Volume, Mode=TwoWay}"/>
         </Grid>
 
         <!-- Time and position slider -->

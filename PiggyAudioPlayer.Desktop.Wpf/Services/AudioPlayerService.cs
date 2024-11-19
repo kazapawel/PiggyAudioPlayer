@@ -128,6 +128,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// <summary>
         ///     Sets audio's volume from 'percentage'.
         /// </summary>
+        public double GetAudioVolume()
+        {
+            return _volume;
+        }
+
+        /// <summary>
+        ///     Sets audio's volume from 'percentage'.
+        /// </summary>
         public void SetAudioVolume(double volume)
         {
             _volume = volume;

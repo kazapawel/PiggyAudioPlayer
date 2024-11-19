@@ -1,6 +1,7 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
 using PiggyAudioPlayer.Desktop.Wpf.Model.Playlist;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
+using PiggyAudioPlayer.Desktop.Wpf.UserSettings;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 using System.Collections.ObjectModel;
 
