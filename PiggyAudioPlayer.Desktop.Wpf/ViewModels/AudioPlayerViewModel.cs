@@ -1,6 +1,7 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Desktop.Wpf.Extensions;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
+using PiggyAudioPlayer.Desktop.Wpf.UserSettings;
 using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
@@ -13,6 +14,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
         private readonly TimerService _timerService;
+        private readonly UserSettingsService _userSettingsService;
 
         #endregion
         #region Properties
@@ -79,7 +81,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
             AudioProviderStore audioProvider,
-            AudioPlayerExtendedEventService eventService
+            AudioPlayerExtendedEventService eventService,
+            UserSettingsService userSettingsService
         )
         {
             _audioPlayerService = audioPlayerService;

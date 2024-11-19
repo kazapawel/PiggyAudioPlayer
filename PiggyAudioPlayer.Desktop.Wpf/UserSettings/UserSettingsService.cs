@@ -1,27 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Configuration;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.UserSettings
 {
     public class UserSettingsService
     {
         private Configuration _configuration;
-        private DownloadSettings _downloadSettings;
+        private AudioPlayerSettings _audioPlayerSettings;
 
-        public string DownloadDirectory
+        public double Volume
         {
-            get => _downloadSettings.DownloadDirectory;
-            set => _downloadSettings.DownloadDirectory = value;
-        }
-
-        public string FfmpegPath
-        {
-            get => _downloadSettings.FfmpegPath;
-            set => _downloadSettings.FfmpegPath = value;
+            get => _audioPlayerSettings.Volume;
+            set => _audioPlayerSettings.Volume = value;
         }
 
         public UserSettingsService()
@@ -33,18 +22,17 @@ namespace PiggyAudioPlayer.Desktop.Wpf.UserSettings
         {
             _configuration = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
 
-            if (_configuration.Sections["download_settings"] is null)
+            if (_configuration.Sections["volume"] is null)
             {
-                _configuration.Sections.Add("download_settings", new DownloadSettings());
+                _configuration.Sections.Add("volume", new AudioPlayerSettings());
             }
 
-            _downloadSettings = _configuration.GetSection("download_settings") as DownloadSettings;
+            _audioPlayerSettings = _configuration.GetSection("volume") as AudioPlayerSettings;
         }
 
         public void SaveSettings()
         {
-            _downloadSettings.DownloadDirectory = DownloadDirectory;
-            _downloadSettings.FfmpegPath = FfmpegPath;
+            _audioPlayerSettings.Volume = Volume;
             _configuration.Save();
         }
     }
