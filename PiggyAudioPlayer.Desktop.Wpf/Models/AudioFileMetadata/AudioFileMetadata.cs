@@ -1,4 +1,4 @@
-﻿namespace TagLibSharpService.Models
+﻿namespace PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata
 {
     public class AudioFileMetadata
     {

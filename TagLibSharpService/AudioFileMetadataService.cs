@@ -22,7 +22,7 @@ namespace TagLibSharpService
             return result;
         }
 
-        public AudioFileMetadataServiceResponse GetAudioFileMetadata(string path)
+        private AudioFileMetadataServiceResponse GetAudioFileMetadata(string path)
         {
             try
             {

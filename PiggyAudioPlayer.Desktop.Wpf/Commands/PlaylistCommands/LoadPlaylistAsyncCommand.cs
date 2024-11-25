@@ -18,9 +18,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             _playlistService = playlistService;
         }
 
-        /// <summary>
-        ///     It will be async method.
-        /// </summary>
         protected override async Task ExecuteAsync(object parameter)
         {
             try
