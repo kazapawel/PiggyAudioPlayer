@@ -3,7 +3,7 @@ using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
 using System.IO;
 using TagLibSharpService.Models;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.Services
+namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
 {
     public class PlaylistService
     {
@@ -37,18 +37,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Services
         /// <summary>
         ///     Gets single audiofile's metadata asynchronously.
         /// </summary>
-        public async Task<AudioFileDto> GetAudioFileByPathAsync(string path)
+        public async Task<AudioFileMetadata> GetAudioFileMetadataByPathAsync(string path)
         {
-            try
-            {
-                var response = await _metadataRepository.GetAudioFileMetadataAsync(path);
-                return MapToAudioFileDto(response);
-            }
-            catch (Exception e)
-            {
-
-                throw;
-            }
+            return await _metadataRepository.GetAudioFileMetadataAsync(path);
         }
 
         /// <summary>
