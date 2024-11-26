@@ -1,4 +1,4 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
@@ -44,9 +44,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public PlaylistItemViewModel(AudioFileDto audioFileDto)
+        public PlaylistItemViewModel(AudioFileMetadata audioFileMetadata)
         {
-            model = audioFileDto;
+            model = audioFileMetadata;
         }
     }
 }

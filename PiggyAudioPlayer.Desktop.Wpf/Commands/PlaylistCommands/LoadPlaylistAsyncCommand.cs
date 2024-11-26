@@ -1,5 +1,6 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
-using PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories;
+using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
+using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
@@ -7,24 +8,27 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
     public class LoadPlaylistAsyncCommand : CommandBaseAsync
     {
         private readonly PlaylistViewModel _playlistViewModel;
-        private readonly PlaylistService _playlistService;
+        private readonly IPlaylistRepository _playlistRepository;
+        private readonly IAudioFileMetadataRepository _metadataRepository;
 
         public LoadPlaylistAsyncCommand(
             PlaylistViewModel viewModel,
-            PlaylistService playlistService
+            IPlaylistRepository playlistRepository,
+            IAudioFileMetadataRepository metadataRepository
         )
         {
             _playlistViewModel = viewModel;
-            _playlistService = playlistService;
+            _playlistRepository = playlistRepository;
+            _metadataRepository = metadataRepository;
         }
 
         protected override async Task ExecuteAsync(object parameter)
         {
             try
             {
-                var playlist = await _playlistService.GetPlaylistByPathAsync("C:/first piggy playlist.txt"); // path from settings and default path
+                var playlist = await _playlistRepository.GetPlaylistByPathAsync("C:/first piggy playlist.txt"); // path from settings and default path
 
-                var audioFiles = await _playlistService.GetAudioFilesByPathsAsync(playlist.Items);
+                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(playlist.Items);
 
                 foreach (var item in audioFiles)
                     _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));

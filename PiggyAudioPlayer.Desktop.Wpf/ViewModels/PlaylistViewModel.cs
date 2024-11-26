@@ -1,4 +1,6 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands;
+using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
+using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
@@ -12,7 +14,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
     {
         #region PrivateFields
 
-        private readonly PlaylistService _playlistService;
+        private readonly IPlaylistRepository _playlistRepository;
+        private readonly IAudioFileMetadataRepository _metadataRepository;
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
@@ -106,13 +109,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         ///     Default constructor.
         /// </summary>
         public PlaylistViewModel(
-            PlaylistService playlistService,
+            IPlaylistRepository playlistRepository,
+            IAudioFileMetadataRepository metadataRepository,
             AudioPlayerService audioPlayerService,
             AudioPlayerExtendedEventService eventService,
             AudioProviderStore audioProvider
         )
         {
-            _playlistService = playlistService;
+            _playlistRepository = playlistRepository;
+            _metadataRepository = metadataRepository;
             _audioPlayerService = audioPlayerService;
             _eventService = eventService;
             _audioProvider = audioProvider;
@@ -121,11 +126,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
-            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistService);
-            SavePlaylistCommand = new SavePlaylistCommand(this, _playlistService);
+            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository);
+            SavePlaylistCommand = new SavePlaylistCommand(this, _playlistRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
-            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _playlistService);
+            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _playlistRepository, _metadataRepository);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStoppedPreview;

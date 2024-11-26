@@ -1,9 +1,7 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
-using System.IO;
-using TagLibSharpService.Models;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
+namespace PiggyAudioPlayer.Desktop.Wpf.Services
 {
     public class PlaylistService
     {
@@ -45,41 +43,41 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
         /// <summary>
         ///     Gets audiofiles metadata asynchronously.
         /// </summary>
-        public async Task<List<AudioFileDto>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
-        {
-            var result = new List<AudioFileDto>();
+        //public async Task<List<AudioFileDto>> GetAudioFilesByPathsAsync(IEnumerable<string> paths)
+        //{
+        //    var result = new List<AudioFileDto>();
 
-            var responses = await _metadataRepository.GetMultipleAudioFilesMetadataAsync(paths);
-            foreach (var item in responses)
-            {
-                result.Add(MapToAudioFileDto(item));
-                //await Task.Run(() => result.Add(MapToAudioFileDto(item)));
-            }
+        //    var responses = await _metadataRepository.GetMultipleAudioFilesMetadataAsync(paths);
+        //    foreach (var item in responses)
+        //    {
+        //        result.Add(MapToAudioFileDto(item));
+        //        //await Task.Run(() => result.Add(MapToAudioFileDto(item)));
+        //    }
 
-            return result;
-        }
+        //    return result;
+        //}
 
-        private AudioFileDto MapToAudioFileDto(AudioFileMetadataServiceResponse response)
-        {
-            var fileName = response.Ok ? response.AudioFileMetadata.FileName : Path.GetFileName(response.Path);
+        //private AudioFileDto MapToAudioFileDto(AudioFileMetadataServiceResponse response)
+        //{
+        //    var fileName = response.Ok ? response.AudioFileMetadata.FileName : Path.GetFileName(response.Path);
 
-            var result = new AudioFileDto(
-                path: response.Path,
-                fileName: fileName,
-                title: response.Ok ? response.AudioFileMetadata.Title : null,
-                artist: response.Ok ? response.AudioFileMetadata.Artist : null,
-                album: response.Ok ? response.AudioFileMetadata.Album : null,
-                duration: response.Ok ? response.AudioFileMetadata.Duration : TimeSpan.Zero,
-                description: response.Ok ? response.AudioFileMetadata.Description : null,
-                audioChannels: response.Ok ? response.AudioFileMetadata.AudioChannels : 0,
-                audioSampleRate: response.Ok ? response.AudioFileMetadata.AudioSampleRate : 0,
-                audioBitrate: response.Ok ? response.AudioFileMetadata.AudioBitrate : 0,
-                bitsPerSample: response.Ok ? response.AudioFileMetadata.BitsPerSample : 0,
-                isCorrupted: !response.Ok
-            );
+        //    var result = new AudioFileDto(
+        //        path: response.Path,
+        //        fileName: fileName,
+        //        title: response.Ok ? response.AudioFileMetadata.Title : null,
+        //        artist: response.Ok ? response.AudioFileMetadata.Artist : null,
+        //        album: response.Ok ? response.AudioFileMetadata.Album : null,
+        //        duration: response.Ok ? response.AudioFileMetadata.Duration : TimeSpan.Zero,
+        //        description: response.Ok ? response.AudioFileMetadata.Description : null,
+        //        audioChannels: response.Ok ? response.AudioFileMetadata.AudioChannels : 0,
+        //        audioSampleRate: response.Ok ? response.AudioFileMetadata.AudioSampleRate : 0,
+        //        audioBitrate: response.Ok ? response.AudioFileMetadata.AudioBitrate : 0,
+        //        bitsPerSample: response.Ok ? response.AudioFileMetadata.BitsPerSample : 0,
+        //        isCorrupted: !response.Ok
+        //    );
 
-            return result;
-        }
+        //    return result;
+        //}
 
         #endregion
     }
