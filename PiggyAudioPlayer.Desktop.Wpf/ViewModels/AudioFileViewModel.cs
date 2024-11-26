@@ -1,14 +1,15 @@
-﻿using PiggyAudioPlayer.Desktop.Wpf.Model.AudioFile;
+﻿using PiggyAudioPlayer.Desktop.Wpf.Extensions;
+using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 {
     public class AudioFileViewModel : ViewModelBase
     {
+        private AudioFileMetadata _model;
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioProviderStore _audioProviderStore;
-        private readonly PlaylistService _playlistService;
-        private AudioFileDto _model;
+        private readonly IAudioFileMetadataRepository _metadataRepository;
 
         public string Title => _model?.Title;
         public string Artist => _model?.Artist ?? string.Empty;
@@ -23,12 +24,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         public AudioFileViewModel(
             AudioPlayerService audioPlayerService,
             AudioProviderStore audioProviderStore,
-            PlaylistService playlistService
+            IAudioFileMetadataRepository metadataRepository
         )
         {
             _audioProviderStore = audioProviderStore;
             _audioPlayerService = audioPlayerService;
-            _playlistService = playlistService;
+            _metadataRepository = metadataRepository;
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
@@ -37,7 +38,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         private void OnAudioPlaybackStartedPreview()
         {
-            _model = _playlistService.GetAudioFileByPath(_audioProviderStore.LoadedAudioPath); // maybe async
+            OnAudioPlaybackStartedPreviewAsync().Await();
+        }
+
+        private async Task OnAudioPlaybackStartedPreviewAsync()
+        {
+            _model = await _metadataRepository.GetAudioFileMetadataAsync(_audioProviderStore.LoadedAudioPath);
             NotifyPropertyChanged(null);
         }
 
