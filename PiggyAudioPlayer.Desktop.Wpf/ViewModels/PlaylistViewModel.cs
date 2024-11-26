@@ -130,7 +130,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             SavePlaylistCommand = new SavePlaylistCommand(this, _playlistRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
-            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _playlistRepository, _metadataRepository);
+            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _metadataRepository);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStoppedPreview;

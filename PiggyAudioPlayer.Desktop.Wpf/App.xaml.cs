@@ -1,10 +1,9 @@
 ﻿using AudioPlayerEngine;
-using PiggyAudioPlayer.Desktop.Wpf.Model.Infrastructure;
+using PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
 using PiggyAudioPlayer.Desktop.Wpf.UserSettings;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 using System.Windows;
-using TagLibSharpService;
 
 namespace PiggyAudioPlayer.Desktop.Wpf
 {
@@ -17,14 +16,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf
         {
             // services
             var audioPlayerService = new AudioPlayerService(new NAudioWrapper());
-            var playlistService = new PlaylistService(new PlaylistRepository(), new AudioFileMetadataService());
+            var playlistRepository = new PlaylistRepository();
+            var metadataRepository = new AudioFileMetadataRepository();
             var eventService = new AudioPlayerExtendedEventService();
             var audioProvider = new AudioProviderStore();
             var userSettingsService = new UserSettingsService();
 
             // viewmodels
             var audioPlayerViewModel = new AudioPlayerViewModel(audioPlayerService, audioProvider, eventService, userSettingsService);
-            var playlistViewModel = new PlaylistViewModel(playlistService, audioPlayerService, eventService, audioProvider);
+            var playlistViewModel = new PlaylistViewModel(playlistRepository, metadataRepository, audioPlayerService, eventService, audioProvider);
             var audioFileViewModel = new AudioFileViewModel(audioPlayerService, audioProvider, playlistService);
             var settingsViewModel = new SettingsViewModel();
 
