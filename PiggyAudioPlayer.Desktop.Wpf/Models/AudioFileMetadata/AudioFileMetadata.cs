@@ -3,6 +3,11 @@
     public class AudioFileMetadata
     {
         /// <summary>
+        ///     Audio file's full path.
+        /// </summary>
+        public string Path { get; }
+
+        /// <summary>
         ///     Audio file's name ex: audiofile.wav
         /// </summary>
         public string FileName { get; }
@@ -35,6 +40,8 @@
         public int AudioSampleRate { get; }
         public int AudioBitrate { get; }
         public int BitsPerSample { get; }
+
+        public bool IsCorrupted { get; set; } // temporary solution
 
         /// <summary>
         ///     Default constructor.
