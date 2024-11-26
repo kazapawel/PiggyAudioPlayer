@@ -1,5 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Commands.Base;
-using PiggyAudioPlayer.Desktop.Wpf.Services;
+using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
@@ -7,15 +7,15 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
     public class AddItemsAsyncCommand : CommandBaseAsync
     {
         private readonly PlaylistViewModel _playlistViewModel;
-        private readonly PlaylistService _playlistService;
+        private readonly IAudioFileMetadataRepository _metadataRepository;
 
         public AddItemsAsyncCommand(
             PlaylistViewModel playlistViewModel,
-            PlaylistService playlistService
+            IAudioFileMetadataRepository metadataRepository
         )
         {
             _playlistViewModel = playlistViewModel;
-            _playlistService = playlistService;
+            _metadataRepository = metadataRepository;
         }
 
         protected override async Task ExecuteAsync(object parameter)
@@ -24,7 +24,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
                 return;
 
-            var audioFiles = await _playlistService.GetAudioFilesByPathsAsync(_playlistViewModel.IncomingFilesPaths);
+            var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(_playlistViewModel.IncomingFilesPaths);
 
             foreach (var item in audioFiles)
                 _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
