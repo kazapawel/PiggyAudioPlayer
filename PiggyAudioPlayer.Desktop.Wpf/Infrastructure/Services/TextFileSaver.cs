@@ -7,7 +7,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Services
     /// </summary>
     public class TextFileSaver
     {
-        public static void ExportToFile(string path, IEnumerable<string> lines) => File.WriteAllLinesAsync(path, lines);
+        public static async Task ExportToFile(string path, IEnumerable<string> lines) => await File.WriteAllLinesAsync(path, lines);
         public static async Task<string[]> ImportFromFileAsync(string path) => File.Exists(path) ? await File.ReadAllLinesAsync(path) : []; // maybe throw exception
     }
 }
