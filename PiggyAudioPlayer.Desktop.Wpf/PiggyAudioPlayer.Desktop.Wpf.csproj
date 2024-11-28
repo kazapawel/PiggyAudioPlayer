@@ -9,8 +9,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\AudioPlayerEngine\NAudioService.csproj" />
-    <ProjectReference Include="..\TagLibSharpService\TagLibSharpService.csproj" />
   </ItemGroup>
 
 </Project>
