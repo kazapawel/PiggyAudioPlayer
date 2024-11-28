@@ -1,19 +1,13 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
+using System.IO;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
 {
     public class PlaylistRepository : IPlaylistRepository
     {
-        private readonly IFIleSaver _fileSaver;
-
-        public PlaylistRepository(IFIleSaver fileSaver)
-        {
-            _fileSaver = fileSaver;
-        }
-
         public async Task<Playlist> GetPlaylistByPathAsync(string path)
         {
-            var paths = await _fileSaver.ImportFromFileAsync(path);
+            var paths = File.Exists(path) ? await File.ReadAllLinesAsync(path) : [];
             var playlist = new Playlist { Path = path, Items = paths };
 
             return playlist;
@@ -21,7 +15,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
 
         public async Task SavePlaylistAsync(string path, Playlist playlist)
         {
-            await _fileSaver.ExportToFileAsync(path, playlist.Items);
+            await File.WriteAllLinesAsync(path, playlist.Items);
         }
     }
 }
