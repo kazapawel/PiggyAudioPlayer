@@ -24,25 +24,35 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
 
         private AudioFileMetadata GetAudioFileMetadata(string path)
         {
-            var tags = TagLib.File.Create(path);
+            try
+            {
+                var tags = TagLib.File.Create(path);
 
-            //if (tags is null)
-            //    return new AudioFileMetadata();
+                // maybe custom exception
+                //if (tags is null)
+                //    return new AudioFileMetadata();
 
-            var metadata = new AudioFileMetadata(
-                fileName: tags.Name,
-                title: tags.Tag.Title,
-                artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
-                album: tags.Tag.Album,
-                duration: tags.Properties.Duration,
-                description: tags.Properties.Description,
-                audioChannels: tags.Properties.AudioChannels,
-                audioSampleRate: tags.Properties.AudioSampleRate,
-                audioBitrate: tags.Properties.AudioBitrate,
-                bitsPerSample: tags.Properties.BitsPerSample
-            );
+                var metadata = new AudioFileMetadata(
+                    path: path,
+                    fileName: tags.Name,
+                    title: tags.Tag.Title,
+                    artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
+                    album: tags.Tag.Album,
+                    duration: tags.Properties.Duration,
+                    description: tags.Properties.Description,
+                    audioChannels: tags.Properties.AudioChannels,
+                    audioSampleRate: tags.Properties.AudioSampleRate,
+                    audioBitrate: tags.Properties.AudioBitrate,
+                    bitsPerSample: tags.Properties.BitsPerSample);
 
-            return metadata;
+                return metadata;
+            }
+            catch (Exception)
+            {
+                return new AudioFileMetadata(path, true);
+                //throw;
+            }
+            
         }
     }
 }

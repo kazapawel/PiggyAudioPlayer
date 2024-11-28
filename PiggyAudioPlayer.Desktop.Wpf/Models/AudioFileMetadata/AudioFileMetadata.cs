@@ -47,6 +47,7 @@
         ///     Default constructor.
         /// </summary>
         public AudioFileMetadata(
+            string path,
             string fileName,
             string title,
             string artist,
@@ -59,6 +60,7 @@
             int bitsPerSample
         )
         {
+            Path = path;
             FileName = fileName;
             Title = title;
             Artist = artist;
@@ -70,5 +72,15 @@
             AudioBitrate = audioBitrate;
             BitsPerSample = bitsPerSample;
         }
+
+        public AudioFileMetadata(
+            string path,
+            bool isCorrupted
+        )
+        {
+            Path = path;
+            IsCorrupted = isCorrupted;
+        }
+
     }
 }

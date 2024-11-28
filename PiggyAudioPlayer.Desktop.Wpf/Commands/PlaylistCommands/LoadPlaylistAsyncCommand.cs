@@ -2,6 +2,7 @@
 using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
+using TagLib.Ape;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
