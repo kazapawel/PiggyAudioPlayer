@@ -40,9 +40,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
                 else if (_audioPlayerService.IsPaused)
                     _audioPlayerService.ResumeAudio();
             }
-            catch
+            catch(Exception)
             {
-                // TO DO: implement errors display service
+                // TO DO: error service
                 throw;
             };
         }

@@ -2,7 +2,6 @@
 using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
-using TagLib.Ape;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
@@ -34,11 +33,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
                 foreach (var item in audioFiles)
                     _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                throw; // implement
+                // TO DO: error service
+                throw;
             }
-
         }
     }
 }

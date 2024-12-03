@@ -20,14 +20,21 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
         protected override async Task ExecuteAsync(object parameter)
         {
-            // TO DO: try catch
-            if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
-                return;
+            try
+            {
+                if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
+                    return;
 
-            var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(_playlistViewModel.IncomingFilesPaths);
+                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(_playlistViewModel.IncomingFilesPaths);
 
-            foreach (var item in audioFiles)
-                _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
+                foreach (var item in audioFiles)
+                    _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
+            }
+            catch (Exception)
+            {
+                // TO DO: error service
+                throw;
+            }
         }
     }
 }

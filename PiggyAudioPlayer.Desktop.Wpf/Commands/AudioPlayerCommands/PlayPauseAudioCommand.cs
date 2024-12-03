@@ -43,7 +43,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.AudioPlayerCommands
             }
             catch
             {
-                // TO DO: implement errors display service
+                // TO DO: error service
                 throw;
             };
         }
