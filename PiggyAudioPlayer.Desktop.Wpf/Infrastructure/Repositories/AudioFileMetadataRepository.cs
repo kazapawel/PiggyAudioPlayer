@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
+using System.IO;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
 {
@@ -28,9 +29,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
             {
                 var tags = TagLib.File.Create(path);
 
-                // maybe custom exception
-                //if (tags is null)
-                //    return new AudioFileMetadata();
+                if (tags is null)
+                {
+                    return new AudioFileMetadata(path, Path.GetFileName(path));
+                }
 
                 var metadata = new AudioFileMetadata(
                     path: path,
@@ -47,9 +49,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
 
                 return metadata;
             }
-            catch (Exception)
+            catch(Exception e)
             {
-                return new AudioFileMetadata(path, true);
+                return new AudioFileMetadata(path, true, e.Message, e.GetType().FullName);
                 //throw;
             }
             

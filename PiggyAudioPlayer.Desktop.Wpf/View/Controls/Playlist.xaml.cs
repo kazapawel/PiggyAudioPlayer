@@ -213,8 +213,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
 
-            //AddFiles(GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)));
-            IncomingFiles = GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop));
+            AddFiles(GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)));
         }
 
         /// <summary>
@@ -225,12 +224,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
             switch (e.Key)
             {
                 case Key.Delete: removeItemsButton.Command?.Execute(playlistListbox.SelectedItems); break;
-                //case Key.Space: this.playButton.Command?.Execute(null);break;
-                //case Key.Enter: EnterPressedEvent?.Invoke(this, null); break;
-                //case Key.Up: UpArrowPressedEvent?.Invoke(this, null); break;
-                //case Key.Down: DownArrowPressedEvent?.Invoke(this, null); break;
-                //case Key.Left: LeftArrowPressedEvent?.Invoke(this, null); break;
-                //case Key.Right: RightArrowPressedEvent?.Invoke(this, null); break;
                 default: return;
             }
         }

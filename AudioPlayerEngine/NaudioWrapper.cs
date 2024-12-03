@@ -155,7 +155,8 @@ namespace AudioPlayerEngine
                 // UnspecifiedError calling waveOutOpen
 
                 DisposeDevices();
-                throw;
+                return;
+                //throw;
             }
         }
 

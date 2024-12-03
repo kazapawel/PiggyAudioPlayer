@@ -41,7 +41,9 @@
         public int AudioBitrate { get; }
         public int BitsPerSample { get; }
 
-        public bool IsCorrupted { get; set; } // temporary solution
+        public bool IsCorrupted { get; } // temporary solution
+        public string ErrorMessage { get; } // temporary solution
+        public string ExceptionName { get; } // temporary solution
 
         /// <summary>
         ///     Default constructor.
@@ -75,12 +77,24 @@
 
         public AudioFileMetadata(
             string path,
-            bool isCorrupted
+            string fileName
+        )
+        {
+            Path = path;
+            FileName = fileName;
+        }
+
+        public AudioFileMetadata(
+            string path,
+            bool isCorrupted,
+            string errorMessage,
+            string exceptionName
         )
         {
             Path = path;
             IsCorrupted = isCorrupted;
+            ErrorMessage = errorMessage;
+            ExceptionName = exceptionName;
         }
-
     }
 }

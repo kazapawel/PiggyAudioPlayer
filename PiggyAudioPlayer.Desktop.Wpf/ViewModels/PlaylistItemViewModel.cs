@@ -17,11 +17,10 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
 
         public bool IsCorrupted => _model.IsCorrupted;
         public string Title => _model.IsCorrupted ? _model.FileName : _model.Title ?? _model.FileName;
-        public string Artist => _model.IsCorrupted ? _model.Error : _model.Artist ?? _model.Path;
+        public string Artist => _model.IsCorrupted ? _model.ErrorMessage : _model.Artist ?? _model.Path;
         public string Album => _model.Album ?? string.Empty;
         public string Path => _model.Path;
         public string TimeTotal => $"{_model.Duration.Hours * 60 + _model.Duration.Minutes}:{_model.Duration.Seconds:D2}";
-        public string FileProperties => _model.AudioSampleRate.ToString();//model.IsCorrupted ? model.ErrorMessage : $"{model.Description} | {(model.AudioChannels > 1 ? "stereo" : "mono")} | {model.AudioSampleRate} Hz | {model.BitsPerSample}";
 
         /// <summary>
         ///     Flag for icon display.
