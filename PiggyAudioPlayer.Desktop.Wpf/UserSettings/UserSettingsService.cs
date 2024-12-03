@@ -27,7 +27,6 @@ namespace PiggyAudioPlayer.Desktop.Wpf.UserSettings
 
         public void SaveSettings()
         {
-            //_audioPlayerSettings.Volume = Volume;
             _configuration.Save();
         }
 

@@ -2,6 +2,7 @@
 using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
 using PiggyAudioPlayer.Desktop.Wpf.Services;
+using PiggyAudioPlayer.Desktop.Wpf.UserSettings;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Timers;
@@ -19,6 +20,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
+        private readonly UserSettingsService _userSettingsService;
 
         /// <summary>
         ///     Random track index generating
@@ -113,7 +115,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             IAudioFileMetadataRepository metadataRepository,
             AudioPlayerService audioPlayerService,
             AudioPlayerExtendedEventService eventService,
-            AudioProviderStore audioProvider
+            AudioProviderStore audioProvider,
+            UserSettingsService userSettingsService
         )
         {
             _playlistRepository = playlistRepository;
@@ -121,12 +124,14 @@ namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
             _audioPlayerService = audioPlayerService;
             _eventService = eventService;
             _audioProvider = audioProvider;
+            _userSettingsService = userSettingsService;
+            
             _random = new Random();
 
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
-            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository);
+            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, _userSettingsService);
             SavePlaylistCommand = new SavePlaylistCommand(this, _playlistRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
