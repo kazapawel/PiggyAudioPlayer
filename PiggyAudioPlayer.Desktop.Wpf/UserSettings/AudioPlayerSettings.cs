@@ -4,7 +4,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.UserSettings
 {
     public class AudioPlayerSettings : ConfigurationSection
     {
-        [ConfigurationProperty("volume")]
+        [ConfigurationProperty("volume", DefaultValue = 50d)]
         public double Volume
         {
             get => (double)this["volume"];

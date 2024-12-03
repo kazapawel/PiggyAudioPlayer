@@ -36,7 +36,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
 
                 var metadata = new AudioFileMetadata(
                     path: path,
-                    fileName: tags.Name,
+                    fileName: Path.GetFileName(path),
                     title: tags.Tag.Title,
                     artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
                     album: tags.Tag.Album,

@@ -6,6 +6,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.UserSettings
     {
         private Configuration _configuration;
         private AudioPlayerSettings _audioPlayerSettings;
+        private PlaylistSettings _playlistSettings;
 
         public double Volume
         {
@@ -13,27 +14,49 @@ namespace PiggyAudioPlayer.Desktop.Wpf.UserSettings
             set => _audioPlayerSettings.Volume = value;
         }
 
+        public string PlaylistPath
+        {
+            get => _playlistSettings.Path;
+            set => _playlistSettings.Path = value;
+        }
+
         public UserSettingsService()
         {
             LoadSettings();
+        }
+
+        public void SaveSettings()
+        {
+            //_audioPlayerSettings.Volume = Volume;
+            _configuration.Save();
         }
 
         private void LoadSettings()
         {
             _configuration = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
 
-            if (_configuration.Sections["volume"] is null)
-            {
-                _configuration.Sections.Add("volume", new AudioPlayerSettings());
-            }
-
-            _audioPlayerSettings = _configuration.GetSection("volume") as AudioPlayerSettings;
+            LoadAudioPlayerSettings();
+            LoadPlaylistSettings();
         }
 
-        public void SaveSettings()
+        private void LoadAudioPlayerSettings()
         {
-            _audioPlayerSettings.Volume = Volume;
-            _configuration.Save();
+            if (_configuration.Sections["audioPlayerSettings"] is null)
+            {
+                _configuration.Sections.Add("audioPlayerSettings", new AudioPlayerSettings());
+            }
+
+            _audioPlayerSettings = _configuration.GetSection("audioPlayerSettings") as AudioPlayerSettings;
+        }
+
+        private void LoadPlaylistSettings()
+        {
+            if (_configuration.Sections["playlistSettings"] is null)
+            {
+                _configuration.Sections.Add("playlistSettings", new PlaylistSettings());
+            }
+
+            _playlistSettings = _configuration.GetSection("playlistSettings") as PlaylistSettings;
         }
     }
 }
