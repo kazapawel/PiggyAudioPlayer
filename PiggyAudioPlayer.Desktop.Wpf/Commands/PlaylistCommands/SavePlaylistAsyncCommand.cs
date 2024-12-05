@@ -5,13 +5,13 @@ using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
-    public class SavePlaylistCommand : CommandBase
+    public class SavePlaylistAsyncCommand : CommandBaseAsync
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IPlaylistRepository _playlistRepository;
         private readonly UserSettingsService _userSettingsService;
 
-        public SavePlaylistCommand(
+        public SavePlaylistAsyncCommand(
             PlaylistViewModel playlistViewModel,
             IPlaylistRepository playlistRepository,
             UserSettingsService userSettingsService
@@ -22,12 +22,12 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
             _userSettingsService = userSettingsService;
         }
 
-        public override void Execute(object parameter)
+        protected override async Task ExecuteAsync(object parameter)
         {
-            _playlistRepository.SavePlaylistAsync(new Playlist
+            await _playlistRepository.SavePlaylistAsync(new Playlist
             {
                 Path = _userSettingsService.PlaylistPath,
-                Name = "my playlist",
+                Name = "my playlist", // from viewmodel
                 Items = _playlistViewModel.PlaylistItems.Select(item => item.Path).ToArray(),
             });
         }
