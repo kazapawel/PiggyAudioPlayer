@@ -3,6 +3,7 @@ using PiggyAudioPlayer.Desktop.Wpf.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Desktop.Wpf.Models.Playlist;
 using PiggyAudioPlayer.Desktop.Wpf.UserSettings;
 using PiggyAudioPlayer.Desktop.Wpf.ViewModels;
+using System.IO;
 
 namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 {
@@ -30,8 +31,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         {
             try
             {
-                var playlist = await _playlistRepository.GetPlaylistByPathAsync("C:/first piggy playlist.txt"); // path from settings and default path
-                var test = System.Reflection.Assembly.GetEntryAssembly().Location;
+                var playlistPath = string.IsNullOrWhiteSpace(_userSettingsService.PlaylistPath)
+                     ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "default piggy playlist.txt")
+                     : _userSettingsService.PlaylistPath;
+
+                var playlist = await _playlistRepository.GetPlaylistByPathAsync(playlistPath);
                 var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(playlist.Items);
 
                 foreach (var item in audioFiles)

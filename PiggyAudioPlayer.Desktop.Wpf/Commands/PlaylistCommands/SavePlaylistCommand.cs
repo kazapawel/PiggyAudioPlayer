@@ -21,6 +21,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
 
         public override void Execute(object parameter)
         {
+            var test2 = AppDomain.CurrentDomain.BaseDirectory;
+
             var playlist = CreatePlaylist(_playlistViewModel.PlaylistItems);
             _playlistRepository.SavePlaylistAsync("C:/first piggy playlist.txt", playlist); // get path from settings
         }
