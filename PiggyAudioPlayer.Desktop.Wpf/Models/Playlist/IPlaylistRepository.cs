@@ -3,6 +3,6 @@
     public interface IPlaylistRepository
     {
         Task<Playlist> GetPlaylistByPathAsync(string path);
-        Task SavePlaylistAsync(string path, Playlist playList);
+        Task SavePlaylistAsync(Playlist playList);
     }
 }

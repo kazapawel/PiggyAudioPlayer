@@ -31,11 +31,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Commands.PlaylistCommands
         {
             try
             {
-                var playlistPath = string.IsNullOrWhiteSpace(_userSettingsService.PlaylistPath)
-                     ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "default piggy playlist.txt")
-                     : _userSettingsService.PlaylistPath;
+                if (string.IsNullOrWhiteSpace(_userSettingsService.PlaylistPath))
+                {
+                    _userSettingsService.PlaylistPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "default piggy playlist.txt");
+                    return;
+                }
 
-                var playlist = await _playlistRepository.GetPlaylistByPathAsync(playlistPath);
+                var playlist = await _playlistRepository.GetPlaylistByPathAsync(_userSettingsService.PlaylistPath);
                 var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(playlist.Items);
 
                 foreach (var item in audioFiles)

@@ -13,9 +13,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.Infrastructure.Repositories
             return playlist;
         }
 
-        public async Task SavePlaylistAsync(string path, Playlist playlist)
+        public async Task SavePlaylistAsync(Playlist playlist)
         {
-            await File.WriteAllLinesAsync(path, playlist.Items);
+            await File.WriteAllLinesAsync(playlist.Path, playlist.Items);
         }
     }
 }
