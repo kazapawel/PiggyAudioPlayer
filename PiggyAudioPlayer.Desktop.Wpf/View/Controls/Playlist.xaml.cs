@@ -1,4 +1,5 @@
 ﻿using Microsoft.Win32;
+using PiggyAudioPlayer.Desktop.Wpf.Extensions;
 using System.ComponentModel;
 using System.IO;
 using System.Windows;
@@ -12,6 +13,33 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
     /// </summary>
     public partial class Playlist : UserControl
     {
+        #region PrivateFields
+
+        // in the future this will be elsewhere 
+        private readonly string[] _extensions =
+            [
+                ".mp3",
+                ".wav",
+                ".aiff",
+                ".sami",
+                ".smi",
+                ".m4a",
+                ".m4v",
+                ".mov",
+                ".mp4",
+                ".avi",
+                ".aac",
+                ".adts",
+                ".asf",
+                ".wma",
+                ".wmv",
+                ".3g2",
+                ".3gp",
+                ".3gp2",
+                ".3gpp"
+            ];
+
+        #endregion
         #region DependencyProperties
 
         public ICommand UserControlLoadedCommand
@@ -63,8 +91,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         public IEnumerable<string> IncomingFiles
         {
             get { return (IEnumerable<string>)GetValue(IncomingFilesProperty); }
-            set 
-            { 
+            set
+            {
                 SetValue(IncomingFilesProperty, value);
                 IncomingFilesChangedCommand?.Execute(null);
             }
@@ -173,33 +201,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         /// <summary>
         ///     Executes add files command. 
         /// </summary>
-        private void AddFiles(IEnumerable<string> files)
+        private async Task AddFiles(IEnumerable<string> files)
         {
-            // TO DO: this collections maybe should come from viewmodel
-            var extensions = new string[]
-            {
-                ".mp3",
-                ".wav",
-                ".aiff",
-                ".sami",
-                ".smi",
-                ".m4a",
-                ".m4v",
-                ".mov",
-                ".mp4",
-                ".avi",
-                ".aac",
-                ".adts",
-                ".asf",
-                ".wma",
-                ".wmv",
-                ".3g2",
-                ".3gp",
-                ".3gp2",
-                ".3gpp"
-            };
-
-            IncomingFiles = files.Where(x => extensions.Contains(Path.GetExtension(x)));
+            IncomingFiles = files.Where(x => _extensions.Contains(Path.GetExtension(x)));
         }
 
         #endregion
@@ -213,9 +217,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
 
-            AddFiles(GetFiles((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)));
+            AddFilesAsync((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)).Await();
         }
-
+        
         /// <summary>
         /// 
         /// </summary>
@@ -271,6 +275,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
 
         #endregion
         #region StaticHelpers
+        private async Task AddFilesAsync(IEnumerable<string> files)
+        {
+            var data = await Task.Run(() => GetFiles(files));
+            AddFiles(data);
+        }
 
         /// <summary>
         ///     Gets all files paths from parent directory and all subdirectories.
