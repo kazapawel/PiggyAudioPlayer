@@ -11,9 +11,10 @@ namespace AudioPlayerEngine
 
         event EventHandler AudioEnded;
 
-        void PauseAudio();
+        //Task InitAsync();
         void PlayAudio(string path, float volume);
         Task PlayAudioAsync(string path, float volume);
+        void PauseAudio();
         void ResumeAudio();
         void StopAudio();
     }

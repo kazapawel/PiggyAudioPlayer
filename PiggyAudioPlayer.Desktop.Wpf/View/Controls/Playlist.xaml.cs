@@ -284,9 +284,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         }
 
         #endregion
-        
-
         #region FileHelpers
+
         /// <summary>
         ///     Gets all files paths from parent directory and all subdirectories.
         /// </summary>
