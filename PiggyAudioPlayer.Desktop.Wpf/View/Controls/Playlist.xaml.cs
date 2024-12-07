@@ -194,14 +194,24 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
             if (dialog.ShowDialog() == true)
             {
                 // gets names of all selected files and sends them to property
-                AddFiles(dialog.FileNames);
+                AddItemsToPlaylist(dialog.FileNames);
             }
         }
 
         /// <summary>
-        ///     Executes add files command. 
+        ///     Gets all files paths asynchronously. 
         /// </summary>
-        private async Task AddFiles(IEnumerable<string> files)
+        /// <returns></returns>
+        private async Task AddItemsToPlaylistAsync(IEnumerable<string> files)
+        {
+            var data = await Task.Run(() => GetFiles(files));
+            AddItemsToPlaylist(data);
+        }
+
+        /// <summary>
+        ///     Sets IncomingFiles property.
+        /// </summary>
+        private void AddItemsToPlaylist(IEnumerable<string> files)
         {
             IncomingFiles = files.Where(x => _extensions.Contains(Path.GetExtension(x)));
         }
@@ -217,11 +227,11 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
 
-            AddFilesAsync((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)).Await();
+            AddItemsToPlaylistAsync((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)).Await();
         }
         
         /// <summary>
-        /// 
+        ///     Reactions for key presses.
         /// </summary>
         public void OnWindowKeyDown(object sender, KeyEventArgs e)
         {
@@ -241,7 +251,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         }
 
         #endregion
-        #region ListboxItemsDragAndDrop
+        #region ListboxItemsMovingDragAndDrop
 
         private void OnListBoxItemMouseMove(object sender, MouseEventArgs e)
         {
@@ -274,17 +284,13 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         }
 
         #endregion
-        #region StaticHelpers
-        private async Task AddFilesAsync(IEnumerable<string> files)
-        {
-            var data = await Task.Run(() => GetFiles(files));
-            AddFiles(data);
-        }
+        
 
+        #region FileHelpers
         /// <summary>
         ///     Gets all files paths from parent directory and all subdirectories.
         /// </summary>
-        private static List<string> GetFiles(IEnumerable<string> data)
+        private List<string> GetFiles(IEnumerable<string> data)
         {
             var files = new List<string>();
 
@@ -309,7 +315,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         /// <summary>
         ///     Returns true if file in given path is a directory.
         /// </summary>
-        private static bool IsDirectory(string path)
+        private bool IsDirectory(string path)
         {
             return (File.GetAttributes(path) & FileAttributes.Directory) == FileAttributes.Directory;
         }
