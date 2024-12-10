@@ -9,11 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="TagLibSharp" Version="2.3.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\AudioPlayerEngine\NAudioService.csproj" />
+    <ProjectReference Include="..\AudioPlayerEngine\PiggyAudioPlayer.NAudio.csproj" />
     <ProjectReference Include="..\PiggyAudioPlayer.Core\PiggyAudioPlayer.Core.csproj" />
   </ItemGroup>
 
