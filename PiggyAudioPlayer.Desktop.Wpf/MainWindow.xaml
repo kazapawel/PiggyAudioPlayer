@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:PiggyAudioPlayer.Wpf" 
         xmlns:controls="clr-namespace:PiggyAudioPlayer.Wpf.Controls" 
+        xmlns:viewmodels="clr-namespace:PiggyAudioPlayer.Core.ViewModels;assembly=PiggyAudioPlayer.Core" d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}"
         mc:Ignorable="d"
         Title="MainWindow"         
         MinWidth="370"
