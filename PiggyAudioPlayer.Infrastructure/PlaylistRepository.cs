@@ -1,6 +1,6 @@
 ﻿using PiggyAudioPlayer.Core.Models.Playlist;
 
-namespace PiggyAudioPlayer.Core.Infrastructure.Repositories
+namespace PiggyAudioPlayer.Infrastructure
 {
     public class PlaylistRepository : IPlaylistRepository
     {

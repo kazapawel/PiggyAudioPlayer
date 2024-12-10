@@ -5,8 +5,6 @@ VisualStudioVersion = 17.9.34728.123
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PiggyAudioPlayer.Wpf", "PiggyAudioPlayer.Desktop.Wpf\PiggyAudioPlayer.Wpf.csproj", "{E89E3D5B-444A-40A0-96FD-23683AF4D3C2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PiggyAudioPlayer.NAudio", "AudioPlayerEngine\PiggyAudioPlayer.NAudio.csproj", "{86AEEEB9-4060-438E-BB15-0588102EB18D}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiggyAudioPlayer.Core", "PiggyAudioPlayer.Core\PiggyAudioPlayer.Core.csproj", "{144CB3F4-19D4-467E-9FD2-6B1200EFF1F0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiggyAudioPlayer.Infrastructure", "PiggyAudioPlayer.Infrastructure\PiggyAudioPlayer.Infrastructure.csproj", "{B46561C7-ADA7-4CAA-9EC1-AA8AAE642E23}"
@@ -21,10 +19,6 @@ Global
 		{E89E3D5B-444A-40A0-96FD-23683AF4D3C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E89E3D5B-444A-40A0-96FD-23683AF4D3C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E89E3D5B-444A-40A0-96FD-23683AF4D3C2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{86AEEEB9-4060-438E-BB15-0588102EB18D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{86AEEEB9-4060-438E-BB15-0588102EB18D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{86AEEEB9-4060-438E-BB15-0588102EB18D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{86AEEEB9-4060-438E-BB15-0588102EB18D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{144CB3F4-19D4-467E-9FD2-6B1200EFF1F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{144CB3F4-19D4-467E-9FD2-6B1200EFF1F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{144CB3F4-19D4-467E-9FD2-6B1200EFF1F0}.Release|Any CPU.ActiveCfg = Release|Any CPU

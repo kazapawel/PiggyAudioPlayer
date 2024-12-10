@@ -9,7 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AudioPlayerEngine\PiggyAudioPlayer.NAudio.csproj" />
     <ProjectReference Include="..\PiggyAudioPlayer.Core\PiggyAudioPlayer.Core.csproj" />
   </ItemGroup>
 

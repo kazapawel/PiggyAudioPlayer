@@ -1,6 +1,6 @@
 ﻿using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 
-namespace PiggyAudioPlayer.Core.Infrastructure.Repositories
+namespace PiggyAudioPlayer.Infrastructure
 {
     public class AudioFileMetadataRepository : IAudioFileMetadataRepository
     {
