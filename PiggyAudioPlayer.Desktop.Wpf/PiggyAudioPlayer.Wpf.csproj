@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PiggyAudioPlayer.Core\PiggyAudioPlayer.Core.csproj" />
+    <ProjectReference Include="..\PiggyAudioPlayer.Infrastructure\PiggyAudioPlayer.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
