@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
+namespace PiggyAudioPlayer.Wpf.Controls
 {
     /// <summary>
     /// Interaction logic for AudioPlayer.xaml
@@ -34,7 +34,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         /// <summary>
         ///     Invokes UserControlLoadedCommand.
         /// </summary>
-        private void OnUserControlLoaded(object sender, System.Windows.RoutedEventArgs e)
+        private void OnUserControlLoaded(object sender, RoutedEventArgs e)
         {
             UserControlLoadedCommand?.Execute(null);
         }

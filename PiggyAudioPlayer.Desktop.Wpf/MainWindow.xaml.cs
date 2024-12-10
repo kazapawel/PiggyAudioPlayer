@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace PiggyAudioPlayer.Desktop.Wpf
+namespace PiggyAudioPlayer.Wpf
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using System.Windows.Data;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.View.Converters
+namespace PiggyAudioPlayer.Wpf.Converters
 {
     /// <summary>
     /// Used for disabling slider thumb when audio player is stopped.

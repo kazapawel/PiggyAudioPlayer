@@ -1,6 +1,6 @@
 ﻿using System.Windows.Controls;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
+namespace PiggyAudioPlayer.Wpf.Controls
 {
     /// <summary>
     /// Interaction logic for PlaylistItem.xaml

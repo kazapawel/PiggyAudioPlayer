@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
+namespace PiggyAudioPlayer.Wpf.Controls
 {
     /// <summary>
     /// Interaction logic for PositionSlider.xaml
@@ -16,8 +16,8 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         public double Value
         {
             get { return (double)GetValue(ValueProperty); }
-            set 
-            { 
+            set
+            {
                 SetValue(ValueProperty, value);
                 SetChildSliderValue(value); // binding is not working so do it manually
             }
@@ -54,7 +54,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
             var positionSlider = sender as PositionSlider;
             positionSlider.Value = positionSlider.SliderValue;
         }
-        
+
         /// <summary>
         ///     Parent for IsEnabled property.
         /// </summary>
@@ -77,7 +77,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         /// <summary>
         ///     Sets child slider value based on mouse/track position.
         /// </summary>
-        private void OnMouseMove(object sender, System.Windows.Input.MouseEventArgs e)
+        private void OnMouseMove(object sender, MouseEventArgs e)
         {
             var slider = sender as Slider;
 
@@ -113,9 +113,9 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
         {
             // to prevent unwanted slider update when slider is dragged by mouse
             // 0 check - when mouse is double clicked, state do not refresh fast enough so button is still seen as pressed
-            if (System.Windows.Input.Mouse.LeftButton == MouseButtonState.Pressed && value != 0 || value is double.NaN) 
+            if (Mouse.LeftButton == MouseButtonState.Pressed && value != 0 || value is double.NaN)
                 return;
-            
+
             childSlider.Value = value;
         }
     }

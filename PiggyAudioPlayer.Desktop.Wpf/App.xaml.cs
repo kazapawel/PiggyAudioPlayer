@@ -4,7 +4,7 @@ using PiggyAudioPlayer.Desktop.Wpf.UserSettings;
 using PiggyAudioPlayer.Infrastructure;
 using System.Windows;
 
-namespace PiggyAudioPlayer.Desktop.Wpf
+namespace PiggyAudioPlayer.Wpf
 {
     /// <summary>
     /// Interaction logic for App.xaml

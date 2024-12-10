@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
+namespace PiggyAudioPlayer.Wpf.Controls
 {
     /// <summary>
     /// Interaction logic for Playlist.xaml
@@ -77,7 +77,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
 
         public object DoubleClickedItem
         {
-            get { return (object)GetValue(DoubleClickedItemProperty); }
+            get { return GetValue(DoubleClickedItemProperty); }
             set { SetValue(DoubleClickedItemProperty, value); }
         }
         public static readonly DependencyProperty DoubleClickedItemProperty =
@@ -107,7 +107,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
 
         public object MovedItem
         {
-            get { return (object)GetValue(MovedItemProperty); }
+            get { return GetValue(MovedItemProperty); }
             set { SetValue(MovedItemProperty, value); }
         }
         public static readonly DependencyProperty MovedItemProperty =
@@ -120,7 +120,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
 
         public object TargetItem
         {
-            get { return (object)GetValue(TargetItemProperty); }
+            get { return GetValue(TargetItemProperty); }
             set { SetValue(TargetItemProperty, value); }
         }
         public static readonly DependencyProperty TargetItemProperty =
@@ -229,7 +229,7 @@ namespace PiggyAudioPlayer.Desktop.Wpf.View.Controls
 
             AddItemsToPlaylistAsync((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)).Await();
         }
-        
+
         /// <summary>
         ///     Reactions for key presses.
         /// </summary>
