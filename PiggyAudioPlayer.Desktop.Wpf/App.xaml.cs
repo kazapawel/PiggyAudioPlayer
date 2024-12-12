@@ -1,7 +1,7 @@
 ﻿using PiggyAudioPlayer.Core.Services;
 using PiggyAudioPlayer.Core.ViewModels;
-using PiggyAudioPlayer.Desktop.Wpf.UserSettings;
 using PiggyAudioPlayer.Infrastructure;
+using PiggyAudioPlayer.Wpf.UserSettings;
 using System.Windows;
 
 namespace PiggyAudioPlayer.Wpf
@@ -13,7 +13,8 @@ namespace PiggyAudioPlayer.Wpf
     {
         protected override void OnStartup(StartupEventArgs e)
         {
-            // services
+            // services:
+
             var audioPlayerService = new AudioPlayerService(new NAudioService());
             var playlistRepository = new PlaylistRepository();
             var metadataRepository = new AudioFileMetadataRepository();
@@ -21,10 +22,30 @@ namespace PiggyAudioPlayer.Wpf
             var audioProvider = new AudioProviderService();
             var userSettingsService = new UserSettingsService();
 
-            // viewmodels
-            var audioPlayerViewModel = new AudioPlayerViewModel(audioPlayerService, audioProvider, eventService);
-            var playlistViewModel = new PlaylistViewModel(playlistRepository, metadataRepository, audioPlayerService, eventService, audioProvider);
-            var audioFileViewModel = new AudioFileViewModel(audioPlayerService, audioProvider, metadataRepository);
+
+            // viewmodels:
+            
+            var audioPlayerViewModel = new AudioPlayerViewModel(
+                audioPlayerService, 
+                audioProvider, 
+                eventService
+            );
+
+            var playlistViewModel = new PlaylistViewModel(
+                playlistRepository, 
+                metadataRepository, 
+                audioPlayerService, 
+                eventService, 
+                audioProvider, 
+                userSettingsService
+            );
+
+            var audioFileViewModel = new AudioFileViewModel(
+                audioPlayerService, 
+                audioProvider, 
+                metadataRepository
+            );
+            
             var settingsViewModel = new SettingsViewModel();
 
             var mainViewModel = new MainViewModel(

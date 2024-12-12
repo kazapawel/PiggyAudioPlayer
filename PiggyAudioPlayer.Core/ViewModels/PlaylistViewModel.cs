@@ -22,8 +22,6 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private readonly AudioProviderService _audioProvider;
         private readonly IPlaylistSettingsProvider _playlistSettings;
 
-        //private readonly UserSettingsService _userSettingsService;
-
         /// <summary>
         ///     Random track index generating
         /// </summary>
@@ -135,11 +133,10 @@ namespace PiggyAudioPlayer.Core.ViewModels
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
             LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, _playlistSettings);
-            SavePlaylistCommand = new SavePlaylistAsyncCommand(this, _playlistRepository, _userSettingsService);
-            
+            SavePlaylistCommand = new SavePlaylistAsyncCommand(this, _playlistRepository, _playlistSettings);
+            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _metadataRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
-            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _metadataRepository);
 
             _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStoppedPreview;
