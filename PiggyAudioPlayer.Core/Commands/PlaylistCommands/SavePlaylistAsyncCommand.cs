@@ -1,5 +1,6 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.Models.Playlist;
+using PiggyAudioPlayer.Core.Services.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
@@ -8,25 +9,25 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IPlaylistRepository _playlistRepository;
-        //private readonly UserSettingsService _userSettingsService;
+        private readonly IPlaylistSettingsProvider _playlistSettings;
 
         public SavePlaylistAsyncCommand(
             PlaylistViewModel playlistViewModel,
-            IPlaylistRepository playlistRepository
-        //UserSettingsService userSettingsService
+            IPlaylistRepository playlistRepository,
+            IPlaylistSettingsProvider playlistSettings
         )
         {
             _playlistViewModel = playlistViewModel;
             _playlistRepository = playlistRepository;
-            //_userSettingsService = userSettingsService;
+            _playlistSettings = playlistSettings;
         }
 
         protected override async Task ExecuteAsync(object parameter)
         {
             await _playlistRepository.SavePlaylistAsync(new Playlist
             {
-                Path = string.Empty,// _userSettingsService.PlaylistPath,
-                Name = "my playlist", // from viewmodel
+                Path = _playlistSettings.PlaylistPath,
+                Name = "my playlist", // TO DO: get from viewmodel
                 Items = _playlistViewModel.PlaylistItems.Select(item => item.Path).ToArray(),
             });
         }
