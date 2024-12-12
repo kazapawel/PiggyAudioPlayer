@@ -18,7 +18,11 @@ namespace PiggyAudioPlayer.Wpf.UserSettings
         public string PlaylistPath
         {
             get => _playlistSettings.Path;
-            set => _playlistSettings.Path = value;
+            set
+            {
+                _playlistSettings.Path = value;
+                SaveSettings();
+            }
         }
 
         public UserSettingsService()

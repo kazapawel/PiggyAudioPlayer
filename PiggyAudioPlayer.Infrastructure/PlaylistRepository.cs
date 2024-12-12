@@ -12,6 +12,11 @@ namespace PiggyAudioPlayer.Infrastructure
             return playlist;
         }
 
+        public void SavePlaylist(Playlist playList)
+        {
+            File.WriteAllLines(playList.Path, playList.Items);
+        }
+
         public async Task SavePlaylistAsync(Playlist playlist)
         {
             await File.WriteAllLinesAsync(playlist.Path, playlist.Items);

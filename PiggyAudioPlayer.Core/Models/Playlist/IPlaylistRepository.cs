@@ -4,5 +4,6 @@
     {
         Task<Playlist> GetPlaylistByPathAsync(string path);
         Task SavePlaylistAsync(Playlist playList);
+        void SavePlaylist(Playlist playList);
     }
 }

@@ -1,0 +1,35 @@
+﻿using PiggyAudioPlayer.Core.Commands.Base;
+using PiggyAudioPlayer.Core.Models.Playlist;
+using PiggyAudioPlayer.Core.Services.Interfaces;
+using PiggyAudioPlayer.Core.ViewModels;
+
+namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
+{
+    public class SavePlaylistCommand : CommandBase
+    {
+        private readonly PlaylistViewModel _playlistViewModel;
+        private readonly IPlaylistRepository _playlistRepository;
+        private readonly IPlaylistSettingsProvider _playlistSettings;
+
+        public SavePlaylistCommand(
+            PlaylistViewModel playlistViewModel,
+            IPlaylistRepository playlistRepository,
+            IPlaylistSettingsProvider playlistSettings
+        )
+        {
+            _playlistViewModel = playlistViewModel;
+            _playlistRepository = playlistRepository;
+            _playlistSettings = playlistSettings;
+        }
+
+        public override void Execute(object parameter)
+        {
+            _playlistRepository.SavePlaylist(new Playlist
+            {
+                Path = _playlistSettings.PlaylistPath,
+                Name = "my playlist", // TO DO: get from viewmodel
+                Items = _playlistViewModel.PlaylistItems.Select(item => item.Path).ToArray(),
+            });
+        }
+    }
+}
