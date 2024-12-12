@@ -3,7 +3,7 @@
 namespace PiggyAudioPlayer.Core.ViewModels
 {
     /// <summary>
-    /// Viewmodel updater class. It uses DispatcherTimer to update viewmodel properties every time interval.
+    /// Viewmodel updater class. It uses System.Timers.Timer to update viewmodel properties every time interval.
     /// </summary>
     public class AudioPlayerUpdateService
     {
@@ -17,23 +17,16 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _viewModel = viewModel;
 
             _timer = new Timer { Interval = 1000 };
-            _timer.Elapsed += TimerTick;
+            _timer.Elapsed += OnElapsed;
         }
 
         public void StartTimer()
         {
             _timer.Start();
 
-            // updates total time on startup
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeTotal));
-
-            // updates current time on startup
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeCurrent));
-
-            // updates audio position
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.Position));
-
-            // updates state flag
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.IsNotStopped));
         }
 
@@ -41,25 +34,15 @@ namespace PiggyAudioPlayer.Core.ViewModels
         {
             _timer?.Stop();
 
-            // updates total time
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeTotal));
-
-            // updates current time
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeCurrent));
-
-            // updates audio position
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.Position));
-
-            // updates state flag
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.IsNotStopped));
         }
 
-        private void TimerTick(object? sender, EventArgs e)
+        private void OnElapsed(object? sender, EventArgs e)
         {
-            // updates current time
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.TimeCurrent));
-
-            // updates position
             _viewModel.NotifyPropertyChanged(nameof(_viewModel.Position));
         }
     }
