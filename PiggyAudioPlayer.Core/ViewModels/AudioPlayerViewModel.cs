@@ -4,6 +4,7 @@ using PiggyAudioPlayer.Core.Services;
 using PiggyAudioPlayer.Core.Services.Interfaces;
 using System.Windows.Input;
 
+
 namespace PiggyAudioPlayer.Core.ViewModels
 {
     public class AudioPlayerViewModel : ViewModelBase
@@ -13,7 +14,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderService _audioProvider;
-        private readonly ITimerService _timerService;
+        private readonly AudioPlayerUpdateService _timerService;
         //private readonly UserSettingsService _userSettingsService;
 
         #endregion
@@ -95,7 +96,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _audioPlayerService = audioPlayerService;
             _audioProvider = audioProvider;
             _eventService = eventService;
-            //_timerService = new TimerService(this);
+            _timerService = new AudioPlayerUpdateService(this);
             //_userSettingsService = userSettingsService;
 
             PlayPauseAudioCommand = new PlayAudioAsyncCommand(_audioPlayerService, _audioProvider, _eventService);
@@ -111,6 +112,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
             _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
+
+            
         }
 
         private void OnLoadedTrackChanged()

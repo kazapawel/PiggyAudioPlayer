@@ -1,23 +1,23 @@
-﻿using PiggyAudioPlayer.Core.ViewModels;
-using System.Windows.Threading;
+﻿using Timer = System.Timers.Timer;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.ViewModels
+namespace PiggyAudioPlayer.Core.ViewModels
 {
     /// <summary>
     /// Viewmodel updater class. It uses DispatcherTimer to update viewmodel properties every time interval.
     /// </summary>
-    public class TimerService
+    public class AudioPlayerUpdateService
     {
-        private readonly DispatcherTimer _timer;
+        private readonly Timer _timer;
         private readonly AudioPlayerViewModel _viewModel;
 
-        public TimerService(AudioPlayerViewModel viewModel)
+        public AudioPlayerUpdateService(
+            AudioPlayerViewModel viewModel
+        )
         {
             _viewModel = viewModel;
 
-            _timer = new DispatcherTimer();
-            _timer.Tick += new EventHandler(TimerTick);
-            _timer.Interval = new TimeSpan(0, 0, 1);
+            _timer = new Timer { Interval = 1000 };
+            _timer.Elapsed += TimerTick;
         }
 
         public void StartTimer()

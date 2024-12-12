@@ -22,7 +22,6 @@ namespace PiggyAudioPlayer.Wpf
             var audioProvider = new AudioProviderService();
             var userSettingsService = new UserSettingsService();
 
-
             // viewmodels:
             
             var audioPlayerViewModel = new AudioPlayerViewModel(
