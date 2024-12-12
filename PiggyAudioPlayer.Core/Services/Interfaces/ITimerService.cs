@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Core.Interfaces
+﻿namespace PiggyAudioPlayer.Core.Services.Interfaces
 {
     public interface ITimerService
     {

@@ -6,12 +6,12 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
     public class PlayAudioAsyncCommand : CommandBaseAsync
     {
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly AudioProviderStore _audioProvider;
+        private readonly AudioProviderService _audioProvider;
         private readonly AudioPlayerExtendedEventService _eventService;
 
         public PlayAudioAsyncCommand(
             AudioPlayerService audioPlayerService,
-            AudioProviderStore audioProvider,
+            AudioProviderService audioProvider,
             AudioPlayerExtendedEventService eventService
         )
         {

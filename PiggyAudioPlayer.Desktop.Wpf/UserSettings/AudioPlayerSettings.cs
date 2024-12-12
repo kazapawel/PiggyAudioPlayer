@@ -1,6 +1,6 @@
 ﻿using System.Configuration;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.UserSettings
+namespace PiggyAudioPlayer.Wpf.UserSettings
 {
     public class AudioPlayerSettings : ConfigurationSection
     {

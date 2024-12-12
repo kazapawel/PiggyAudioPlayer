@@ -1,5 +1,5 @@
 ﻿using NAudio.Wave;
-using PiggyAudioPlayer.Core.Interfaces;
+using PiggyAudioPlayer.Core.Services.Interfaces;
 using PiggyAudioPlayer.Infrastructure.Exceptions;
 
 namespace PiggyAudioPlayer.Infrastructure

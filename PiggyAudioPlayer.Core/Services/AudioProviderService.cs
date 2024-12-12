@@ -1,6 +1,6 @@
 ﻿namespace PiggyAudioPlayer.Core.Services
 {
-    public class AudioProviderStore
+    public class AudioProviderService
     {
         private string _path;
 

@@ -18,7 +18,7 @@ namespace PiggyAudioPlayer.Wpf
             var playlistRepository = new PlaylistRepository();
             var metadataRepository = new AudioFileMetadataRepository();
             var eventService = new AudioPlayerExtendedEventService();
-            var audioProvider = new AudioProviderStore();
+            var audioProvider = new AudioProviderService();
             var userSettingsService = new UserSettingsService();
 
             // viewmodels

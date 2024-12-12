@@ -1,8 +1,9 @@
-﻿using System.Configuration;
+﻿using PiggyAudioPlayer.Core.Services.Interfaces;
+using System.Configuration;
 
-namespace PiggyAudioPlayer.Desktop.Wpf.UserSettings
+namespace PiggyAudioPlayer.Wpf.UserSettings
 {
-    public class UserSettingsService
+    public class UserSettingsService : IPlaylistSettingsProvider
     {
         private Configuration _configuration;
         private AudioPlayerSettings _audioPlayerSettings;

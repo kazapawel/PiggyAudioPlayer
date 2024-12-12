@@ -8,7 +8,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
     {
         private AudioFileMetadata _model;
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly AudioProviderStore _audioProviderStore;
+        private readonly AudioProviderService _audioProviderStore;
         private readonly IAudioFileMetadataRepository _metadataRepository;
         public string Title => (_model?.Title ?? _model?.FileName) ?? string.Empty;
         public string Artist => _model?.Artist ?? string.Empty;
@@ -24,7 +24,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         public AudioFileViewModel(
             AudioPlayerService audioPlayerService,
-            AudioProviderStore audioProviderStore,
+            AudioProviderService audioProviderStore,
             IAudioFileMetadataRepository metadataRepository
         )
         {

@@ -1,4 +1,4 @@
-﻿using PiggyAudioPlayer.Core.Interfaces;
+﻿using PiggyAudioPlayer.Core.Services.Interfaces;
 
 namespace PiggyAudioPlayer.Core.Services
 {
@@ -67,22 +67,6 @@ namespace PiggyAudioPlayer.Core.Services
 
             AudioPlaybackStarted?.Invoke();
         }
-
-        //public async Task PlayAudioAsync(string path)
-        //{
-        //    // get parameters: path, volume, device_number, latency
-        //    AudioPlaybackStartedPreview?.Invoke();
-
-        //    _audioPlayerState = AudioPlayerState.Playing;
-
-        //    await _audioEngine.InitAsync();
-
-        //    _audioEngine.PlayAudio(path, (float)(_volume / 100));
-
-        //    _cachedLength = _audioEngine.AudioLength; // caching
-
-        //    AudioPlaybackStarted?.Invoke();
-        //}
 
         public void PauseAudio()
         {

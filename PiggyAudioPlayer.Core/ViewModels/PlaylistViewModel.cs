@@ -2,6 +2,7 @@
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.Models.Playlist;
 using PiggyAudioPlayer.Core.Services;
+using PiggyAudioPlayer.Core.Services.Interfaces;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Timers;
@@ -18,7 +19,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private readonly IAudioFileMetadataRepository _metadataRepository;
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly AudioProviderStore _audioProvider;
+        private readonly AudioProviderService _audioProvider;
+        private readonly IPlaylistSettingsProvider _playlistSettings;
+
         //private readonly UserSettingsService _userSettingsService;
 
         /// <summary>
@@ -114,8 +117,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
             IAudioFileMetadataRepository metadataRepository,
             AudioPlayerService audioPlayerService,
             AudioPlayerExtendedEventService eventService,
-            AudioProviderStore audioProvider
-        //UserSettingsService userSettingsService
+            AudioProviderService audioProvider,
+            IPlaylistSettingsProvider playlistSettings
+
         )
         {
             _playlistRepository = playlistRepository;
@@ -123,14 +127,14 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _audioPlayerService = audioPlayerService;
             _eventService = eventService;
             _audioProvider = audioProvider;
-            //_userSettingsService = userSettingsService;
+            _playlistSettings = playlistSettings;
 
             _random = new Random();
 
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
-            //LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, _userSettingsService);
+            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, _playlistSettings);
             //SavePlaylistCommand = new SavePlaylistAsyncCommand(this, _playlistRepository, _userSettingsService);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);

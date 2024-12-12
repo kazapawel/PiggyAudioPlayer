@@ -1,7 +1,7 @@
 ﻿using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Core.Extensions;
-using PiggyAudioPlayer.Core.Interfaces;
 using PiggyAudioPlayer.Core.Services;
+using PiggyAudioPlayer.Core.Services.Interfaces;
 using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Core.ViewModels
@@ -12,7 +12,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly AudioProviderStore _audioProvider;
+        private readonly AudioProviderService _audioProvider;
         private readonly ITimerService _timerService;
         //private readonly UserSettingsService _userSettingsService;
 
@@ -87,7 +87,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            AudioProviderStore audioProvider,
+            AudioProviderService audioProvider,
             AudioPlayerExtendedEventService eventService
         //UserSettingsService userSettingsService
         )
