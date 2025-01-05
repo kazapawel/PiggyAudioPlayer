@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using PiggyAudioPlayer.Core.ViewModels;
+using System.Windows;
 
 namespace PiggyAudioPlayer.Wpf
 {

@@ -3,7 +3,7 @@ using System.Configuration;
 
 namespace PiggyAudioPlayer.Wpf.UserSettings
 {
-    public class UserSettingsService : IPlaylistSettingsProvider
+    public class UserSettingsService : IPlaylistSettingsProvider, IAudioPlayerSettingsProvider
     {
         private Configuration _configuration;
         private AudioPlayerSettings _audioPlayerSettings;
@@ -12,7 +12,11 @@ namespace PiggyAudioPlayer.Wpf.UserSettings
         public double Volume
         {
             get => _audioPlayerSettings.Volume;
-            set => _audioPlayerSettings.Volume = value;
+            set
+            {
+                _audioPlayerSettings.Volume = value;
+                SaveSettings();
+            }
         }
 
         public string PlaylistPath

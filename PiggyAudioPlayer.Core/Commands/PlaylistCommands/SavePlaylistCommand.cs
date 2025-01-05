@@ -27,7 +27,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             _playlistRepository.SavePlaylist(new Playlist
             {
                 Path = _playlistSettings.PlaylistPath,
-                Name = "my playlist", // TO DO: get from viewmodel
+                Name = "my playlist", // TO DO: get from settings viewmodel via store
                 Items = _playlistViewModel.PlaylistItems.Select(item => item.Path).ToArray(),
             });
         }

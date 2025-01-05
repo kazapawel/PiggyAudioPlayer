@@ -7,21 +7,20 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
     public class SaveUserSettingsCommand : CommandBase
     {
         private readonly AudioPlayerViewModel _audioPlayerViewModel;
-        private readonly IUserSettings _userSettingsService;
+        private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
 
         public SaveUserSettingsCommand(
-            AudioPlayerViewModel audioPlayerViewModel
-            //IUserSettingsService userSettingsService
-            )
+            AudioPlayerViewModel audioPlayerViewModel,
+            IAudioPlayerSettingsProvider audioPlayerSettings
+        )
         {
             _audioPlayerViewModel = audioPlayerViewModel;
-            //_userSettingsService = userSettingsService;
+            _audioPlayerSettings = audioPlayerSettings;
         }
 
         public override void Execute(object parameter)
         {
-            //_userSettingsService.Volume = _audioPlayerViewModel.Volume;
-            //_userSettingsService.SaveSettings();
+            _audioPlayerSettings.Volume = _audioPlayerViewModel.Volume;
         }
     }
 }
