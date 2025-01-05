@@ -112,8 +112,6 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
             _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
-
-            
         }
 
         private void OnLoadedTrackChanged()

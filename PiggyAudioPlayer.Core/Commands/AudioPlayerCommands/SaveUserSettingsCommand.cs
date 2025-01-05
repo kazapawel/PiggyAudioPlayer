@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
+using PiggyAudioPlayer.Core.Services.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels;
 
 namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
@@ -6,7 +7,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
     public class SaveUserSettingsCommand : CommandBase
     {
         private readonly AudioPlayerViewModel _audioPlayerViewModel;
-        //private readonly UserSettingsService _userSettingsService;
+        private readonly IUserSettings _userSettingsService;
 
         public SaveUserSettingsCommand(
             AudioPlayerViewModel audioPlayerViewModel

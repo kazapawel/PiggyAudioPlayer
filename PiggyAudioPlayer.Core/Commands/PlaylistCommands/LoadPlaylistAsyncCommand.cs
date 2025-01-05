@@ -30,7 +30,8 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(_playlistSettings.PlaylistPath))
+                if (string.IsNullOrWhiteSpace(_playlistSettings.PlaylistPath)
+                    || !File.Exists(_playlistSettings.PlaylistPath))
                 {
                     _playlistSettings.PlaylistPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "default piggy playlist.txt");
                     return;
