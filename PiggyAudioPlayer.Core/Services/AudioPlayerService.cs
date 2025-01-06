@@ -1,4 +1,4 @@
-﻿using PiggyAudioPlayer.Core.Services.Interfaces;
+﻿using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
 namespace PiggyAudioPlayer.Core.Services
 {

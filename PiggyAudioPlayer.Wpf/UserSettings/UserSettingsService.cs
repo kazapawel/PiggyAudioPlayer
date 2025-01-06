@@ -1,4 +1,4 @@
-﻿using PiggyAudioPlayer.Core.Services.Interfaces;
+﻿using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using System.Configuration;
 
 namespace PiggyAudioPlayer.Wpf.UserSettings

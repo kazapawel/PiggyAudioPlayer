@@ -1,7 +1,6 @@
 ﻿using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Core.Extensions;
 using PiggyAudioPlayer.Core.Services;
-using PiggyAudioPlayer.Core.Services.Interfaces;
 using System.Windows.Input;
 
 
