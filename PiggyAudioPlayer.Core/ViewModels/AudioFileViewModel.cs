@@ -1,6 +1,8 @@
 ﻿using PiggyAudioPlayer.Core.Extensions;
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
-using PiggyAudioPlayer.Core.Services;
+using PiggyAudioPlayer.Core.ViewModels.Base;
+using PiggyAudioPlayer.Core.ViewModels.Services;
+using PiggyAudioPlayer.Core.ViewModels.Stores;
 
 namespace PiggyAudioPlayer.Core.ViewModels
 {
@@ -8,7 +10,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
     {
         private AudioFileMetadata _model;
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly AudioProviderService _audioProviderStore;
+        private readonly AudioProviderStore _audioProviderStore;
         private readonly IAudioFileMetadataRepository _metadataRepository;
         public string Title => (_model?.Title ?? _model?.FileName) ?? string.Empty;
         public string Artist => _model?.Artist ?? string.Empty;
@@ -24,7 +26,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         public AudioFileViewModel(
             AudioPlayerService audioPlayerService,
-            AudioProviderService audioProviderStore,
+            AudioProviderStore audioProviderStore,
             IAudioFileMetadataRepository metadataRepository
         )
         {

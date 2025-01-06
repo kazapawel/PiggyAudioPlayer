@@ -15,7 +15,7 @@ namespace PiggyAudioPlayer.Wpf.UserSettings
             set
             {
                 _audioPlayerSettings.Volume = value;
-                SaveSettings();
+                SaveSettings(); // TO DO: not here
             }
         }
 
@@ -25,7 +25,7 @@ namespace PiggyAudioPlayer.Wpf.UserSettings
             set
             {
                 _playlistSettings.Path = value;
-                SaveSettings();
+                SaveSettings(); // TO DO: not here
             }
         }
 

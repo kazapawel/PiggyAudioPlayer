@@ -1,4 +1,6 @@
-﻿namespace PiggyAudioPlayer.Core.ViewModels
+﻿using PiggyAudioPlayer.Core.ViewModels.Base;
+
+namespace PiggyAudioPlayer.Core.ViewModels
 {
     public class MainViewModel : ViewModelBase
     {

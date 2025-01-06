@@ -1,7 +1,9 @@
 ﻿using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Core.Extensions;
-using PiggyAudioPlayer.Core.Services;
+using PiggyAudioPlayer.Core.ViewModels.Base;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
+using PiggyAudioPlayer.Core.ViewModels.Services;
+using PiggyAudioPlayer.Core.ViewModels.Stores;
 using System.Windows.Input;
 
 
@@ -13,7 +15,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly AudioProviderService _audioProvider;
+        private readonly AudioProviderStore _audioProvider;
         private readonly AudioPlayerUpdateService _timerService;
         
         private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
@@ -89,7 +91,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
-            AudioProviderService audioProvider,
+            AudioProviderStore audioProvider,
             AudioPlayerExtendedEventService eventService,
 
             IAudioPlayerSettingsProvider audioPlayerSettings
@@ -101,7 +103,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _timerService = new AudioPlayerUpdateService(this);
             _audioPlayerSettings = audioPlayerSettings;
 
-            PlayPauseAudioCommand = new PlayAudioAsyncCommand(_audioPlayerService, _audioProvider, _eventService);
+            PlayPauseAudioCommand = new PlayPauseAudioCommandAsync(_audioPlayerService, _audioProvider, _eventService);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);

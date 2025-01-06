@@ -1,6 +1,6 @@
 ﻿using Timer = System.Timers.Timer;
 
-namespace PiggyAudioPlayer.Core.ViewModels
+namespace PiggyAudioPlayer.Core.ViewModels.Services
 {
     /// <summary>
     /// Viewmodel updater class. It uses System.Timers.Timer to update viewmodel properties every time interval.

@@ -1,8 +1,10 @@
 ﻿using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.Models.Playlist;
-using PiggyAudioPlayer.Core.Services;
+using PiggyAudioPlayer.Core.ViewModels.Base;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
+using PiggyAudioPlayer.Core.ViewModels.Services;
+using PiggyAudioPlayer.Core.ViewModels.Stores;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Timers;
@@ -19,7 +21,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private readonly IAudioFileMetadataRepository _metadataRepository;
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly AudioProviderService _audioProvider;
+        private readonly AudioProviderStore _audioProvider;
         private readonly IPlaylistSettingsProvider _playlistSettings;
 
         /// <summary>
@@ -115,7 +117,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             IAudioFileMetadataRepository metadataRepository,
             AudioPlayerService audioPlayerService,
             AudioPlayerExtendedEventService eventService,
-            AudioProviderService audioProvider,
+            AudioProviderStore audioProvider,
             IPlaylistSettingsProvider playlistSettings
 
         )

@@ -1,5 +1,6 @@
-﻿using PiggyAudioPlayer.Core.Services;
-using PiggyAudioPlayer.Core.ViewModels;
+﻿using PiggyAudioPlayer.Core.ViewModels;
+using PiggyAudioPlayer.Core.ViewModels.Services;
+using PiggyAudioPlayer.Core.ViewModels.Stores;
 using PiggyAudioPlayer.Infrastructure;
 using PiggyAudioPlayer.Wpf.UserSettings;
 using System.Windows;
@@ -19,7 +20,7 @@ namespace PiggyAudioPlayer.Wpf
             var playlistRepository = new PlaylistRepository();
             var metadataRepository = new AudioFileMetadataRepository();
             var eventService = new AudioPlayerExtendedEventService();
-            var audioProvider = new AudioProviderService();
+            var audioProvider = new AudioProviderStore();
             var userSettingsService = new UserSettingsService();
 
             // viewmodels:
@@ -27,7 +28,8 @@ namespace PiggyAudioPlayer.Wpf
             var audioPlayerViewModel = new AudioPlayerViewModel(
                 audioPlayerService, 
                 audioProvider, 
-                eventService
+                eventService,
+                userSettingsService
             );
 
             var playlistViewModel = new PlaylistViewModel(

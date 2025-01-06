@@ -1,6 +1,6 @@
 ﻿using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
-namespace PiggyAudioPlayer.Core.Services
+namespace PiggyAudioPlayer.Core.ViewModels.Services
 {
     /// <summary>
     ///     Enum representing audio playback state.

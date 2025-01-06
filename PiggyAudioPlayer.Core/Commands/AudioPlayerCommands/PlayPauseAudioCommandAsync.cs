@@ -1,17 +1,18 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
-using PiggyAudioPlayer.Core.Services;
+using PiggyAudioPlayer.Core.ViewModels.Services;
+using PiggyAudioPlayer.Core.ViewModels.Stores;
 
 namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 {
-    public class PlayAudioAsyncCommand : CommandBaseAsync
+    public class PlayPauseAudioCommandAsync : CommandBaseAsync
     {
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly AudioProviderService _audioProvider;
+        private readonly AudioProviderStore _audioProvider;
         private readonly AudioPlayerExtendedEventService _eventService;
 
-        public PlayAudioAsyncCommand(
+        public PlayPauseAudioCommandAsync(
             AudioPlayerService audioPlayerService,
-            AudioProviderService audioProvider,
+            AudioProviderStore audioProvider,
             AudioPlayerExtendedEventService eventService
         )
         {

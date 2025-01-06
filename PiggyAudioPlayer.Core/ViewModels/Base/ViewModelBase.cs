@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace PiggyAudioPlayer.Core.ViewModels
+namespace PiggyAudioPlayer.Core.ViewModels.Base
 {
     public class ViewModelBase : INotifyPropertyChanged
     {

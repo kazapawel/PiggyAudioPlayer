@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Core.Services
+﻿namespace PiggyAudioPlayer.Core.ViewModels.Services
 {
     /// <summary>
     ///     Service for invoking additional audio playback events.
