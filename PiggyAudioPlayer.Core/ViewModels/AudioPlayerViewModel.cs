@@ -16,7 +16,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private readonly AudioProviderService _audioProvider;
         private readonly AudioPlayerUpdateService _timerService;
         
-        private readonly IAudioPlayerSettingsProvider _settingsService;
+        private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
 
         #endregion
         #region Properties
@@ -92,22 +92,21 @@ namespace PiggyAudioPlayer.Core.ViewModels
             AudioProviderService audioProvider,
             AudioPlayerExtendedEventService eventService,
 
-            IAudioPlayerSettingsProvider settingsService
+            IAudioPlayerSettingsProvider audioPlayerSettings
         )
         {
             _audioPlayerService = audioPlayerService;
             _audioProvider = audioProvider;
             _eventService = eventService;
             _timerService = new AudioPlayerUpdateService(this);
-
-            _settingsService = settingsService;
+            _audioPlayerSettings = audioPlayerSettings;
 
             PlayPauseAudioCommand = new PlayAudioAsyncCommand(_audioPlayerService, _audioProvider, _eventService);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);
-            //LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _userSettingsService);
-            //SaveUserSettingsCommand = new SaveUserSettingsCommand(this, _userSettingsService);
+            LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _audioPlayerSettings);
+            SaveUserSettingsCommand = new SaveUserSettingsCommand(this, _audioPlayerSettings);
 
             _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
             _audioPlayerService.AudioPlaybackPaused += OnAudioPlaybackPaused;
