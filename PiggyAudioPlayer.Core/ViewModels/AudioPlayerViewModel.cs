@@ -1,6 +1,7 @@
 ﻿using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Core.Extensions;
 using PiggyAudioPlayer.Core.Services;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using System.Windows.Input;
 
 
@@ -9,12 +10,13 @@ namespace PiggyAudioPlayer.Core.ViewModels
     public class AudioPlayerViewModel : ViewModelBase
     {
         #region PrivateFields
-
+        
         private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderService _audioProvider;
         private readonly AudioPlayerUpdateService _timerService;
-        //private readonly UserSettingsService _userSettingsService;
+        
+        private readonly IAudioPlayerSettingsProvider _settingsService;
 
         #endregion
         #region Properties
@@ -88,15 +90,17 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public AudioPlayerViewModel(
             AudioPlayerService audioPlayerService,
             AudioProviderService audioProvider,
-            AudioPlayerExtendedEventService eventService
-        //UserSettingsService userSettingsService
+            AudioPlayerExtendedEventService eventService,
+
+            IAudioPlayerSettingsProvider settingsService
         )
         {
             _audioPlayerService = audioPlayerService;
             _audioProvider = audioProvider;
             _eventService = eventService;
             _timerService = new AudioPlayerUpdateService(this);
-            //_userSettingsService = userSettingsService;
+
+            _settingsService = settingsService;
 
             PlayPauseAudioCommand = new PlayAudioAsyncCommand(_audioPlayerService, _audioProvider, _eventService);
             StopAudioCommand = new StopAudioCommand(_audioPlayerService);

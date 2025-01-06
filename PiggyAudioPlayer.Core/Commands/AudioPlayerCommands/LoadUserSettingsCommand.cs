@@ -1,25 +1,26 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.ViewModels;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
 namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 {
     public class LoadUserSettingsCommand : CommandBase
     {
         private readonly AudioPlayerViewModel _audioPlayerViewModel;
-        //private readonly UserSettingsService _userSettingsService;
+        private readonly IAudioPlayerSettingsProvider _settingsService;
 
         public LoadUserSettingsCommand(
-            AudioPlayerViewModel audioPlayerViewModel
-            //UserSettingsService userSettingsService
-            )
+            AudioPlayerViewModel audioPlayerViewModel,
+            IAudioPlayerSettingsProvider settingsService
+        )
         {
             _audioPlayerViewModel = audioPlayerViewModel;
-            //_userSettingsService = userSettingsService;
+            _settingsService = settingsService;
         }
 
         public override void Execute(object parameter)
         {
-            //_audioPlayerViewModel.Volume = _userSettingsService.Volume;
+            _audioPlayerViewModel.Volume = _settingsService.Volume;
         }
     }
 }
