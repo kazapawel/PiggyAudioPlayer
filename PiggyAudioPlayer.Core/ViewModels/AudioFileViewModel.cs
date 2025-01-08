@@ -2,14 +2,13 @@
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.ViewModels.Base;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
-using PiggyAudioPlayer.Core.ViewModels.Services;
 
 namespace PiggyAudioPlayer.Core.ViewModels
 {
     public class AudioFileViewModel : ViewModelBase
     {
         private AudioFileMetadata _model;
-        private readonly AudioPlayerService _audioPlayerService;
+        private readonly AudioPlayerEventService _eventService;
         private readonly AudioProviderStore _audioProviderStore;
         private readonly IAudioFileMetadataRepository _metadataRepository;
         public string Title => (_model?.Title ?? _model?.FileName) ?? string.Empty;
@@ -25,18 +24,18 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public string FileProperties => $"{_model.Description} | {(_model.AudioChannels > 1 ? "stereo" : "mono")} | {_model.AudioSampleRate} Hz | {_model.BitsPerSample}";
 
         public AudioFileViewModel(
-            AudioPlayerService audioPlayerService,
+            IAudioFileMetadataRepository metadataRepository,
             AudioProviderStore audioProviderStore,
-            IAudioFileMetadataRepository metadataRepository
+            AudioPlayerEventService eventService
         )
         {
-            _audioProviderStore = audioProviderStore;
-            _audioPlayerService = audioPlayerService;
             _metadataRepository = metadataRepository;
+            _audioProviderStore = audioProviderStore;
+            _eventService = eventService;
 
-            _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
-            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackStopped;
+            _eventService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
+            _eventService.AudioPlaybackStopped += OnAudioPlaybackStopped;
+            _eventService.AudioPlaybackEnded += OnAudioPlaybackStopped;
         }
 
         private void OnAudioPlaybackStartedPreview()
@@ -58,9 +57,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         public override void Dispose()
         {
-            _audioPlayerService.AudioPlaybackStartedPreview -= OnAudioPlaybackStartedPreview;
-            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackStopped;
+            _eventService.AudioPlaybackStartedPreview -= OnAudioPlaybackStartedPreview;
+            _eventService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
+            _eventService.AudioPlaybackEnded -= OnAudioPlaybackStopped;
 
             base.Dispose();
         }
