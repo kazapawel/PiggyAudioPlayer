@@ -50,6 +50,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
                 {
                     _viewModel.AudioPlayerState = AudioPlayerState.Paused;
                     _audioPlayerService.PauseAudio();
+
                     _eventService.PublishAudioPlaybackPaused();
                 }
 
@@ -58,6 +59,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
                 {
                     _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                     _audioPlayerService.ResumeAudio();
+
                     _eventService.PublishAudioPlaybackStarted();
                 }
             }

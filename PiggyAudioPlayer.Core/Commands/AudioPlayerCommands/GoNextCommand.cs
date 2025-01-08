@@ -14,7 +14,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         public GoNextCommand(
             AudioPlayerViewModel viewModel,
-            AudioPlayerService audioPlayerService,
+            IAudioPlayerService audioPlayerService,
             AudioPlayerEventService eventService
         )
         {

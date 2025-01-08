@@ -9,21 +9,37 @@ using System.Windows.Input;
 
 namespace PiggyAudioPlayer.Core.ViewModels
 {
+    /// <summary>
+    ///     Enum representing audio playback state.
+    /// </summary>
+    public enum AudioPlayerState
+    {
+        Stopped = 0,
+        Playing = 1,
+        Paused = 2,
+    }
+
     public class AudioPlayerViewModel : ViewModelBase
     {
         #region PrivateFields
         
-        private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly AudioProviderStore _audioProvider;
-        private readonly AudioPlayerUpdateService _timerService;
         
         private readonly IAudioPlayerService _audioPlayerService;
         private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
 
+        private readonly AudioProviderStore _audioProvider;
+        private readonly AudioPlayerEventService _eventService;
+        
+        private readonly AudioPlayerUpdateService _timerService;
+
         private AudioPlayerState _audioPlayerState;
+        
         #endregion
         #region Properties
 
+        /// <summary>
+        ///     Audio playback state.
+        /// </summary>
         public AudioPlayerState AudioPlayerState 
         {
             get => _audioPlayerState;
@@ -36,6 +52,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
                 NotifyPropertyChanged(nameof(AudioPlayerState));
             }
         }
+        
         /// <summary>
         ///     Current time of loaded audio content.
         /// </summary>
@@ -104,20 +121,19 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             IAudioPlayerService audioPlayerService,
+            IAudioPlayerSettingsProvider audioPlayerSettings,
             AudioProviderStore audioProvider,
-            AudioPlayerExtendedEventService eventService,
-
-            IAudioPlayerSettingsProvider audioPlayerSettings
+            AudioPlayerEventService eventService
         )
         {
             _audioPlayerService = audioPlayerService;
+            _audioPlayerSettings = audioPlayerSettings;
             _audioProvider = audioProvider;
             _eventService = eventService;
             _timerService = new AudioPlayerUpdateService(this);
-            _audioPlayerSettings = audioPlayerSettings;
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommandAsync(_audioPlayerService, _audioProvider, _eventService);
-            StopAudioCommand = new StopAudioCommand(_audioPlayerService);
+            PlayPauseAudioCommand = new PlayPauseAudioCommandAsync(this, _audioPlayerService, _audioProvider, _eventService);
+            StopAudioCommand = new StopAudioCommand(this, _audioPlayerService, _eventService);
             GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);
             LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _audioPlayerSettings);

@@ -2,15 +2,7 @@
 
 namespace PiggyAudioPlayer.Core.ViewModels.Services
 {
-    /// <summary>
-    ///     Enum representing audio playback state.
-    /// </summary>
-    public enum AudioPlayerState
-    {
-        Stopped = 0,
-        Playing = 1,
-        Paused = 2,
-    }
+    
 
     public class AudioPlayerService : IAudioPlayerService
     {

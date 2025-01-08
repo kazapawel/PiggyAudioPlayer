@@ -1,6 +1,7 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels.Services;
 
 namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
@@ -8,12 +9,12 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
     public class GoPreviousCommand : CommandBase
     {
         private readonly AudioPlayerViewModel _viewModel;
-        private readonly AudioPlayerService _audioPlayerService;
+        private readonly IAudioPlayerService _audioPlayerService;
         private readonly AudioPlayerEventService _eventService;
 
         public GoPreviousCommand(
             AudioPlayerViewModel viewModel,
-            AudioPlayerService audioPlayerService,
+            IAudioPlayerService audioPlayerService,
             AudioPlayerEventService eventService
         )
         {
