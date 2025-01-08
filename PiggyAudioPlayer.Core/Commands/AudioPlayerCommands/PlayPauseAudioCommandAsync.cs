@@ -8,19 +8,19 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 {
     public class PlayPauseAudioCommandAsync : CommandBaseAsync
     {
-        private readonly AudioPlayerViewModel _audioPlayerViewModel;
+        private readonly AudioPlayerViewModel _viewModel;
         private readonly IAudioPlayerService _audioPlayerService;
         private readonly AudioProviderStore _audioProvider;
         private readonly AudioPlayerEventService _eventService;
 
         public PlayPauseAudioCommandAsync(
-            AudioPlayerViewModel audioPlayerViewModel,
+            AudioPlayerViewModel viewModel,
             AudioPlayerService audioPlayerService,
             AudioProviderStore audioProvider,
             AudioPlayerEventService eventService
         )
         {
-            _audioPlayerViewModel = audioPlayerViewModel;
+            _viewModel = viewModel;
             _audioPlayerService = audioPlayerService;
             _audioProvider = audioProvider;
             _eventService = eventService;
@@ -31,7 +31,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
             try
             {
                 // play if stopped
-                if (_audioPlayerViewModel.AudioPlayerState == AudioPlayerState.Stopped)
+                if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
                     if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
                     {
@@ -46,11 +46,11 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
                 }
 
                 // pause audio
-                else if (_audioPlayerViewModel.AudioPlayerState == AudioPlayerState.Playing)
+                else if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
                     _audioPlayerService.PauseAudio();
 
                 // resume paused
-                else if (_audioPlayerViewModel.AudioPlayerState == AudioPlayerState.Paused)
+                else if (_viewModel.AudioPlayerState == AudioPlayerState.Paused)
                     _audioPlayerService.ResumeAudio();
             }
             catch (Exception)

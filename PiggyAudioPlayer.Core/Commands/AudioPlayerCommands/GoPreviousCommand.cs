@@ -1,5 +1,6 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.ViewModels;
+using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Services;
 
 namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
@@ -8,12 +9,12 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
     {
         private readonly AudioPlayerViewModel _viewModel;
         private readonly AudioPlayerService _audioPlayerService;
-        private readonly AudioPlayerExtendedEventService _eventService;
+        private readonly AudioPlayerEventService _eventService;
 
         public GoPreviousCommand(
             AudioPlayerViewModel viewModel,
             AudioPlayerService audioPlayerService,
-            AudioPlayerExtendedEventService eventService
+            AudioPlayerEventService eventService
         )
         {
             _viewModel = viewModel;
@@ -23,13 +24,13 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         public override void Execute(object parameter)
         {
-            if (!_audioPlayerService.IsStopped)
+            if (_viewModel.AudioPlayerState != AudioPlayerState.Stopped)
                 _audioPlayerService.StopAudio();
 
             if (_viewModel.ShuffleOn)
-                _eventService.RequestRandomTrackEventPublish();
+                _eventService.PublishRequestRandomTrackEvent();
             else
-                _eventService.RequestPreviousTrackEventPublish();
+                _eventService.PublishRequestPreviousTrackEvent();
         }
     }
 }
