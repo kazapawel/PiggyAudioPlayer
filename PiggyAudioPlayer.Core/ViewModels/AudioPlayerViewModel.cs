@@ -139,10 +139,10 @@ namespace PiggyAudioPlayer.Core.ViewModels
             LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _audioPlayerSettings);
             SaveUserSettingsCommand = new SaveUserSettingsCommand(this, _audioPlayerSettings);
 
-            //_audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
-            //_audioPlayerService.AudioPlaybackPaused += OnAudioPlaybackPaused;
-            //_audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
-            //_audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
+            _eventService.AudioPlaybackStarted += OnAudioPlaybackStarted;
+            _eventService.AudioPlaybackPaused += OnAudioPlaybackPaused;
+            _eventService.AudioPlaybackStopped += OnAudioPlaybackStopped;
+            _eventService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
             _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
         }
@@ -154,7 +154,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         private async Task OnLoadedAsync()
         {
-            if (IsNotStopped)
+            if (AudioPlayerState != AudioPlayerState.Stopped)
                 _audioPlayerService.StopAudio();
 
             if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
@@ -196,10 +196,10 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public override void Dispose()
         {
-            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
-            _audioPlayerService.AudioPlaybackPaused -= OnAudioPlaybackPaused;
-            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
+            _eventService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
+            _eventService.AudioPlaybackPaused -= OnAudioPlaybackPaused;
+            _eventService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
+            _eventService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
 
             _audioProvider.LoadedTrackChanged -= OnLoadedTrackChanged;
 
