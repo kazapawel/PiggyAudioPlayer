@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Core.ViewModels.Stores
+﻿namespace PiggyAudioPlayer.Core.ViewModels.Communication
 {
     public class AudioProviderStore
     {

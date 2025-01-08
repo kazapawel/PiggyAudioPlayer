@@ -12,7 +12,7 @@ namespace PiggyAudioPlayer.Core.ViewModels.Services
         Paused = 2,
     }
 
-    public class AudioPlayerService
+    public class AudioPlayerService : IAudioPlayerService
     {
         private readonly IAudioEngine _audioEngine;
         private AudioPlayerState _audioPlayerState;

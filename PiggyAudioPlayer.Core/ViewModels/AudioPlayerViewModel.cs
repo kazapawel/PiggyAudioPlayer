@@ -1,9 +1,9 @@
 ﻿using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Core.Extensions;
 using PiggyAudioPlayer.Core.ViewModels.Base;
+using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels.Services;
-using PiggyAudioPlayer.Core.ViewModels.Stores;
 using System.Windows.Input;
 
 
@@ -13,21 +13,29 @@ namespace PiggyAudioPlayer.Core.ViewModels
     {
         #region PrivateFields
         
-        private readonly AudioPlayerService _audioPlayerService;
         private readonly AudioPlayerExtendedEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
         private readonly AudioPlayerUpdateService _timerService;
         
+        private readonly IAudioPlayerService _audioPlayerService;
         private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
 
+        private AudioPlayerState _audioPlayerState;
         #endregion
         #region Properties
 
-        /// <summary>
-        ///     Flag indicating that audio playback is playing or paused.
-        /// </summary>
-        public bool IsNotStopped => !_audioPlayerService.IsStopped;
+        public AudioPlayerState AudioPlayerState 
+        {
+            get => _audioPlayerState;
+            set
+            {
+                if (value == _audioPlayerState)
+                    return;
 
+                _audioPlayerState = value;
+                NotifyPropertyChanged(nameof(AudioPlayerState));
+            }
+        }
         /// <summary>
         ///     Current time of loaded audio content.
         /// </summary>
@@ -74,6 +82,11 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public bool ShuffleOn { get; set; }
 
+        /// <summary>
+        ///     Flag indicating that audio playback is playing or paused.
+        /// </summary>
+        //public bool IsNotStopped => !_audioPlayerService.IsStopped;
+
         #endregion
         #region Commands
 
@@ -90,7 +103,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         ///     Default constructor.
         /// </summary>
         public AudioPlayerViewModel(
-            AudioPlayerService audioPlayerService,
+            IAudioPlayerService audioPlayerService,
             AudioProviderStore audioProvider,
             AudioPlayerExtendedEventService eventService,
 
@@ -110,10 +123,10 @@ namespace PiggyAudioPlayer.Core.ViewModels
             LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _audioPlayerSettings);
             SaveUserSettingsCommand = new SaveUserSettingsCommand(this, _audioPlayerSettings);
 
-            _audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
-            _audioPlayerService.AudioPlaybackPaused += OnAudioPlaybackPaused;
-            _audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
-            _audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
+            //_audioPlayerService.AudioPlaybackStarted += OnAudioPlaybackStarted;
+            //_audioPlayerService.AudioPlaybackPaused += OnAudioPlaybackPaused;
+            //_audioPlayerService.AudioPlaybackStopped += OnAudioPlaybackStopped;
+            //_audioPlayerService.AudioPlaybackEnded += OnAudioPlaybackEnded;
 
             _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
         }

@@ -1,8 +1,8 @@
 ﻿using PiggyAudioPlayer.Core.Extensions;
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.ViewModels.Base;
+using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Services;
-using PiggyAudioPlayer.Core.ViewModels.Stores;
 
 namespace PiggyAudioPlayer.Core.ViewModels
 {

@@ -2,9 +2,9 @@
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.Models.Playlist;
 using PiggyAudioPlayer.Core.ViewModels.Base;
+using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels.Services;
-using PiggyAudioPlayer.Core.ViewModels.Stores;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Timers;

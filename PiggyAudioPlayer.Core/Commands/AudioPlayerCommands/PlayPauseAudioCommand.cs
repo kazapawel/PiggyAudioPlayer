@@ -1,6 +1,6 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
+using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Services;
-using PiggyAudioPlayer.Core.ViewModels.Stores;
 
 namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 {
