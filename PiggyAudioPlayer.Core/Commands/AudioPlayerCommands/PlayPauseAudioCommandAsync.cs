@@ -15,7 +15,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         public PlayPauseAudioCommandAsync(
             AudioPlayerViewModel viewModel,
-            AudioPlayerService audioPlayerService,
+            IAudioPlayerService audioPlayerService,
             AudioProviderStore audioProvider,
             AudioPlayerEventService eventService
         )
@@ -28,14 +28,14 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         protected override async Task ExecuteAsync(object parameter)
         {
-            try
+            try // maybe switch
             {
                 // play if stopped
                 if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 {
                     if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
                     {
-                        _eventService.PublishRequestFirstTrackEvent();
+                        _eventService.PublishRequestFirstTrackEvent(); // this can be before if
                     }
                     else
                     {
@@ -47,11 +47,19 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
                 // pause audio
                 else if (_viewModel.AudioPlayerState == AudioPlayerState.Playing)
+                {
+                    _viewModel.AudioPlayerState = AudioPlayerState.Paused;
                     _audioPlayerService.PauseAudio();
+                    _eventService.PublishAudioPlaybackPaused();
+                }
 
                 // resume paused
                 else if (_viewModel.AudioPlayerState == AudioPlayerState.Paused)
+                {
+                    _viewModel.AudioPlayerState = AudioPlayerState.Playing;
                     _audioPlayerService.ResumeAudio();
+                    _eventService.PublishAudioPlaybackStarted();
+                }
             }
             catch (Exception)
             {

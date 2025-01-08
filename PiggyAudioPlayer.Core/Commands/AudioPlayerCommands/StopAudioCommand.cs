@@ -1,11 +1,12 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels.Services;
 
 namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 {
     public class StopAudioCommand : CommandBase
     {
-        private readonly AudioPlayerService _audioPlayerService;
+        private readonly IAudioPlayerService _audioPlayerService;
 
         public StopAudioCommand(AudioPlayerService audioPlayerService)
         {
@@ -14,7 +15,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         public override void Execute(object parameter)
         {
-            if (_audioPlayerService.IsStopped)
+            if ()
                 return;
 
             _audioPlayerService.StopAudio();

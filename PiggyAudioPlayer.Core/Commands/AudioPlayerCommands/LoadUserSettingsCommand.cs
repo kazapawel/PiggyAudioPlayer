@@ -6,21 +6,21 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 {
     public class LoadUserSettingsCommand : CommandBase
     {
-        private readonly AudioPlayerViewModel _audioPlayerViewModel;
+        private readonly AudioPlayerViewModel _viewModel;
         private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
 
         public LoadUserSettingsCommand(
-            AudioPlayerViewModel audioPlayerViewModel,
+            AudioPlayerViewModel viewModel,
             IAudioPlayerSettingsProvider audioPlayerSettings
         )
         {
-            _audioPlayerViewModel = audioPlayerViewModel;
+            _viewModel = viewModel;
             _audioPlayerSettings = audioPlayerSettings;
         }
 
         public override void Execute(object parameter)
         {
-            _audioPlayerViewModel.Volume = _audioPlayerSettings.Volume;
+            _viewModel.Volume = _audioPlayerSettings.Volume;
         }
     }
 }
