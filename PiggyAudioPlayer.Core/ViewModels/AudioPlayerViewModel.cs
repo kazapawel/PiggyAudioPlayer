@@ -159,7 +159,15 @@ namespace PiggyAudioPlayer.Core.ViewModels
             if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
                 return;
 
-            await _audioPlayerService.PlayAudioAsync(_audioProvider.LoadedAudioPath);
+            _eventService.PublishAudioPlaybackStartedPreview();
+
+            AudioPlayerState = AudioPlayerState.Playing;
+            //_viewModel.Lenght
+
+            _audioPlayerService.Initialize(); // TO DO: async
+            _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath, Volume);
+
+            _eventService.PublishAudioPlaybackStarted();
         }
 
         private void OnAudioPlaybackStarted()
@@ -185,9 +193,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _timerService.StopTimer();
 
             if (ShuffleOn)
-                _eventService.RequestRandomTrackEventPublish();
+                _eventService.PublishRequestRandomTrackEvent();
             else
-                _eventService.RequestNextTrackEventPublish();
+                _eventService.PublishRequestNextTrackEvent();
         }
 
         /// <summary>

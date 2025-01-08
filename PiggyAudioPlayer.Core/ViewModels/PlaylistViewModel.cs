@@ -19,10 +19,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         private readonly IPlaylistRepository _playlistRepository;
         private readonly IAudioFileMetadataRepository _metadataRepository;
-        private readonly AudioPlayerService _audioPlayerService;
-        private readonly AudioPlayerExtendedEventService _eventService;
-        private readonly AudioProviderStore _audioProvider;
         private readonly IPlaylistSettingsProvider _playlistSettings;
+        private readonly AudioPlayerEventService _eventService;
+        private readonly AudioProviderStore _audioProvider;
 
         /// <summary>
         ///     Random track index generating
@@ -115,19 +114,16 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public PlaylistViewModel(
             IPlaylistRepository playlistRepository,
             IAudioFileMetadataRepository metadataRepository,
-            AudioPlayerService audioPlayerService,
-            AudioPlayerExtendedEventService eventService,
+            IPlaylistSettingsProvider playlistSettings,
             AudioProviderStore audioProvider,
-            IPlaylistSettingsProvider playlistSettings
-
+            AudioPlayerEventService eventService
         )
         {
             _playlistRepository = playlistRepository;
             _metadataRepository = metadataRepository;
-            _audioPlayerService = audioPlayerService;
-            _eventService = eventService;
-            _audioProvider = audioProvider;
             _playlistSettings = playlistSettings;
+            _audioProvider = audioProvider;
+            _eventService = eventService;
 
             _random = new Random();
 
@@ -140,8 +136,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
 
-            _audioPlayerService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
-            _audioPlayerService.AudioPlaybackStoppedPreview += OnAudioPlaybackStoppedPreview;
+            _eventService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
+            _eventService.AudioPlaybackStoppedPreview += OnAudioPlaybackStoppedPreview;
 
             _eventService.RequestFirstTrackEvent += OnRequestFirstTrackEvent;
             _eventService.RequestNextTrackEvent += OnRequestNextTrackEvent;
@@ -325,10 +321,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public override void Dispose()
         {
-            _audioPlayerService.AudioPlaybackStarted -= OnAudioPlaybackStartedPreview;
-            _audioPlayerService.AudioPlaybackStopped -= OnAudioPlaybackStoppedPreview;
-            _audioPlayerService.AudioPlaybackStoppedPreview -= OnAudioPlaybackStoppedPreview;
-
+            _eventService.AudioPlaybackStarted -= OnAudioPlaybackStartedPreview;
+            _eventService.AudioPlaybackStopped -= OnAudioPlaybackStoppedPreview;
+            _eventService.AudioPlaybackStoppedPreview -= OnAudioPlaybackStoppedPreview;
             _eventService.RequestFirstTrackEvent -= OnRequestFirstTrackEvent;
             _eventService.RequestNextTrackEvent -= OnRequestNextTrackEvent;
             _eventService.RequestPreviousTrackEvent -= OnRequestPreviousTrackEvent;
