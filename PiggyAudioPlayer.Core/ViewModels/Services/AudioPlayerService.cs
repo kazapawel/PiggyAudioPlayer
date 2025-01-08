@@ -4,7 +4,7 @@ namespace PiggyAudioPlayer.Core.ViewModels.Services
 {
     
 
-    public class AudioPlayerService : IAudioPlayerService
+    public class AudioPlayerService// : IAudioPlayerService
     {
         private readonly IAudioEngine _audioEngine;
         private AudioPlayerState _audioPlayerState;

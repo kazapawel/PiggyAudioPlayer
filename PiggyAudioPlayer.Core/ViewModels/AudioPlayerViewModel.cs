@@ -23,7 +23,6 @@ namespace PiggyAudioPlayer.Core.ViewModels
     {
         #region PrivateFields
         
-        
         private readonly IAudioPlayerService _audioPlayerService;
         private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
 

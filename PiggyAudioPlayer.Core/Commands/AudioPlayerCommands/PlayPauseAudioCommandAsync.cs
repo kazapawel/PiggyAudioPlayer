@@ -3,6 +3,7 @@ using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels.Services;
+using System.IO;
 
 namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 {
@@ -40,6 +41,12 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
                     else
                     {
                         // async init then sync play
+                        _eventService.PublishAudioPlaybackStartedPreview();
+
+                        _viewModel.AudioPlayerState = AudioPlayerState.Playing;
+                        
+                        _audioPlayerService.Initialize(); // async
+                        _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath, _viewModel.Volume);// (float)(_volume / 100));
                         await _audioPlayerService.PlayAudioAsync(_audioProvider.LoadedAudioPath);
                     }
 
