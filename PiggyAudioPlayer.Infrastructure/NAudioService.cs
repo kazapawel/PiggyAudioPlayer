@@ -10,16 +10,70 @@ namespace PiggyAudioPlayer.Infrastructure
         private WaveOutEvent? _outputDevice;
         private MediaFoundationReader? _audioFileReader; // wave stream
         private bool _stoppedBeforeEnd;
+        private double _volume;
+        private long _cachedLength; // this is for slightly better performance
 
-        private float _volume;
-
-        private MediaFoundationReader? _audioFileReader2; // wave stream
-        private CancellationTokenSource _cancellationTokenSource;
+        //private MediaFoundationReader? _audioFileReader2; // wave stream
+        //private CancellationTokenSource _cancellationTokenSource;
 
         #endregion
+        #region Properties
+
+        public double Volume {
+            get => _volume;
+            set
+            {
+                _volume = value;
+
+                if (_outputDevice is null)
+                    return;
+
+                _outputDevice.Volume = (float)(_volume / 100);
+            }
+        }
+
+        public double Position {
+            get 
+            {
+                return _outputDevice is null || _audioFileReader is null
+                    ? 0
+                    : (double)(_audioFileReader.Position * 100) / _cachedLength;
+            }
+            set
+            {
+                if (_outputDevice != null && _audioFileReader != null)
+                    _audioFileReader.Position = (long)value * (_cachedLength / 100);
+            }
+        }
+
+        public TimeSpan CurrentTime {
+            get
+            {
+                return _audioFileReader != null
+                    ? _audioFileReader.CurrentTime
+                    : TimeSpan.Zero;
+            }
+        }
+
+        public TimeSpan TotalTime {
+            get
+            {
+                return _audioFileReader != null
+                    ? _audioFileReader.TotalTime
+                    : TimeSpan.Zero;
+            }
+        }
 
         public event EventHandler AudioEnded;
 
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
         public async Task LoadAudioAsync(string path)
         {
             if (string.IsNullOrWhiteSpace(path))
@@ -60,7 +114,6 @@ namespace PiggyAudioPlayer.Infrastructure
                 //throw;
             }
         }
-        #region PlaybackMethods
 
         /// <summary>
         ///     Plays audio loaded into _audioFileReader.
@@ -70,10 +123,11 @@ namespace PiggyAudioPlayer.Infrastructure
             if (_outputDevice is null || _audioFileReader is null)
                 return; // maybe throw init first exception
 
-            _outputDevice.Volume = _volume;
+            _outputDevice.Volume = (float)(_volume / 100);
+            _cachedLength = _audioFileReader.Length;
+
             _outputDevice?.Play();
         }
-
 
         /// <summary>
         ///     Pauses currently playing audio.
@@ -103,6 +157,7 @@ namespace PiggyAudioPlayer.Infrastructure
                 return;
 
             _stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
+            _cachedLength = 0; // reset cache
 
             _outputDevice?.Stop();
 
@@ -111,49 +166,6 @@ namespace PiggyAudioPlayer.Infrastructure
 
         #endregion
 
-        #region PropertiesMethods
-
-        public double GetAudioVolume()
-        {
-            return _volume;
-        }
-
-        public void SetAudioVolume(double volume)
-        {
-            _volume = (float)(_volume / 100);
-
-            if (_outputDevice is null)
-                return;
-
-            _outputDevice.Volume = _volume;
-        }
-
-        public TimeSpan GetAudioCurrentTime()
-        {
-            throw new NotImplementedException();
-        }
-
-        public double GetAudioPosition()
-        {
-            throw new NotImplementedException();
-        }
-
-        public TimeSpan GetAudioTotalTime()
-        {
-            throw new NotImplementedException();
-        }
-
-        
-
-
-        public void SetAudioPosition(double value)
-        {
-            throw new NotImplementedException();
-        }
-
-        
-
-        #endregion
         #region PrivateMethods
         private async Task InitAsync(CancellationToken token)
         {
@@ -186,6 +198,11 @@ namespace PiggyAudioPlayer.Infrastructure
 
             _outputDevice = null;
             _audioFileReader = null;
+        }
+
+        public void PlayAudio(string path, double volume)
+        {
+            throw new NotImplementedException();
         }
 
         #endregion
