@@ -4,10 +4,10 @@
     {
         double Volume { get; set; }
         double Position { get; set; }
-        TimeSpan CurrentTime { get; set; }
-        TimeSpan TotalTime { get; set; }
+        TimeSpan CurrentTime { get;}
+        TimeSpan TotalTime { get; }
         Task LoadAudioAsync(string path); // maybe initialize async
-        void PlayAudio(string path, double volume);
+        void PlayAudio();
         void PauseAudio();
         void ResumeAudio();
         void StopAudio();

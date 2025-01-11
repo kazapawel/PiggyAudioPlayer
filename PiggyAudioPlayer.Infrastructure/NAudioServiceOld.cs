@@ -1,6 +1,5 @@
 ﻿using NAudio.Wave;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
-using PiggyAudioPlayer.Infrastructure.Exceptions;
 
 namespace PiggyAudioPlayer.Infrastructure
 {
@@ -87,8 +86,8 @@ namespace PiggyAudioPlayer.Infrastructure
         /// <exception cref="AudioPathNotSetException"></exception>
         public void PlayAudio(string path, float volume)
         {
-            if (string.IsNullOrWhiteSpace(path))
-                throw new AudioPathNotSetException(); // maybe just argument null
+            //if (string.IsNullOrWhiteSpace(path))
+            //    throw new AudioPathNotSetException(); // maybe just argument null
 
             try
             {
@@ -121,8 +120,8 @@ namespace PiggyAudioPlayer.Infrastructure
         /// <exception cref="AudioPathNotSetException"></exception>
         public async Task PlayAudioAsync(string path, float volume)
         {
-            if (string.IsNullOrWhiteSpace(path))
-                throw new AudioPathNotSetException();
+            //if (string.IsNullOrWhiteSpace(path))
+            //    throw new AudioPathNotSetException();
 
             try
             {

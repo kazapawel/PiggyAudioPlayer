@@ -55,22 +55,22 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// <summary>
         ///     Current time of loaded audio content.
         /// </summary>
-        public string TimeCurrent => _audioPlayerService.GetAudioCurrentTime().ToString(@"h\:mm\:ss");
+        public string TimeCurrent => _audioPlayerService.CurrentTime.ToString(@"h\:mm\:ss");
 
         /// <summary>
         ///     Total time of loaded audio content.
         /// </summary>
-        public string TimeTotal => _audioPlayerService.GetAudioTotalTime().ToString(@"h\:mm\:ss");
+        public string TimeTotal => _audioPlayerService.TotalTime.ToString(@"h\:mm\:ss");
 
         /// <summary>
         ///     Audio position relative to audio's length. Represented as "percentage".
         /// </summary>
         public double Position
         {
-            get => _audioPlayerService.GetAudioPosition();
+            get => _audioPlayerService.Position;
             set
             {
-                _audioPlayerService.SetAudioPosition(value);
+                _audioPlayerService.Position = value;
                 NotifyPropertyChanged(nameof(TimeCurrent));
             }
         }
@@ -80,10 +80,10 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public double Volume
         {
-            get => _audioPlayerService.GetAudioVolume();
+            get => _audioPlayerService.Volume;
             set
             {
-                _audioPlayerService.SetAudioVolume(value);
+                _audioPlayerService.Volume = value;
                 NotifyPropertyChanged(nameof(Volume));
             }
         }
@@ -164,8 +164,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
             AudioPlayerState = AudioPlayerState.Playing;
             //_viewModel.Lenght
 
-            _audioPlayerService.Initialize(); // TO DO: async
-            _audioPlayerService.PlayAudio(_audioProvider.LoadedAudioPath, Volume);
+            _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath); // TO DO: async
+            _audioPlayerService.PlayAudio();
 
             _eventService.PublishAudioPlaybackStarted();
         }
