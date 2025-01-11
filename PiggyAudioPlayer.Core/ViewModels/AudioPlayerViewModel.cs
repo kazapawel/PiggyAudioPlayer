@@ -49,6 +49,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
                 _audioPlayerState = value;
                 NotifyPropertyChanged(nameof(AudioPlayerState));
+                NotifyPropertyChanged(nameof(IsNotStopped));
             }
         }
         
@@ -101,7 +102,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// <summary>
         ///     Flag indicating that audio playback is playing or paused.
         /// </summary>
-        //public bool IsNotStopped => !_audioPlayerService.IsStopped;
+        public bool IsNotStopped => _audioPlayerState != AudioPlayerState.Stopped;
 
         #endregion
         #region Commands
