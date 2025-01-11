@@ -36,18 +36,16 @@ namespace PiggyAudioPlayer.Infrastructure
                 //    return;
                 //}
 
-                _cancellationTokenSource = new CancellationTokenSource();
+                //_cancellationTokenSource = new CancellationTokenSource();
                 _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
                 _outputDevice.PlaybackStopped += OnPlaybackStopped;
                 _audioFileReader = new MediaFoundationReader(path);
 
-                //await Task.Run(() => Init(_cancellationTokenSource.Token));
-                
+                _outputDevice.Init(_audioFileReader);
+                //await InitAsync(_cancellationTokenSource.Token);
 
-                await InitAsync(_cancellationTokenSource.Token);//.ConfigureAwait(false);
-
-                if (_cancellationTokenSource.IsCancellationRequested)
-                    return;
+                //if (_cancellationTokenSource.IsCancellationRequested)
+                //    return;
 
                 
             }
@@ -62,7 +60,11 @@ namespace PiggyAudioPlayer.Infrastructure
                 //throw;
             }
         }
+        #region PlaybackMethods
 
+        /// <summary>
+        ///     Plays audio loaded into _audioFileReader.
+        /// </summary>
         public void PlayAudio()
         {
             if (_outputDevice is null || _audioFileReader is null)
@@ -72,9 +74,58 @@ namespace PiggyAudioPlayer.Infrastructure
             _outputDevice?.Play();
         }
 
-        private async Task InitAsync(CancellationToken token)
+
+        /// <summary>
+        ///     Pauses currently playing audio.
+        /// </summary>
+        public void PauseAudio()
         {
-            await Task.Run(() => _outputDevice.Init(_audioFileReader), token);
+            if (_outputDevice?.PlaybackState == PlaybackState.Playing)
+                _outputDevice.Pause();
+        }
+
+        /// <summary>
+        /// Resumes playback of paused audio.
+        /// </summary>
+        public void ResumeAudio()
+        {
+            // unpause audio    
+            if (_outputDevice?.PlaybackState == PlaybackState.Paused)
+                _outputDevice.Play();
+        }
+
+        /// <summary>
+        ///     Stops currently playing audio.
+        /// </summary>
+        public void StopAudio()
+        {
+            if (_outputDevice?.PlaybackState == PlaybackState.Stopped)
+                return;
+
+            _stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
+
+            _outputDevice?.Stop();
+
+            DisposeDevices();
+        }
+
+        #endregion
+
+        #region PropertiesMethods
+
+        public double GetAudioVolume()
+        {
+            return _volume;
+        }
+
+        public void SetAudioVolume(double volume)
+        {
+            _volume = (float)(_volume / 100);
+
+            if (_outputDevice is null)
+                return;
+
+            _outputDevice.Volume = _volume;
         }
 
         public TimeSpan GetAudioCurrentTime()
@@ -92,46 +143,22 @@ namespace PiggyAudioPlayer.Infrastructure
             throw new NotImplementedException();
         }
 
-        public double GetAudioVolume()
-        {
-            throw new NotImplementedException();
-        }
-
-       
-        public void PauseAudio()
-        {
-            throw new NotImplementedException();
-        }
-
         
 
-        public void ResumeAudio()
-        {
-            throw new NotImplementedException();
-        }
 
         public void SetAudioPosition(double value)
         {
             throw new NotImplementedException();
         }
 
-        public void SetAudioVolume(double volume)
-        {
-            _volume = (float)(_volume / 100);
+        
 
-            if (_outputDevice is null)
-                return;
-
-            _outputDevice.Volume = _volume;
-        }
-
-        public void StopAudio()
-        {
-            throw new NotImplementedException();
-        }
-
-
+        #endregion
         #region PrivateMethods
+        private async Task InitAsync(CancellationToken token)
+        {
+            await Task.Run(() => _outputDevice.Init(_audioFileReader), token);
+        }
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
         {
