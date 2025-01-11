@@ -60,9 +60,8 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
             _eventService.PublishAudioPlaybackStartedPreview();
 
             _viewModel.AudioPlayerState = AudioPlayerState.Playing;
-            //_viewModel.Lenght
 
-            _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath); // TO DO: async
+            await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);
             _audioPlayerService.PlayAudio();
 
             _eventService.PublishAudioPlaybackStarted();

@@ -4,7 +4,6 @@ using PiggyAudioPlayer.Core.Models.Playlist;
 using PiggyAudioPlayer.Core.ViewModels.Base;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
-using PiggyAudioPlayer.Core.ViewModels.Services;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Timers;
@@ -200,14 +199,14 @@ namespace PiggyAudioPlayer.Core.ViewModels
             if (_loadedItem is not null)
                 _loadedItem.IsPlaying = true;
 
-            _debounceTimer.Stop();
-            _callFlag = true;
-            _debounceTimer.Start();
+            //_debounceTimer.Stop();
+            //_callFlag = true;
+            //_debounceTimer.Start();
 
             // uncomment this if _debounceTimer is not used:
-            //_audioProvider.LoadedAudioPath = LoadedItem is null
-            //    ? String.Empty
-            //    : LoadedItem.Path;
+            _audioProvider.LoadedAudioPath = _loadedItem is null
+                ? String.Empty
+                : _loadedItem.Path;
         }
 
         private void OnRequestPreviousTrackEvent()
@@ -234,14 +233,14 @@ namespace PiggyAudioPlayer.Core.ViewModels
             if (_loadedItem is not null)
                 _loadedItem.IsPlaying = true;
 
-            _debounceTimer.Stop();
-            _callFlag = true;
-            _debounceTimer.Start();
+            //_debounceTimer.Stop();
+            //_callFlag = true;
+            //_debounceTimer.Start();
 
             // uncomment this if _debounceTimer is not used:
-            //_audioProvider.LoadedAudioPath = LoadedItem is null
-            //    ? String.Empty
-            //    : LoadedItem.Path;
+            _audioProvider.LoadedAudioPath = _loadedItem is null
+                ? String.Empty
+                : _loadedItem.Path;
         }
 
         private void OnRequestRandomTrackEvent()

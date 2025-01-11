@@ -90,18 +90,19 @@ namespace PiggyAudioPlayer.Infrastructure
                 //    return;
                 //}
 
-                //_cancellationTokenSource = new CancellationTokenSource();
                 _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
                 _outputDevice.PlaybackStopped += OnPlaybackStopped;
                 _audioFileReader = new MediaFoundationReader(path);
 
-                _outputDevice.Init(_audioFileReader);
-                //await InitAsync(_cancellationTokenSource.Token);
+                using var cancellationTokenSource = new CancellationTokenSource();
+                await InitAsync(cancellationTokenSource.Token);
+                
+                //_outputDevice.Init(_audioFileReader);
 
                 //if (_cancellationTokenSource.IsCancellationRequested)
                 //    return;
 
-                
+
             }
             catch (Exception e)
             {
@@ -198,11 +199,6 @@ namespace PiggyAudioPlayer.Infrastructure
 
             _outputDevice = null;
             _audioFileReader = null;
-        }
-
-        public void PlayAudio(string path, double volume)
-        {
-            throw new NotImplementedException();
         }
 
         #endregion
