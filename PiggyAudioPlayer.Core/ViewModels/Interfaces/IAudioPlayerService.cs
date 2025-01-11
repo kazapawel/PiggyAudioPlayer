@@ -2,7 +2,7 @@
 {
     public interface IAudioPlayerService
     {
-        void Initialize();
+        Task LoadAudioAsync(string path); // maybe initializeasync
         void PlayAudio(string path, double volume);
         void PauseAudio();
         void ResumeAudio();
@@ -14,6 +14,6 @@
         double GetAudioPosition();
         TimeSpan GetAudioCurrentTime();
         TimeSpan GetAudioTotalTime();
+        event EventHandler AudioEnded;
     }
-
 }

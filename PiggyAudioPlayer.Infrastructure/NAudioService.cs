@@ -1,12 +1,9 @@
 ﻿using NAudio.Wave;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
-using PiggyAudioPlayer.Infrastructure.Exceptions;
 
 namespace PiggyAudioPlayer.Infrastructure
 {
-    // Wrapper class around NAudio.
-    // Maybe change method names from audio to stream
-    public class NAudioService : IAudioEngine
+    public class NAudioService : IAudioPlayerService
     {
         #region PrivateFields
 
@@ -14,126 +11,30 @@ namespace PiggyAudioPlayer.Infrastructure
         private MediaFoundationReader? _audioFileReader; // wave stream
         private bool _stoppedBeforeEnd;
 
+        private float _volume;
+
         private MediaFoundationReader? _audioFileReader2; // wave stream
         private CancellationTokenSource _cancellationTokenSource;
+
         #endregion
-        #region Properties
 
-        public long AudioPosition
-        {
-            get
-            {
-                return _outputDevice is null || _audioFileReader is null
-                    ? 0
-                    : _audioFileReader.Position;
-            }
-            set
-            {
-                if (_outputDevice != null && _audioFileReader != null)
-                    _audioFileReader.Position = value;
-            }
-        }
-
-        public long AudioLength
-        {
-            get
-            {
-                return _outputDevice is null || _audioFileReader is null
-                    ? 0
-                    : _audioFileReader.Length;
-            }
-        }
-
-        public TimeSpan AudioCurrentTime
-        {
-            get
-            {
-                return _audioFileReader != null
-                    ? _audioFileReader.CurrentTime
-                    : TimeSpan.Zero;
-            }
-        }
-
-        public TimeSpan AudioTotalTime
-        {
-            get
-            {
-                return _audioFileReader != null
-                    ? _audioFileReader.TotalTime
-                    : TimeSpan.Zero;
-            }
-        }
-
-        public float Volume
-        {
-            set
-            {
-                if (_outputDevice is not null)
-                    _outputDevice.Volume = value;
-            }
-        }
-
-        /// <summary>
-        ///     Triggered when audio stream reaches and end.
-        /// </summary>
         public event EventHandler AudioEnded;
 
-        #endregion
-        #region PlaybackMethods
-
-        /// <summary>
-        ///     Plays audio located under audio path.
-        /// </summary>
-        /// <exception cref="AudioPathNotSetException"></exception>
-        public void PlayAudio(string path, float volume)
+        public async Task LoadAudioAsync(string path)
         {
             if (string.IsNullOrWhiteSpace(path))
-                throw new AudioPathNotSetException(); // maybe just argument null
+                return; // or throw exception
 
             try
             {
-                if (_outputDevice is not null)
-                {
-                    return;
-                }
-
-                _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
-                _outputDevice.PlaybackStopped += OnPlaybackStopped;
-                _audioFileReader = new MediaFoundationReader(path);
-                _outputDevice.Init(_audioFileReader);
-                _outputDevice.Volume = volume;
-                _outputDevice?.Play();
-            }
-            catch (Exception e)
-            {
-                // NAudio.MM.Exception: 'NoDriver calling waveOutRestart' NAudio.MmException: 'UnspecifiedError calling waveOutOpen'
-                // System.Runtime.InteropServices.COMException: 'Typ strumienia bajtów podanego adresu URL jest nieobsługiwany. (0xC00D36C4)'
-                // UnspecifiedError calling waveOutOpen
-
-                DisposeDevices();
-                throw;
-            }
-        }
-
-        /// <summary>
-        ///     What causes freeze is _outputDevice.Init() - it should probably be awaited and it is for now.
-        /// </summary>
-        /// <exception cref="AudioPathNotSetException"></exception>
-        public async Task PlayAudioAsync(string path, float volume)
-        {
-            if (string.IsNullOrWhiteSpace(path))
-                throw new AudioPathNotSetException();
-
-            try
-            {
-                if (_outputDevice is not null)
-                {
-                    // create second wave stream and delete first
-                    //_audioFileReader2 = new MediaFoundationReader(path);
-                    //await Task.Run(Init);
-                    _cancellationTokenSource.Cancel();
-                    return;
-                }
+                //if (_outputDevice is not null)
+                //{
+                //    // create second wave stream and delete first
+                //    //_audioFileReader2 = new MediaFoundationReader(path);
+                //    //await Task.Run(Init);
+                //    _cancellationTokenSource.Cancel();
+                //    return;
+                //}
 
                 _cancellationTokenSource = new CancellationTokenSource();
                 _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
@@ -141,13 +42,14 @@ namespace PiggyAudioPlayer.Infrastructure
                 _audioFileReader = new MediaFoundationReader(path);
 
                 //await Task.Run(() => Init(_cancellationTokenSource.Token));
+                
+
                 await InitAsync(_cancellationTokenSource.Token);//.ConfigureAwait(false);
 
                 if (_cancellationTokenSource.IsCancellationRequested)
                     return;
 
-                _outputDevice.Volume = volume;
-                _outputDevice?.Play();
+                
             }
             catch (Exception e)
             {
@@ -161,13 +63,13 @@ namespace PiggyAudioPlayer.Infrastructure
             }
         }
 
-        private void Init(CancellationToken token)
+        public void PlayAudio()
         {
-            _outputDevice.Init(_audioFileReader);
-            //    if (token.IsCancellationRequested)
-            //    {
-            //        var a = 5;
-            //    }
+            if (_outputDevice is null || _audioFileReader is null)
+                return; // maybe throw init first exception
+
+            _outputDevice.Volume = _volume;
+            _outputDevice?.Play();
         }
 
         private async Task InitAsync(CancellationToken token)
@@ -175,41 +77,60 @@ namespace PiggyAudioPlayer.Infrastructure
             await Task.Run(() => _outputDevice.Init(_audioFileReader), token);
         }
 
-        /// <summary>
-        ///     Pauses currently playing audio.
-        /// </summary>
+        public TimeSpan GetAudioCurrentTime()
+        {
+            throw new NotImplementedException();
+        }
+
+        public double GetAudioPosition()
+        {
+            throw new NotImplementedException();
+        }
+
+        public TimeSpan GetAudioTotalTime()
+        {
+            throw new NotImplementedException();
+        }
+
+        public double GetAudioVolume()
+        {
+            throw new NotImplementedException();
+        }
+
+       
         public void PauseAudio()
         {
-            if (_outputDevice?.PlaybackState == PlaybackState.Playing)
-                _outputDevice.Pause();
+            throw new NotImplementedException();
         }
 
-        /// <summary>
-        /// Resumes playback of paused audio.
-        /// </summary>
+        
+
         public void ResumeAudio()
         {
-            // unpause audio    
-            if (_outputDevice?.PlaybackState == PlaybackState.Paused)
-                _outputDevice.Play();
+            throw new NotImplementedException();
         }
 
-        /// <summary>
-        ///     Stops currently playing audio.
-        /// </summary>
-        public void StopAudio()
+        public void SetAudioPosition(double value)
         {
-            if (_outputDevice?.PlaybackState == PlaybackState.Stopped)
+            throw new NotImplementedException();
+        }
+
+        public void SetAudioVolume(double volume)
+        {
+            _volume = (float)(_volume / 100);
+
+            if (_outputDevice is null)
                 return;
 
-            _stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
-
-            _outputDevice?.Stop();
-
-            DisposeDevices();
+            _outputDevice.Volume = _volume;
         }
 
-        #endregion
+        public void StopAudio()
+        {
+            throw new NotImplementedException();
+        }
+
+
         #region PrivateMethods
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
