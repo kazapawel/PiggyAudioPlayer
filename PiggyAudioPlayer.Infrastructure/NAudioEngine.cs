@@ -19,7 +19,7 @@ namespace PiggyAudioPlayer.Infrastructure
         private long _cachedLength; // this is for slightly better performance
 
         #endregion
-
+        public long Id { get; set; }
         public bool IsLoading => _isLoading;
         public bool CancelInit { get; set; }
 
@@ -80,7 +80,7 @@ namespace PiggyAudioPlayer.Infrastructure
 
         #region Methods
 
-        private async Task InitAsync(CancellationToken token, string path)
+        public async Task InitAsync(string path)
         {
             _isLoading = true;
 
@@ -88,14 +88,14 @@ namespace PiggyAudioPlayer.Infrastructure
             _outputDevice.PlaybackStopped += OnPlaybackStopped;
             _audioFileReader = new MediaFoundationReader(path);
 
-            await Task.Run(() => _outputDevice.Init(_audioFileReader), token);
+            await Task.Run(() => _outputDevice.Init(_audioFileReader));
             
             _isLoading = false;
             
             if (CancelInit)
             {
-                DisposeDevices();
                 CancelInit = false;
+                DisposeDevices();
             }
         }
         /// <summary>
