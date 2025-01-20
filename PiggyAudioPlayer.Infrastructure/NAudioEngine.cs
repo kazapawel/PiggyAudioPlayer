@@ -19,6 +19,7 @@ namespace PiggyAudioPlayer.Infrastructure
         private long _cachedLength; // this is for slightly better performance
 
         #endregion
+
         public long Id { get; set; }
         public bool IsLoading => _isLoading;
         public bool CancelInit { get; set; }
