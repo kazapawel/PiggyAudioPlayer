@@ -4,8 +4,7 @@ namespace PiggyAudioPlayer.Infrastructure
 {
     public class NAudioService : IAudioPlayerService
     {
-        long flag = 1;
-        private double _volume;
+        private double _volume; // swtiching between engines requires volume caching
         private readonly Queue<NAudioEngine> _engines;
         private NAudioEngine _audioEngine => _engines.Peek();
 
@@ -51,11 +50,9 @@ namespace PiggyAudioPlayer.Infrastructure
                 }
 
                 await _audioEngine.InitAsync(path);
-
             }
             catch (Exception)
             {
-
                 throw;
             }
         }
