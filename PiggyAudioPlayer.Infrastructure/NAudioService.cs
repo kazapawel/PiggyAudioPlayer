@@ -8,8 +8,8 @@ namespace PiggyAudioPlayer.Infrastructure
         private double _volume;
         private readonly Queue<NAudioEngine> _engines;
         private NAudioEngine _audioEngine => _engines.Peek();
-        
-        public double Volume 
+
+        public double Volume
         {
             get => _volume;
             set
@@ -34,9 +34,6 @@ namespace PiggyAudioPlayer.Infrastructure
         public NAudioService()
         {
             _engines = new Queue<NAudioEngine>();
-            var engine = new NAudioEngine();
-            flag++;
-            engine.Id = flag;
             _engines.Enqueue(new NAudioEngine());
         }
 
@@ -44,33 +41,17 @@ namespace PiggyAudioPlayer.Infrastructure
         {
             try
             {
-                if (_engines.Any())
+                if (_audioEngine.IsLoading)
                 {
-                    if (_audioEngine.IsLoading)
-                    {
-                        _audioEngine.CancelInit = true;
-                        _engines.Dequeue();
-                        
-                        var engine = new NAudioEngine();
-                        flag++;
-                        engine.Id = flag;
-                        _engines.Enqueue(engine);
-                    }
-                }
-                else
-                {
+                    _audioEngine.CancelInit = true;
+                    _engines.Dequeue();
+
                     var engine = new NAudioEngine();
-                    flag++;
-                    engine.Id = flag;
-                    _engines.Enqueue(new NAudioEngine());
+                    _engines.Enqueue(engine);
                 }
 
                 await _audioEngine.InitAsync(path);
-                //var engine = new NAudioEngine();
-                //flag++;
-                //engine.Id = flag;
-                //_engines.Enqueue(engine);
-                
+
             }
             catch (Exception)
             {
