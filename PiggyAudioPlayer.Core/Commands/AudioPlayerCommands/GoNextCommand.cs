@@ -25,9 +25,6 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         public override void Execute(object parameter)
         {
-            if (_viewModel.AudioPlayerState != AudioPlayerState.Stopped)
-                _audioPlayerService.StopAudio();
-
             if (_viewModel.ShuffleOn)
                 _eventService.PublishRequestRandomTrackEvent();
             else
