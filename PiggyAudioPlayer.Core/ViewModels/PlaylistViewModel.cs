@@ -143,7 +143,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
 
-            _debounceTimer = new Timer { Interval = 160, AutoReset = false };
+            _debounceTimer = new Timer { Interval = 50, AutoReset = false };
             _debounceTimer.Elapsed += TimerCallback;
             _callFlag = true;
         }
@@ -258,9 +258,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
             if (_loadedItem is not null)
                 _loadedItem.IsPlaying = true;
 
-            _debounceTimer.Stop();
-            _callFlag = true;
-            _debounceTimer.Start();
+            //_debounceTimer.Stop();
+            //_callFlag = true;
+            //_debounceTimer.Start();
         }
 
         #endregion
