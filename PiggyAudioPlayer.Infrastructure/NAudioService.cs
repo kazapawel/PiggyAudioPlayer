@@ -49,13 +49,34 @@ namespace PiggyAudioPlayer.Infrastructure
                     _engines.Enqueue(engine);
                 }
 
-                await _audioEngine.InitAsync(path);
+                await Task.Run(() => _audioEngine.Init(path));
             }
             catch (Exception)
             {
                 throw;
             }
         }
+
+        //public async Task LoadAudioAsync(string path)
+        //{
+        //    try
+        //    {
+        //        if (_audioEngine.IsLoading)
+        //        {
+        //            _audioEngine.CancelInit = true;
+        //            _engines.Dequeue();
+
+        //            var engine = new NAudioEngine();
+        //            _engines.Enqueue(engine);
+        //        }
+
+        //        await _audioEngine.InitAsync(path);
+        //    }
+        //    catch (Exception)
+        //    {
+        //        throw;
+        //    }
+        //}
 
         public void PlayAudio()
         {

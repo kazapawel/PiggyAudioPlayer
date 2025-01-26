@@ -81,7 +81,7 @@ namespace PiggyAudioPlayer.Infrastructure
 
         #region Methods
 
-        public async Task InitAsync(string path)
+        public void Init(string path)
         {
             _isLoading = true;
 
@@ -89,16 +89,35 @@ namespace PiggyAudioPlayer.Infrastructure
             _outputDevice.PlaybackStopped += OnPlaybackStopped;
             _audioFileReader = new MediaFoundationReader(path);
 
-            await Task.Run(() => _outputDevice.Init(_audioFileReader));
-            
+            _outputDevice.Init(_audioFileReader);
+
             _isLoading = false;
-            
+
             if (CancelInit)
             {
                 CancelInit = false;
                 DisposeDevices();
             }
         }
+
+        //public async Task InitAsync(string path)
+        //{
+        //    _isLoading = true;
+
+        //    _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+        //    _outputDevice.PlaybackStopped += OnPlaybackStopped;
+        //    _audioFileReader = new MediaFoundationReader(path);
+
+        //    await Task.Run(() => _outputDevice.Init(_audioFileReader));
+            
+        //    _isLoading = false;
+            
+        //    if (CancelInit)
+        //    {
+        //        CancelInit = false;
+        //        DisposeDevices();
+        //    }
+        //}
         /// <summary>
         ///     Plays audio loaded into _audioFileReader.
         /// </summary>
