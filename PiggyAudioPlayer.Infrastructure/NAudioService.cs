@@ -4,11 +4,15 @@ namespace PiggyAudioPlayer.Infrastructure
 {
     public class NAudioService : IAudioPlayerService
     {
-        private double _volume; // swtiching between engines requires volume caching
+        #region PrivateFields
+
+        private double _volume; // switching between engines requires volume caching
         private readonly Queue<NAudioEngine> _engines;
         private NAudioEngine _audioEngine => _engines.Peek();
-
         private NAudioEngine _temp;
+
+        #endregion
+        #region Properties
 
         public double Volume
         {
@@ -31,18 +35,15 @@ namespace PiggyAudioPlayer.Infrastructure
         public TimeSpan TotalTime => _audioEngine.TotalTime;
 
         public event EventHandler AudioEnded;
-        private long _flag;
+
+        #endregion
+
         public NAudioService()
         {
             _engines = new Queue<NAudioEngine>();
             var eng = new NAudioEngine();
             eng.AudioEnded += OnAudioEnded;
             _engines.Enqueue(eng);
-        }
-
-        private void OnAudioEnded(object sender, EventArgs args)
-        {
-            AudioEnded?.Invoke(this, null);
         }
 
         public async Task LoadAudioAsync(string path)
@@ -67,30 +68,10 @@ namespace PiggyAudioPlayer.Infrastructure
             }
             catch (Exception)
             {
+                // TO DO:
                 throw;
             }
         }
-
-        //public async Task LoadAudioAsync(string path)
-        //{
-        //    try
-        //    {
-        //        if (_audioEngine.IsLoading)
-        //        {
-        //            _audioEngine.CancelInit = true;
-        //            _engines.Dequeue();
-
-        //            var engine = new NAudioEngine();
-        //            _engines.Enqueue(engine);
-        //        }
-
-        //        await _audioEngine.InitAsync(path);
-        //    }
-        //    catch (Exception)
-        //    {
-        //        throw;
-        //    }
-        //}
 
         public void PlayAudio()
         {
@@ -101,7 +82,7 @@ namespace PiggyAudioPlayer.Infrastructure
             }
             catch (Exception e)
             {
-
+                // TO DO:
                 throw;
             }
             
@@ -120,6 +101,11 @@ namespace PiggyAudioPlayer.Infrastructure
         public void StopAudio()
         {
             _audioEngine.StopAudio();
+        }
+
+        private void OnAudioEnded(object sender, EventArgs args)
+        {
+            AudioEnded?.Invoke(this, null);
         }
     }
 }

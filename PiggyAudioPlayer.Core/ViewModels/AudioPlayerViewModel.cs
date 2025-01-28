@@ -22,24 +22,24 @@ namespace PiggyAudioPlayer.Core.ViewModels
     public class AudioPlayerViewModel : ViewModelBase
     {
         #region PrivateFields
-        
+
         private readonly IAudioPlayerService _audioPlayerService;
         private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
 
         private readonly AudioProviderStore _audioProvider;
         private readonly AudioPlayerEventService _eventService;
-        
+
         private readonly AudioPlayerUpdateService _timerService;
 
         private AudioPlayerState _audioPlayerState;
-        
+
         #endregion
         #region Properties
 
         /// <summary>
         ///     Audio playback state.
         /// </summary>
-        public AudioPlayerState AudioPlayerState 
+        public AudioPlayerState AudioPlayerState
         {
             get => _audioPlayerState;
             set
@@ -52,7 +52,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
                 NotifyPropertyChanged(nameof(IsNotStopped));
             }
         }
-        
+
         /// <summary>
         ///     Current time of loaded audio content.
         /// </summary>
@@ -154,29 +154,20 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         private async Task OnLoadedAsync()
         {
-            try
-            {
-                if (AudioPlayerState != AudioPlayerState.Stopped)
-                    _audioPlayerService.StopAudio();
+            if (AudioPlayerState != AudioPlayerState.Stopped)
+                _audioPlayerService.StopAudio();
 
-                if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
-                    return;
+            if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
+                return;
 
-                _eventService.PublishAudioPlaybackStartedPreview();
+            _eventService.PublishAudioPlaybackStartedPreview();
 
-                AudioPlayerState = AudioPlayerState.Playing;
+            AudioPlayerState = AudioPlayerState.Playing;
 
-                await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);
-                _audioPlayerService.PlayAudio();
+            await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);
+            _audioPlayerService.PlayAudio();
 
-                _eventService.PublishAudioPlaybackStarted();
-            }
-            catch (Exception e)
-            {
-                
-                throw;
-            }
-           
+            _eventService.PublishAudioPlaybackStarted();
         }
 
         private void OnAudioPlaybackStarted()

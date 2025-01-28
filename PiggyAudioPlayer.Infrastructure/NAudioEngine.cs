@@ -1,10 +1,4 @@
 ﻿using NAudio.Wave;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PiggyAudioPlayer.Infrastructure
 {
@@ -20,12 +14,12 @@ namespace PiggyAudioPlayer.Infrastructure
         private long _cachedLength; // this is for slightly better performance
 
         #endregion
+        #region Properties
 
         public long Id { get; set; }
         public bool IsLoading => _isLoading;
         public bool CancelInit { get; set; }
 
-        #region Properties
 
         public double Volume
         {
@@ -79,36 +73,34 @@ namespace PiggyAudioPlayer.Infrastructure
         public event EventHandler AudioEnded;
 
         #endregion
-
-        #region Methods
+        #region PublicMethods
 
         public void CreateDevices(string path)
         {
-            _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+            _outputDevice = new WaveOutEvent { DesiredLatency = 100 };
             _outputDevice.PlaybackStopped += OnPlaybackStopped;
             _audioFileReader = new MediaFoundationReader(path);
         }
 
-        public void Init(string path)
-        {
-            _isLoading = true;
+        // not used right now
+        //public void Init(string path)
+        //{
+        //    _isLoading = true;
 
-            _outputDevice.Init(_audioFileReader);
+        //    _outputDevice.Init(_audioFileReader);
 
-            _isLoading = false;
+        //    _isLoading = false;
 
-            if (CancelInit)
-            {
-                CancelInit = false;
-                DisposeDevices();
-            }
-        }
+        //    if (CancelInit)
+        //    {
+        //        CancelInit = false;
+        //        DisposeDevices();
+        //    }
+        //}
 
         /// <summary>
-        /// 
+        ///     Initializes audio.
         /// </summary>
-        /// <param name="path"></param>
-        /// <returns></returns>
         public async Task InitAsync(string path)
         {
             if(_outputDevice is null || _audioFileReader is null)
@@ -117,7 +109,6 @@ namespace PiggyAudioPlayer.Infrastructure
             }
 
             _isLoading = true;
-            //CreateDevices(path);
 
             await Task.Run(() => _outputDevice.Init(_audioFileReader)); 
 
@@ -136,7 +127,7 @@ namespace PiggyAudioPlayer.Infrastructure
         public void PlayAudio()
         {
             if (_outputDevice is null || _audioFileReader is null)
-                return; // maybe throw init first exception
+                return;
 
             _outputDevice.Volume = (float)(_volume / 100);
             _cachedLength = _audioFileReader.Length;
@@ -180,9 +171,7 @@ namespace PiggyAudioPlayer.Infrastructure
         }
 
         #endregion
-
         #region PrivateMethods
-
 
         private void OnPlaybackStopped(object? sender, EventArgs e)
         {
@@ -197,6 +186,9 @@ namespace PiggyAudioPlayer.Infrastructure
                 _stoppedBeforeEnd = false;
         }
 
+        /// <summary>
+        ///     Clean up.
+        /// </summary>
         private void DisposeDevices()
         {
             if (_outputDevice is null && _audioFileReader is null)
