@@ -154,20 +154,29 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         private async Task OnLoadedAsync()
         {
-            if (AudioPlayerState != AudioPlayerState.Stopped)
-                _audioPlayerService.StopAudio();
+            try
+            {
+                if (AudioPlayerState != AudioPlayerState.Stopped)
+                    _audioPlayerService.StopAudio();
 
-            if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
-                return;
+                if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
+                    return;
 
-            _eventService.PublishAudioPlaybackStartedPreview();
+                _eventService.PublishAudioPlaybackStartedPreview();
 
-            AudioPlayerState = AudioPlayerState.Playing;
+                AudioPlayerState = AudioPlayerState.Playing;
 
-            await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);
-            _audioPlayerService.PlayAudio();
+                await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);
+                _audioPlayerService.PlayAudio();
 
-            _eventService.PublishAudioPlaybackStarted();
+                _eventService.PublishAudioPlaybackStarted();
+            }
+            catch (Exception e)
+            {
+                
+                throw;
+            }
+           
         }
 
         private void OnAudioPlaybackStarted()

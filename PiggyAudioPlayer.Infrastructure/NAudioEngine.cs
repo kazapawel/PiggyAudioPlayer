@@ -1,6 +1,7 @@
 ﻿using NAudio.Wave;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -81,13 +82,21 @@ namespace PiggyAudioPlayer.Infrastructure
 
         #region Methods
 
+        public void CreateDevices(string path)
+        {
+            _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+            _outputDevice.PlaybackStopped += OnPlaybackStopped;
+            _audioFileReader = new MediaFoundationReader(path);
+
+        }
+
         public void Init(string path)
         {
             _isLoading = true;
 
-            _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
-            _outputDevice.PlaybackStopped += OnPlaybackStopped;
-            _audioFileReader = new MediaFoundationReader(path);
+            //_outputDevice = new WaveOutEvent { DesiredLatency = 150 };
+            //_outputDevice.PlaybackStopped += OnPlaybackStopped;
+            //_audioFileReader = new MediaFoundationReader(path);
 
             _outputDevice.Init(_audioFileReader);
 
@@ -100,6 +109,27 @@ namespace PiggyAudioPlayer.Infrastructure
             }
         }
 
+
+        public async Task InitAsync(string path)
+        {
+            _isLoading = true;
+            CreateDevices(path);
+
+            await Task.Run(() => 
+            {
+                _outputDevice.Init(_audioFileReader); 
+                
+                _isLoading = false;
+
+                if (CancelInit)
+                {
+                    CancelInit = false;
+                    DisposeDevices();
+                }
+            });
+        }
+
+
         //public async Task InitAsync(string path)
         //{
         //    _isLoading = true;
@@ -109,15 +139,16 @@ namespace PiggyAudioPlayer.Infrastructure
         //    _audioFileReader = new MediaFoundationReader(path);
 
         //    await Task.Run(() => _outputDevice.Init(_audioFileReader));
-            
+
         //    _isLoading = false;
-            
+
         //    if (CancelInit)
         //    {
         //        CancelInit = false;
         //        DisposeDevices();
         //    }
         //}
+
         /// <summary>
         ///     Plays audio loaded into _audioFileReader.
         /// </summary>

@@ -24,10 +24,19 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         public override void Execute(object parameter)
         {
-            if (_viewModel.ShuffleOn)
-                _eventService.PublishRequestRandomTrackEvent();
-            else
-                _eventService.PublishRequestNextTrackEvent();
+            try
+            {
+                if (_viewModel.ShuffleOn)
+                    _eventService.PublishRequestRandomTrackEvent();
+                else
+                    _eventService.PublishRequestNextTrackEvent();
+            }
+            catch (Exception e)
+            {
+
+                throw;
+            }
+            
         }
     }
 }

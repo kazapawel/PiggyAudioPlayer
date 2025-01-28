@@ -7,7 +7,16 @@
         /// </summary>
         public async static void Await(this Task task)
         {
+            try
+            {
             await task;
+
+            }
+            catch (Exception e)
+            {
+
+                throw;
+            }
         }
     }
 }
