@@ -87,16 +87,11 @@ namespace PiggyAudioPlayer.Infrastructure
             _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
             _outputDevice.PlaybackStopped += OnPlaybackStopped;
             _audioFileReader = new MediaFoundationReader(path);
-
         }
 
         public void Init(string path)
         {
             _isLoading = true;
-
-            //_outputDevice = new WaveOutEvent { DesiredLatency = 150 };
-            //_outputDevice.PlaybackStopped += OnPlaybackStopped;
-            //_audioFileReader = new MediaFoundationReader(path);
 
             _outputDevice.Init(_audioFileReader);
 
@@ -109,45 +104,31 @@ namespace PiggyAudioPlayer.Infrastructure
             }
         }
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="path"></param>
+        /// <returns></returns>
         public async Task InitAsync(string path)
         {
-            _isLoading = true;
-            CreateDevices(path);
-
-            await Task.Run(() => 
+            if(_outputDevice is null || _audioFileReader is null)
             {
-                _outputDevice.Init(_audioFileReader); 
-                
-                _isLoading = false;
+                return;
+            }
 
-                if (CancelInit)
-                {
-                    CancelInit = false;
-                    DisposeDevices();
-                }
-            });
+            _isLoading = true;
+            //CreateDevices(path);
+
+            await Task.Run(() => _outputDevice.Init(_audioFileReader)); 
+
+            _isLoading = false;
+
+            if (CancelInit)
+            {
+                CancelInit = false;
+                await Task.Run(DisposeDevices);
+            }
         }
-
-
-        //public async Task InitAsync(string path)
-        //{
-        //    _isLoading = true;
-
-        //    _outputDevice = new WaveOutEvent { DesiredLatency = 150 };
-        //    _outputDevice.PlaybackStopped += OnPlaybackStopped;
-        //    _audioFileReader = new MediaFoundationReader(path);
-
-        //    await Task.Run(() => _outputDevice.Init(_audioFileReader));
-
-        //    _isLoading = false;
-
-        //    if (CancelInit)
-        //    {
-        //        CancelInit = false;
-        //        DisposeDevices();
-        //    }
-        //}
 
         /// <summary>
         ///     Plays audio loaded into _audioFileReader.
