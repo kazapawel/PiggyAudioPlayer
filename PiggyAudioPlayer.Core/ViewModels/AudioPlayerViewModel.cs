@@ -134,8 +134,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
             PlayPauseAudioCommand = new PlayPauseAudioCommandAsync(this, _audioPlayerService, _audioProvider, _eventService);
             StopAudioCommand = new StopAudioCommand(this, _audioPlayerService, _eventService);
-            GoNextCommad = new GoNextCommand(this, _audioPlayerService, _eventService);
-            GoPreviousCommad = new GoPreviousCommand(this, _audioPlayerService, _eventService);
+            GoNextCommad = new GoNextCommand(this, _eventService);
+            GoPreviousCommad = new GoPreviousCommand(this, _eventService);
             LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _audioPlayerSettings);
             SaveUserSettingsCommand = new SaveUserSettingsCommand(this, _audioPlayerSettings);
 

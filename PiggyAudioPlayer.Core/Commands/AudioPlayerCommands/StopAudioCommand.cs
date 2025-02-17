@@ -32,7 +32,6 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
             _audioPlayerService.StopAudio();
             _viewModel.AudioPlayerState = AudioPlayerState.Stopped;
-            //_viewModel.TimeTotal = 0;
             
             _eventService.PublishAudioPlaybackStopped();
         }
