@@ -142,8 +142,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _eventService.AudioPlaybackStarted += OnAudioPlaybackStarted;
             _eventService.AudioPlaybackPaused += OnAudioPlaybackPaused;
             _eventService.AudioPlaybackStopped += OnAudioPlaybackStopped;
-            _eventService.AudioPlaybackEnded += OnAudioPlaybackEnded;
-
+            _audioPlayerService.AudioEnded += OnAudioEnded;
             _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
         }
 
@@ -188,7 +187,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// <summary>
         ///     When audio ends requests another track.
         /// </summary>
-        private void OnAudioPlaybackEnded()
+        private void OnAudioEnded()
         {
             _timerService.StopTimer();
 
@@ -206,8 +205,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _eventService.AudioPlaybackStarted -= OnAudioPlaybackStarted;
             _eventService.AudioPlaybackPaused -= OnAudioPlaybackPaused;
             _eventService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
-            _eventService.AudioPlaybackEnded -= OnAudioPlaybackEnded;
-
+            _eventService.AudioPlaybackEnded -= OnAudioEnded;
             _audioProvider.LoadedTrackChanged -= OnLoadedTrackChanged;
 
             base.Dispose();

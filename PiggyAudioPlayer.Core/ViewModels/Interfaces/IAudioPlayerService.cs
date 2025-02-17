@@ -12,6 +12,6 @@
         void ResumeAudio();
         void StopAudio();
 
-        event EventHandler AudioEnded;
+        event Action AudioEnded;
     }
 }

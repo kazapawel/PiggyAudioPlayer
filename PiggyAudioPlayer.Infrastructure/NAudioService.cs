@@ -9,7 +9,6 @@ namespace PiggyAudioPlayer.Infrastructure
         private double _volume; // switching between engines requires volume caching
         private readonly Queue<NAudioEngine> _engines;
         private NAudioEngine _audioEngine => _engines.Peek();
-        private NAudioEngine _temp;
 
         #endregion
         #region Properties
@@ -34,7 +33,7 @@ namespace PiggyAudioPlayer.Infrastructure
 
         public TimeSpan TotalTime => _audioEngine.TotalTime;
 
-        public event EventHandler AudioEnded;
+        public event Action AudioEnded;
 
         #endregion
 
@@ -105,7 +104,7 @@ namespace PiggyAudioPlayer.Infrastructure
 
         private void OnAudioEnded(object sender, EventArgs args)
         {
-            AudioEnded?.Invoke(this, null);
+            AudioEnded?.Invoke();
         }
     }
 }
