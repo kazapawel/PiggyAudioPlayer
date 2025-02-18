@@ -154,7 +154,15 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private async Task OnLoadedAsync()
         {
             if (AudioPlayerState != AudioPlayerState.Stopped)
+            {
                 _audioPlayerService.StopAudio();
+                AudioPlayerState = AudioPlayerState.Stopped;
+                _eventService.PublishAudioPlaybackStoppedPreview();
+
+                _audioPlayerService.StopAudio();
+
+                _eventService.PublishAudioPlaybackStopped();
+            }
 
             if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
                 return;
