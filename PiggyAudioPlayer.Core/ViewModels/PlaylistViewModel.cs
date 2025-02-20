@@ -261,6 +261,11 @@ namespace PiggyAudioPlayer.Core.ViewModels
             //_debounceTimer.Stop();
             //_callFlag = true;
             //_debounceTimer.Start();
+
+            // uncomment this if _debounceTimer is not used:
+            _audioProvider.LoadedAudioPath = _loadedItem is null
+                ? String.Empty
+                : _loadedItem.Path;
         }
 
         #endregion
