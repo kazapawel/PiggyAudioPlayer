@@ -7,7 +7,7 @@
         xmlns:controls="clr-namespace:PiggyAudioPlayer.Wpf.Controls" 
         xmlns:viewmodels="clr-namespace:PiggyAudioPlayer.Core.ViewModels;assembly=PiggyAudioPlayer.Core" d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}"
         mc:Ignorable="d"
-        Title="MainWindow"         
+        Title="{Binding ElementName=infoDisplay, Path=DataContext.ArtistTitle}"         
         MinWidth="370"
         MinHeight="203"
         Width="320"
@@ -43,6 +43,7 @@
 
         <controls:TrackAndFileInfoDisplay
             Grid.Row="2"
+            x:Name="infoDisplay"
             DataContext="{Binding AudioFileViewModel}"/>
     </Grid>
 </Window>
