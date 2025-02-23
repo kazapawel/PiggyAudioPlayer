@@ -62,8 +62,6 @@ namespace PiggyAudioPlayer.Infrastructure
 
                 _audioEngine.CreateDevices(path);
                 await _audioEngine.InitAsync(path);
-                
-                //await Task.Run(() => _audioEngine.Init(path));
             }
             catch (Exception)
             {
