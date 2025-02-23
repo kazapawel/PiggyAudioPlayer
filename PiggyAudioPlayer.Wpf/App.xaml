@@ -9,6 +9,9 @@
 
             <ResourceDictionary.MergedDictionaries>
 
+                <!-- Colors -->
+                <ResourceDictionary Source="Styles/Colors.xaml"/>
+                
                 <!-- Window styles -->
                 <ResourceDictionary Source="Styles/WindowStyles.xaml"/>
                 

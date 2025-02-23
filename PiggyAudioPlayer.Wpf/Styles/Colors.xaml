@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="BackgroundSimpleMainColor">#2E3440</Color>
+    <SolidColorBrush x:Key="BackgroundSimpleMainBrush" Color="{StaticResource BackgroundSimpleMainColor}"/>
+
+    <Color x:Key="ForegroundSimplePinkColor">#CBA8FA</Color>
+    <SolidColorBrush x:Key="ForegroundSimplePinkBrush" Color="{StaticResource ForegroundSimplePinkColor}"/>
+
+    <Color x:Key="ForegroundSimpleBorderColor">#767C8A</Color>
+    <SolidColorBrush x:Key="ForegroundSimpleBorderBrush" Color="{StaticResource ForegroundSimpleBorderColor}"/>
+
+</ResourceDictionary>

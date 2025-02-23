@@ -17,20 +17,24 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>  <!-- 0. AudioPlayer Gui -->
-            <RowDefinition Height="*"/>     <!-- 1. Playlist -->
-            <RowDefinition Height="auto"/>  <!-- 2. Track and file info -->
+            <RowDefinition Height="35"/>    <!-- 0. Title Bar-->
+            <RowDefinition Height="auto"/>  <!-- 1. AudioPlayer Gui -->
+            <RowDefinition Height="*"/>     <!-- 2. Playlist -->
+            <RowDefinition Height="auto"/>  <!-- 3. Track and file info -->
         </Grid.RowDefinitions>
 
+        <controls:TitleBarControl
+            Grid.Row="0"/>
+            
         <controls:AudioPlayer
-            Grid.Row="0"
+            Grid.Row="1"
             x:Name="audioPlayer"
             DataContext="{Binding AudioPlayerViewModel}"
             UserControlLoadedCommand="{Binding LoadUserSettingsCommand}"
             ClosingCommand="{Binding SaveUserSettingsCommand}"/>
 
         <controls:Playlist
-            Grid.Row="1"
+            Grid.Row="2"
             x:Name="playlist"
             DataContext="{Binding PlaylistViewModel}"
             UserControlLoadedCommand="{Binding LoadPlaylistCommand}"
@@ -43,7 +47,7 @@
             MovedItem="{Binding MovedItem, Mode=OneWayToSource}"/>
 
         <controls:TrackAndFileInfoDisplay
-            Grid.Row="2"
+            Grid.Row="3"
             x:Name="infoDisplay"
             DataContext="{Binding AudioFileViewModel}"/>
     </Grid>
