@@ -8,6 +8,7 @@
         xmlns:viewmodels="clr-namespace:PiggyAudioPlayer.Core.ViewModels;assembly=PiggyAudioPlayer.Core" d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}"
         mc:Ignorable="d"
         Title="{Binding ElementName=infoDisplay, Path=DataContext.ArtistTitle}"         
+        Style="{StaticResource MainWindowStyle}"
         MinWidth="370"
         MinHeight="203"
         Width="320"
