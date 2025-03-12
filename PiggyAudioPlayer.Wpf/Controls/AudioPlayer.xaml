@@ -19,22 +19,22 @@
         <Grid Grid.Row="0" HorizontalAlignment="Center">
             <Grid.ColumnDefinitions>
 
-                <!-- Shuffle button-->
+                <!-- Loop button-->
                 <ColumnDefinition Width="auto"/>
 
-                <!--Previous track button-->
+                <!-- Previous track button-->
                 <ColumnDefinition Width="auto"/>
 
-                <!--Play/pause button-->
+                <!-- Play/pause button-->
                 <ColumnDefinition Width="auto"/>
 
-                <!--Next track button-->
+                <!-- Next track button-->
                 <ColumnDefinition Width="auto"/>
 
-                <!--Stop button-->
+                <!-- Stop button-->
                 <ColumnDefinition Width="auto"/>
 
-                <!-- Loop button -->
+                <!-- Shuffle button -->
                 <ColumnDefinition Width="auto"/>
 
                 <!-- Volume button -->
@@ -47,8 +47,8 @@
                 Grid.Column="0"
                 Width="26"
                 Height="26"
-                Content="Loop"
-                IsChecked="{Binding LoopOn}"/>
+                Style="{StaticResource LoopCheckbox}"
+                IsChecked="{Binding LoopOn, Mode=OneWayToSource}"/>
 
             <!--PREVIOUS TRACK button-->
             <Button 

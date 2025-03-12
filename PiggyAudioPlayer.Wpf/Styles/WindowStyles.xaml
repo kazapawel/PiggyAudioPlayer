@@ -4,8 +4,8 @@
 
     <!-- Main window style  -->
     <Style TargetType="{x:Type Window}" x:Key="MainWindowStyle">
-        <!--<Setter Property="WindowStyle" Value="None"/>-->
-        <!--<Setter Property="AllowsTransparency" Value="True"/>-->
+        <!--<Setter Property="WindowStyle" Value="None"/>
+        <Setter Property="AllowsTransparency" Value="True"/>-->
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Background" Value="{StaticResource BackgroundMainBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource ForegroundPinkBrush}"/>
@@ -14,7 +14,7 @@
         <Setter Property="UseLayoutRounding" Value="True"/>
         <Setter Property="WindowChrome.WindowChrome">
             <Setter.Value>
-                <WindowChrome UseAeroCaptionButtons="True"
+                <WindowChrome 
                               GlassFrameThickness="0"
                               CornerRadius="0"
                               CaptionHeight="20"

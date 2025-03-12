@@ -18,6 +18,9 @@
                 <!-- Button styles -->
                 <ResourceDictionary Source="Styles/ButtonStyles.xaml"/>
 
+                <!-- Checkbox styles -->
+                <ResourceDictionary Source="Styles/CheckboxStyles.xaml"/>
+                
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Converters -->

@@ -10,6 +10,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\Options\loop_modern.png" />
+    <None Remove="Images\Options\shuffle_modern.png" />
     <None Remove="Images\System\close_modern.png" />
     <None Remove="Images\System\minimize_modern.png" />
   </ItemGroup>
@@ -20,6 +22,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Images\Options\loop_modern.png" />
+    <Resource Include="Images\Options\shuffle_modern.png" />
     <Resource Include="Images\System\close_modern.png" />
     <Resource Include="Images\System\minimize_modern.png" />
   </ItemGroup>
