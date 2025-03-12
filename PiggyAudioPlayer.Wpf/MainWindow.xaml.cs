@@ -1,5 +1,4 @@
-﻿using PiggyAudioPlayer.Core.ViewModels;
-using System.Windows;
+﻿using System.Windows;
 
 namespace PiggyAudioPlayer.Wpf
 {
@@ -17,5 +16,37 @@ namespace PiggyAudioPlayer.Wpf
             Closing += playlist.OnWindowClosing;
             Closing += audioPlayer.OnWindowClosing;
         }
+
+        #region WINDOW OPERATIONS 
+
+        /// <summary>
+        /// Close window event handler
+        /// </summary>
+        private void OnCloseButtonClick(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        /// <summary>
+        /// Maximize window event handler // not used right now
+        /// </summary>
+        private void OnMaximizeButtonClick(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = this.WindowState == WindowState.Maximized 
+                ? WindowState.Normal 
+                : WindowState.Maximized;
+        }
+
+        /// <summary>
+        /// Minimize window event handler
+        /// </summary>
+        private void OnMinimizeButtonClick(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = this.WindowState == WindowState.Minimized 
+                ? WindowState.Normal 
+                : WindowState.Minimized;
+        }
+
+        #endregion
     }
 }

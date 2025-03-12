@@ -17,6 +17,7 @@
 
         <Button 
             Grid.Column="2"
+            x:Name="minimizeButton"
             Style="{StaticResource SystemButtonImage}"
             Background="{StaticResource BackgroundDarkSimpleMainBrush}"
             Tag="pack://application:,,,/Images/System/minimize_modern.png"
@@ -24,6 +25,7 @@
 
         <Button 
             Grid.Column="3"
+            x:Name="closeButton"
             Background="Red"
             Style="{StaticResource SystemButtonImage}"
             Tag="pack://application:,,,/Images/System/close_modern.png"

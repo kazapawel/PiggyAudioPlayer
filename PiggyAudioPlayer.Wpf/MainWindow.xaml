@@ -23,9 +23,34 @@
             <RowDefinition Height="auto"/>  <!-- 3. Track and file info -->
         </Grid.RowDefinitions>
 
-        <controls:TitleBarControl
-            Grid.Row="0"/>
+        <Grid 
+            Grid.Row="0" 
+            Background="Transparent">
             
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/> <!-- Image -->
+                <ColumnDefinition Width="*"/>    <!-- Header -->
+                <ColumnDefinition Width="auto"/> <!-- Minimize button -->
+                <ColumnDefinition Width="auto"/> <!-- Close button -->
+            </Grid.ColumnDefinitions>
+
+            <Button 
+                Grid.Column="2"
+                x:Name="minimizeButton"
+                Style="{StaticResource SystemButtonImage}"
+                Background="{StaticResource BackgroundDarkSimpleMainBrush}"
+                Tag="pack://application:,,,/Images/System/minimize_modern.png"
+                Click="OnMinimizeButtonClick"/>
+
+            <Button 
+                Grid.Column="3"
+                x:Name="closeButton"
+                Background="Red"
+                Style="{StaticResource SystemButtonImage}"
+                Tag="pack://application:,,,/Images/System/close_modern.png"
+                Click="OnCloseButtonClick"/>
+        </Grid>
+
         <controls:AudioPlayer
             Grid.Row="1"
             x:Name="audioPlayer"
