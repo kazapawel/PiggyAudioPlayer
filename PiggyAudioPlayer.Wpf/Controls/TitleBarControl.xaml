@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:PiggyAudioPlayer.Wpf.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
+    
     <Grid Background="Transparent">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>    <!-- Image -->
@@ -14,28 +15,19 @@
             <ColumnDefinition Width="auto"/>    <!-- Close button -->
         </Grid.ColumnDefinitions>
 
+        <Button 
+            Grid.Column="2"
+            Style="{StaticResource SystemButtonImage}"
+            Background="{StaticResource BackgroundDarkSimpleMainBrush}"
+            Tag="pack://application:,,,/Images/System/minimize_modern.png"
+            />
 
-        <Button Grid.Column="0"
-                    Width="21"
-                    Height="21"
-                    Margin="5,0,0,0"/>
-
-        <!-- Minimize button-->
-        <Button Grid.Column="2"/>
-        <!--<Button Grid.Column="2"
-                    Style="{StaticResource ModernSystemIconImage}"
-                    Background="{StaticResource BackgroundDarkSimpleMainBrush}"
-                    Tag="pack://application:,,,/Images/Modern/System/minimize_modern.png"
-                    Click="MinimizeButton_Click"
-                    />-->
-
-        <Button Grid.Column="3"/>
-        <!--<Button Grid.Column="3"
-                    Background="Red"
-                    Style="{StaticResource ModernSystemIconImage}"
-                    Tag="pack://application:,,,/Images/Modern/System/close_modern.png"
-                    Click="CloseButton_Click"
-                    />-->
+        <Button 
+            Grid.Column="3"
+            Background="Red"
+            Style="{StaticResource SystemButtonImage}"
+            Tag="pack://application:,,,/Images/System/close_modern.png"
+            />
 
     </Grid>
 

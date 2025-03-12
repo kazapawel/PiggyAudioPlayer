@@ -10,4 +10,6 @@
     <Color x:Key="ForegroundSimpleBorderColor">#767C8A</Color>
     <SolidColorBrush x:Key="ForegroundSimpleBorderBrush" Color="{StaticResource ForegroundSimpleBorderColor}"/>
 
+    <Color x:Key="BackgroundDarkSimpleMainColor">#2E3040</Color>
+    <SolidColorBrush x:Key="BackgroundDarkSimpleMainBrush" Color="{StaticResource BackgroundDarkSimpleMainColor}"/>
 </ResourceDictionary>

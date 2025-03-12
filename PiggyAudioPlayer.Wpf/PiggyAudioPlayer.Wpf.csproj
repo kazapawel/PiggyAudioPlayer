@@ -10,8 +10,18 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Images\System\close_modern.png" />
+    <None Remove="Images\System\minimize_modern.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\PiggyAudioPlayer.Core\PiggyAudioPlayer.Core.csproj" />
     <ProjectReference Include="..\PiggyAudioPlayer.Infrastructure\PiggyAudioPlayer.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\System\close_modern.png" />
+    <Resource Include="Images\System\minimize_modern.png" />
   </ItemGroup>
 
   <ItemGroup>
