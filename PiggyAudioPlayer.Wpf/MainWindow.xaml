@@ -23,6 +23,7 @@
             <RowDefinition Height="auto"/>  <!-- 3. Track and file info -->
         </Grid.RowDefinitions>
 
+        <!-- 0. -->
         <Grid 
             Grid.Row="0" 
             Background="Transparent">
@@ -38,7 +39,7 @@
                 Grid.Column="2"
                 x:Name="minimizeButton"
                 Style="{StaticResource SystemButtonImage}"
-                Background="{StaticResource BackgroundDarkSimpleMainBrush}"
+                Background="{StaticResource BackgroundDarkMainBrush}"
                 Tag="pack://application:,,,/Images/System/minimize_modern.png"
                 Click="OnMinimizeButtonClick"/>
 
@@ -51,6 +52,7 @@
                 Click="OnCloseButtonClick"/>
         </Grid>
 
+        <!-- 1. -->
         <controls:AudioPlayer
             Grid.Row="1"
             x:Name="audioPlayer"
@@ -58,6 +60,7 @@
             UserControlLoadedCommand="{Binding LoadUserSettingsCommand}"
             ClosingCommand="{Binding SaveUserSettingsCommand}"/>
 
+        <!-- 2. -->
         <controls:Playlist
             Grid.Row="2"
             x:Name="playlist"
@@ -71,6 +74,7 @@
             TargetItem="{Binding TargetItem, Mode=OneWayToSource}"
             MovedItem="{Binding MovedItem, Mode=OneWayToSource}"/>
 
+        <!-- 3. -->
         <controls:TrackAndFileInfoDisplay
             Grid.Row="3"
             x:Name="infoDisplay"

@@ -1,15 +1,15 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Color x:Key="BackgroundSimpleMainColor">#2E3440</Color>
-    <SolidColorBrush x:Key="BackgroundSimpleMainBrush" Color="{StaticResource BackgroundSimpleMainColor}"/>
+    <Color x:Key="BackgroundMainColor">#2E3440</Color>
+    <SolidColorBrush x:Key="BackgroundMainBrush" Color="{StaticResource BackgroundMainColor}"/>
 
-    <Color x:Key="ForegroundSimplePinkColor">#CBA8FA</Color>
-    <SolidColorBrush x:Key="ForegroundSimplePinkBrush" Color="{StaticResource ForegroundSimplePinkColor}"/>
+    <Color x:Key="ForegroundPinkColor">#CBA8FA</Color>
+    <SolidColorBrush x:Key="ForegroundPinkBrush" Color="{StaticResource ForegroundPinkColor}"/>
 
-    <Color x:Key="ForegroundSimpleBorderColor">#767C8A</Color>
-    <SolidColorBrush x:Key="ForegroundSimpleBorderBrush" Color="{StaticResource ForegroundSimpleBorderColor}"/>
+    <Color x:Key="ForegroundBorderColor">#767C8A</Color>
+    <SolidColorBrush x:Key="ForegroundBorderBrush" Color="{StaticResource ForegroundBorderColor}"/>
 
-    <Color x:Key="BackgroundDarkSimpleMainColor">#2E3040</Color>
-    <SolidColorBrush x:Key="BackgroundDarkSimpleMainBrush" Color="{StaticResource BackgroundDarkSimpleMainColor}"/>
+    <Color x:Key="BackgroundDarkMainColor">#2E3040</Color>
+    <SolidColorBrush x:Key="BackgroundDarkMainBrush" Color="{StaticResource BackgroundDarkMainColor}"/>
 </ResourceDictionary>
