@@ -104,9 +104,7 @@ namespace PiggyAudioPlayer.Infrastructure
         public async Task InitAsync(string path)
         {
             if(_outputDevice is null || _audioFileReader is null)
-            {
                 return;
-            }
 
             _isLoading = true;
 
