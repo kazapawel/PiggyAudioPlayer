@@ -25,6 +25,7 @@
 
             <!-- Converters -->
             <converters:AudioPlayerStateToBooleanConverter x:Key="AudioPlayerStateToBooleanConverter"/>
+            <converters:AudioPlayerStateToImagePathConverter x:Key="AudioPlayerStateToImagePathConverter"/>
 
         </ResourceDictionary>
     </Application.Resources>

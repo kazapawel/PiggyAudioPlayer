@@ -59,32 +59,32 @@
                 Tag="pack://application:,,,/Images/Transport/previoustrack_modern.png"  
                 Command="{Binding GoPreviousCommad}"/>
 
-            <!--PLAY-->
+            <!--PLAY button -->
             <Button 
-        Grid.Column="2"
-        Width="45"
-        Height="45"
-        x:Name="playButton"
-        Content="PLAY"
-        Command="{Binding PlayPauseAudioCommand}"/>
+                Grid.Column="2"
+                Style="{StaticResource TransportImageButton}" 
+                Height="45"
+                Width="45"
+                Tag="{Binding AudioPlayerState, Converter={StaticResource AudioPlayerStateToImagePathConverter}, Mode=OneWay}"
+                Command="{Binding PlayPauseAudioCommand}"/>
 
             <!--STOP button-->
             <Button 
-        Grid.Column="3"
-        Width="45"
-        Height="45"
-        x:Name="stopButton"
-        Content="STOP"
-        Command="{Binding StopAudioCommand}"/>
+                Grid.Column="3"
+                Style="{StaticResource TransportImageButton}" 
+                Height="45"
+                Width="45"
+                Tag="pack://application:,,,/Images/Transport/stop_modern.png"  
+                Command="{Binding StopAudioCommand}"/>
 
             <!--NEXT TRACK button-->
             <Button 
-        Grid.Column="4"
-        Width="45"
-        Height="45"
-        x:Name="nextTrackButton"
-        Content="next"
-        Command="{Binding GoNextCommad}"/>
+                Grid.Column="4"
+                Style="{StaticResource TransportImageButton}" 
+                Height="45"
+                Width="45"
+                Tag="pack://application:,,,/Images/Transport/nexttrack_modern.png"  
+                Command="{Binding GoNextCommad}"/>
 
             <!-- Shuffle button -->
             <CheckBox 
