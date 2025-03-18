@@ -6,13 +6,6 @@ namespace PiggyAudioPlayer.Wpf.Converters
 {
     class AudioPlayerStateToImagePathConverter : IValueConverter
     {
-        //public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        //{
-        //    return (bool)value 
-        //        ? "pack://application:,,,/Images/Transport/pause_modern.png" 
-        //        : "pack://application:,,,/Images/Transport/play_modern.png";
-        //}
-
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             return (AudioPlayerState)value == AudioPlayerState.Playing

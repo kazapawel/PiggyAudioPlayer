@@ -104,7 +104,7 @@
                             CornerRadius="5">
 
                         <Image x:Name="checkboxImage"
-                               Source="pack://application:,,,/Images/Modern/Options/shuffle_modern.png"
+                               Source="pack://application:,,,/Images/Options/shuffle_modern.png"
                                Width="15"
                                Height="15"                            
                                HorizontalAlignment="Center"
@@ -130,7 +130,7 @@
                         <!-- Change image -->
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="checkboxBorder" Property="Background" Value="Red"/>
-                            <Setter TargetName="checkboxImage" Property="Source" Value="pack://application:,,,/Images/Modern/Options/shuffle_modern.png"/>
+                            <Setter TargetName="checkboxImage" Property="Source" Value="pack://application:,,,/Images/Options/shuffle_modern.png"/>
                         </Trigger>
 
                         <!-- Mouse hover animation-->

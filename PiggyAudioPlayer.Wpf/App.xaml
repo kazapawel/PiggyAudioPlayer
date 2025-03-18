@@ -20,7 +20,10 @@
 
                 <!-- Checkbox styles -->
                 <ResourceDictionary Source="Styles/CheckboxStyles.xaml"/>
-                
+
+                <!-- Slider styles -->
+                <ResourceDictionary Source="Styles/SliderStyles.xaml"/>
+
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Converters -->

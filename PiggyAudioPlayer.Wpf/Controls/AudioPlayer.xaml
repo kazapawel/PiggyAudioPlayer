@@ -77,7 +77,7 @@
                 Tag="pack://application:,,,/Images/Transport/stop_modern.png"  
                 Command="{Binding StopAudioCommand}"/>
 
-            <!--NEXT TRACK button-->
+            <!--NEXT button-->
             <Button 
                 Grid.Column="4"
                 Style="{StaticResource TransportImageButton}" 
@@ -86,7 +86,7 @@
                 Tag="pack://application:,,,/Images/Transport/nexttrack_modern.png"  
                 Command="{Binding GoNextCommad}"/>
 
-            <!-- Shuffle button -->
+            <!-- SHUFFLE button -->
             <CheckBox 
                 Grid.Column="5"
                 Width="26"
