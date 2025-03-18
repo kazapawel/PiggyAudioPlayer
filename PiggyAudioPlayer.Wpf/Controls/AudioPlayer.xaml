@@ -42,7 +42,7 @@
 
             </Grid.ColumnDefinitions>
 
-            <!-- Loop button -->
+            <!-- LOOP button -->
             <CheckBox 
                 Grid.Column="0"
                 Width="26"
@@ -50,13 +50,14 @@
                 Style="{StaticResource LoopCheckbox}"
                 IsChecked="{Binding LoopOn, Mode=OneWayToSource}"/>
 
-            <!-- Previous track button-->
+            <!-- PREV button-->
             <Button 
-        Grid.Column="1"
-        Height="45"
-        Width="45"
-        Content="prev"
-        Command="{Binding GoPreviousCommad}"/>
+                Grid.Column="1"
+                Style="{StaticResource TransportImageButton}" 
+                Height="45"
+                Width="45"
+                Tag="pack://application:,,,/Images/Transport/previoustrack_modern.png"  
+                Command="{Binding GoPreviousCommad}"/>
 
             <!--PLAY-->
             <Button 

@@ -23,7 +23,7 @@
             <RowDefinition Height="auto"/>  <!-- 3. Track and file info -->
         </Grid.RowDefinitions>
 
-        <!-- 0. -->
+        <!-- 0. Title bar -->
         <Grid 
             Grid.Row="0" 
             Background="Transparent">
@@ -35,6 +35,10 @@
                 <ColumnDefinition Width="auto"/> <!-- Close button -->
             </Grid.ColumnDefinitions>
 
+            <TextBlock
+                Grid.Column="1"
+                Text="{Binding ElementName=infoDisplay, Path=DataContext.ArtistTitle}"/>
+            
             <Button 
                 Grid.Column="2"
                 x:Name="minimizeButton"
