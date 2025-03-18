@@ -95,6 +95,7 @@
                 IsChecked="{Binding ShuffleOn, Mode=OneWayToSource}"/>
 
             <!-- Volume slider -->
+
             <Slider
         Grid.Column="6"
         x:Name="volumeSlider"

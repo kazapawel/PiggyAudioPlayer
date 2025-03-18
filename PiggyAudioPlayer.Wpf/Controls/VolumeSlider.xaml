@@ -22,7 +22,24 @@
         </Grid.ColumnDefinitions>
 
         <!--Volume slider-->
-        <Slider Grid.Column="0"
+        <Slider
+            Grid.Column="0"
+            FocusVisualStyle="{x:Null}"
+            Style="{StaticResource VolumeSliderStyle}"
+            Value="{Binding Volume, Mode=TwoWay}"
+            IsMoveToPointEnabled="True"
+            MinWidth="90"
+            TickFrequency="100"
+            Minimum="0"
+            Maximum="100"
+            Margin="10"
+            MouseMove="VolumeSlider_MouseMove"
+            MouseLeftButtonUp="VolumeSlider_MouseLeftButtonUp"
+            VerticalAlignment="Center"  
+            />
+        
+        
+        <!--<Slider Grid.Column="0"
                 x:Name="volumeSlider"
                 FocusVisualStyle="{x:Null}"
                 Style="{StaticResource VolumeSliderStyle}"
@@ -35,7 +52,7 @@
                 Margin="10"
                 MouseMove="VolumeSlider_MouseMove"
                 MouseLeftButtonUp="VolumeSlider_MouseLeftButtonUp"
-                VerticalAlignment="Center"/>
+                VerticalAlignment="Center"/>-->
 
         <!--SPEAKER BUTTON-->
         <!--
