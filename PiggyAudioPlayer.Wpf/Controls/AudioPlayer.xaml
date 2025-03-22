@@ -142,7 +142,7 @@
             <controls:PositionSlider
                 Grid.Column="1"
                 x:Name="audioPositionSlider"
-                SliderValue="{Binding Position, Mode=TwoWay}"
+                Value="{Binding Position, Mode=TwoWay}"
                 ThumbEnabled="{Binding IsNotStopped}"/>
 
             <!-- TOTAL TIME textblock -->

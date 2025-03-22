@@ -11,30 +11,25 @@ namespace PiggyAudioPlayer.Wpf.Controls
     public partial class PositionSlider : UserControl
     {
         /// <summary>
-        ///     Property for child slider binding.
+        ///     Property only for setting slider value.
         /// </summary>
-        public double Value
+        public double SliderValue
         {
-            get { return (double)GetValue(ValueProperty); }
-            set
-            {
-                SetValue(ValueProperty, value);
-                SetChildSliderValue(value); // binding is not working so do it manually
-            }
+            set => SetChildSliderValue(value);
         }
-        public static readonly DependencyProperty ValueProperty =
-            DependencyProperty.Register("Value", typeof(double), typeof(PositionSlider), new PropertyMetadata((double)0));
+        public static readonly DependencyProperty SliderValueProperty =
+            DependencyProperty.Register("SliderValue", typeof(double), typeof(PositionSlider), new PropertyMetadata((double)0));
 
         /// <summary>
         ///     Property for viewmodel binding.
         /// </summary>
-        public double SliderValue
+        public double Value
         {
-            get => (double)GetValue(SliderValueProperty);
-            set => SetValue(SliderValueProperty, value);
+            get => (double)GetValue(ValueProperty);
+            set => SetValue(ValueProperty, value);
         }
-        public static readonly DependencyProperty SliderValueProperty = DependencyProperty.Register(
-            "SliderValue",
+        public static readonly DependencyProperty ValueProperty = DependencyProperty.Register(
+            "Value",
             typeof(double),
             typeof(PositionSlider),
             new FrameworkPropertyMetadata(
@@ -52,7 +47,9 @@ namespace PiggyAudioPlayer.Wpf.Controls
                 return;
 
             var positionSlider = sender as PositionSlider;
-            positionSlider.Value = positionSlider.SliderValue;
+
+            // set slider value by antoher property binding because DependencyProperty is static.
+            positionSlider.SliderValue = positionSlider.Value;
         }
 
         /// <summary>
@@ -102,7 +99,7 @@ namespace PiggyAudioPlayer.Wpf.Controls
             if (sender is null)
                 return;
 
-            SliderValue = (sender as Slider).Value;
+            Value = (sender as Slider).Value;
             (sender as Slider).ReleaseMouseCapture();
         }
 
