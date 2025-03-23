@@ -4,6 +4,9 @@
     <Color x:Key="BackgroundMainColor">#2E3440</Color>
     <SolidColorBrush x:Key="BackgroundMainBrush" Color="{StaticResource BackgroundMainColor}"/>
 
+    <Color x:Key="ForegroundMainColor">White</Color>
+    <SolidColorBrush x:Key="ForegroundMainBrush" Color="{StaticResource ForegroundMainColor}"/>
+    
     <Color x:Key="ForegroundPinkColor">#CBA8FA</Color>
     <SolidColorBrush x:Key="ForegroundPinkBrush" Color="{StaticResource ForegroundPinkColor}"/>
 

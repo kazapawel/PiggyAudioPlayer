@@ -110,26 +110,17 @@
                 <!-- Time slider -->
                 <ColumnDefinition Width="*"/>
 
-                <!-- Remaining time -->
+                <!-- Total time / Remaining time -->
                 <ColumnDefinition Width="auto"/>
 
             </Grid.ColumnDefinitions>
 
             <!-- CURRENT TIME textblock -->
             <TextBlock 
-                Grid.Column="0">
-                <TextBlock.Style>
-                    <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Text" Value="{Binding TimeCurrent}"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding ThumbEnabled, ElementName=audioPositionSlider}" Value="False">
-                                <Setter Property="Text" Value="--:--"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-
+                Grid.Column="0"
+                Style="{StaticResource TimeTextblock}" 
+                Text="{Binding TimeCurrent, Mode=OneWay, TargetNullValue=--:--}"/>
+            
             <!-- POSITION slider-->
             <controls:PositionSlider
                 Grid.Column="1"
@@ -139,18 +130,9 @@
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
-                Grid.Column="2">
-                <TextBlock.Style>
-                    <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Text" Value="{Binding TimeTotal}"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding ThumbEnabled, ElementName=audioPositionSlider}" Value="False">
-                                <Setter Property="Text" Value="--:--"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
+                Grid.Column="2"
+                Style="{StaticResource TimeTextblock}" 
+                Text="{Binding TimeTotal, Mode=OneWay, TargetNullValue=--:--}"/>
         </Grid>
     </Grid>
 </UserControl>

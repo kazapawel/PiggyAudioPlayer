@@ -29,9 +29,9 @@ namespace PiggyAudioPlayer.Infrastructure
             set => _audioEngine.Position = value;
         }
 
-        public TimeSpan CurrentTime => _audioEngine.CurrentTime;
+        public TimeSpan? CurrentTime => _audioEngine?.CurrentTime;
 
-        public TimeSpan TotalTime => _audioEngine.TotalTime;
+        public TimeSpan? TotalTime => _audioEngine?.TotalTime;
 
         public event Action AudioEnded;
 

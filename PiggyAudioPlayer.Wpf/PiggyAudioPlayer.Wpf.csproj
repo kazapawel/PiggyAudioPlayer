@@ -10,6 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Fonts\Nunito_Sans\NunitoSans-Regular.ttf" />
     <None Remove="Images\Misc\pigsad.png" />
     <None Remove="Images\Options\loop_modern.png" />
     <None Remove="Images\Options\shuffle_modern.png" />
@@ -32,6 +33,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Fonts\Nunito_Sans\NunitoSans-Regular.ttf" />
     <Resource Include="Images\Misc\pigsad.png" />
     <Resource Include="Images\Options\loop_modern.png" />
     <Resource Include="Images\Options\shuffle_modern.png" />

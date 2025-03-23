@@ -56,12 +56,12 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// <summary>
         ///     Current time of loaded audio content.
         /// </summary>
-        public string TimeCurrent => _audioPlayerService.CurrentTime.ToString(@"h\:mm\:ss");
+        public string TimeCurrent => _audioPlayerService.CurrentTime?.ToString(@"h\:mm\:ss");
 
         /// <summary>
         ///     Total time of loaded audio content.
         /// </summary>
-        public string TimeTotal => _audioPlayerService.TotalTime.ToString(@"h\:mm\:ss");
+        public string TimeTotal => _audioPlayerService.TotalTime?.ToString(@"h\:mm\:ss");
 
         /// <summary>
         ///     Audio position relative to audio's length. Represented as "percentage".

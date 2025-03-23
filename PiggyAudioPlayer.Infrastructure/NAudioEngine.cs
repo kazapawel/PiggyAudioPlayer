@@ -50,23 +50,23 @@ namespace PiggyAudioPlayer.Infrastructure
             }
         }
 
-        public TimeSpan CurrentTime
+        public TimeSpan? CurrentTime
         {
             get
             {
                 return _audioFileReader != null
                     ? _audioFileReader.CurrentTime
-                    : TimeSpan.Zero;
+                    : null;
             }
         }
 
-        public TimeSpan TotalTime
+        public TimeSpan? TotalTime
         {
             get
             {
                 return _audioFileReader != null
                     ? _audioFileReader.TotalTime
-                    : TimeSpan.Zero;
+                    : null;
             }
         }
 
