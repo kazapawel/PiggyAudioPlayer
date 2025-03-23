@@ -310,8 +310,8 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
-    <!-- TIME SLIDER STYLE -->
-    <Style x:Key="TimeSliderStyle" TargetType="{x:Type Slider}">
+    <!-- POSITION SLIDER STYLE -->
+    <Style x:Key="PositionSliderStyle" TargetType="{x:Type Slider}">
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderBrush" Value="Transparent"/>

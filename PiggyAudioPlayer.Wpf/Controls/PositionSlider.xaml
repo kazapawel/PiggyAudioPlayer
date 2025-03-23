@@ -10,6 +10,7 @@
     <Grid>
         <Slider 
             x:Name="childSlider"
+            Style="{StaticResource PositionSliderStyle}"
             FocusVisualStyle="{x:Null}"
             Orientation="Horizontal"
             VerticalAlignment="Center"
@@ -20,6 +21,5 @@
             IsEnabled="{Binding ThumbEnabled, ElementName=root, Mode=OneWay}"
             MouseMove="OnMouseMove"
             PreviewMouseUp="OnPreviewMouseUp"/>
-            <!--Style="{StaticResource TimeSliderStyle}"--> 
     </Grid>
 </UserControl>
