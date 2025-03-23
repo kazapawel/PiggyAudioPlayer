@@ -14,6 +14,9 @@ namespace PiggyAudioPlayer.Wpf.Controls
             InitializeComponent();
         }
 
+        /// <summary>
+        ///     Releases mouse capture.
+        /// </summary>
         private void OnMouseLeftButtonUp(object sender, MouseEventArgs e)
         {
             var slider = sender as Slider;
@@ -22,15 +25,14 @@ namespace PiggyAudioPlayer.Wpf.Controls
                 slider.ReleaseMouseCapture();
         }
 
-
         /// <summary>
-        /// 
+        ///     Drags slider if left button is pressed.
         /// </summary>
         private void OnMouseMove(object sender, MouseEventArgs e)
         {
             var slider = sender as Slider;
 
-            //Gets track from slider template
+            // gets track from slider template
             var track = slider.Template.FindName("PART_Track", slider) as Track;
 
             if (e.LeftButton == MouseButtonState.Pressed && slider != null)

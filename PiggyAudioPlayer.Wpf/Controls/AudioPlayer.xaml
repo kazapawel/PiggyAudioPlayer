@@ -97,15 +97,6 @@
             <!-- Volume slider -->
             <controls:VolumeSlider
                 Grid.Column="6"/>
-            <!--<Slider
-        Grid.Column="6"
-        x:Name="volumeSlider"
-        MinWidth="90"
-        VerticalAlignment="Center"
-        IsMoveToPointEnabled="True"
-        Minimum="0"
-        Maximum="100"
-        Value="{Binding Volume, Mode=TwoWay}"/>-->
         </Grid>
 
         <!-- Time and position slider -->
