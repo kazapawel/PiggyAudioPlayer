@@ -8,8 +8,8 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
-            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/> <!-- Track information -->
+            <RowDefinition Height="auto"/> <!-- File/format info -->
         </Grid.RowDefinitions>
 
         <!-- Track info -->
@@ -23,20 +23,23 @@
             <!-- Title -->
             <TextBlock
                 Grid.Column="0"
-                Text="{Binding Title}"
-                Margin="0,0,5,0"/>
+                Style="{StaticResource TrackInfoTextblock}"
+                Foreground="{StaticResource ForegroundOrangeLightBrush}"
+                Text="{Binding Title}"/>
 
             <!-- Artist -->
             <TextBlock
                 Grid.Column="1"
-                Text="{Binding Artist}"
-                Margin="0,0,5,0"/>
+                Style="{StaticResource TrackInfoTextblock}"
+                Foreground="{StaticResource ForegroundSimpleLightGreenBrush}"
+                Text="{Binding Artist}"/>
 
             <!-- Album -->
             <TextBlock
                 Grid.Column="2"
-                Text="{Binding Album}"
-                Margin="0,0,5,0"/>
+                Style="{StaticResource TrackInfoTextblock}"
+                Foreground="{StaticResource ForegroundSimpleDarkGreenBrush}"
+                Text="{Binding Album}"/>
         </Grid>
 
         <!-- File info -->

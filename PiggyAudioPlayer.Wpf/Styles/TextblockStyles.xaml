@@ -6,6 +6,12 @@
         <Setter Property="FontFamily" Value="/Fonts/Nunito_Sans/NunitoSans-Regular.ttf #Nunito Sans Regular"/>
     </Style>
 
+    <!-- DEFAULT GREEN textblock style -->
+    <Style TargetType="{x:Type TextBlock}" x:Key="GreenTextblock" BasedOn="{StaticResource NunitoSansRegular}">
+        <Setter Property="Foreground" Value="{StaticResource ForegroundSimpleLightGreenBrush}"/>
+        <Setter Property="FontSize" Value="14"/>
+    </Style>
+    
     <!-- DEFAULT WHITE textblock style-->
     <Style TargetType="{x:Type TextBlock}" x:Key="WhiteTextblock" BasedOn="{StaticResource NunitoSansRegular}">
         <Setter Property="Foreground" Value="{StaticResource ForegroundMainBrush}"/>
@@ -18,5 +24,13 @@
         <Setter Property="FontSize" Value="10"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
     </Style>
-    
+
+    <!-- TRACK INFO textblock style-->
+    <Style TargetType="{x:Type TextBlock}" x:Key="TrackInfoTextblock" BasedOn="{StaticResource GreenTextblock}">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="2,0,2,0"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="Padding" Value="2"/>
+    </Style>
+
 </ResourceDictionary>
