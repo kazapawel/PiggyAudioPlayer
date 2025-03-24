@@ -44,13 +44,17 @@
 
         <!-- File info -->
         <TextBlock
-            Grid.Row="1">
+            Grid.Row="1"
+            Style="{StaticResource TrackInfoTextblock}"
+            TextTrimming="CharacterEllipsis"
+            FontSize="10"
+            Opacity="0.7">
             <TextBlock.Text>
                 <MultiBinding StringFormat="{}{0} | {1} | {2} | {3}">
                     <Binding Path="Description" />
                     <Binding Path="AudioChannelsDescription"/>
                     <Binding Path="AudioSampleRate" />
-                    <Binding Path="BitsPerSample"/>
+                    <Binding Path="AudioBitrate"/>
                 </MultiBinding>
             </TextBlock.Text>
         </TextBlock>
