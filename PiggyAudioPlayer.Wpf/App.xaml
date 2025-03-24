@@ -32,6 +32,7 @@
             <!-- Converters -->
             <converters:AudioPlayerStateToBooleanConverter x:Key="AudioPlayerStateToBooleanConverter"/>
             <converters:AudioPlayerStateToImagePathConverter x:Key="AudioPlayerStateToImagePathConverter"/>
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
         </ResourceDictionary>
     </Application.Resources>
