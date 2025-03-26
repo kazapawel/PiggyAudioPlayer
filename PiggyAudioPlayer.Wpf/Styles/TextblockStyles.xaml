@@ -6,16 +6,22 @@
         <Setter Property="FontFamily" Value="/Fonts/Nunito_Sans/NunitoSans-Regular.ttf #Nunito Sans Regular"/>
     </Style>
 
-    <!-- DEFAULT GREEN textblock style -->
+    <!-- GREEN textblock style -->
     <Style TargetType="{x:Type TextBlock}" x:Key="GreenTextblock" BasedOn="{StaticResource NunitoSansRegular}">
         <Setter Property="Foreground" Value="{StaticResource ForegroundSimpleLightGreenBrush}"/>
         <Setter Property="FontSize" Value="14"/>
     </Style>
     
-    <!-- DEFAULT WHITE textblock style-->
+    <!-- WHITE textblock style-->
     <Style TargetType="{x:Type TextBlock}" x:Key="WhiteTextblock" BasedOn="{StaticResource NunitoSansRegular}">
         <Setter Property="Foreground" Value="{StaticResource ForegroundMainBrush}"/>
         <Setter Property="FontSize" Value="6"/>
+    </Style>
+
+    <!-- PINK textblock style -->
+    <Style TargetType="{x:Type TextBlock}" x:Key="PinkTextblock" BasedOn="{StaticResource NunitoSansRegular}">
+        <Setter Property="Foreground" Value="{StaticResource ForegroundPinkBrush}"/>
+        <Setter Property="FontSize" Value="14"/>
     </Style>
     
     <!-- TIME INFO textblock style -->
@@ -39,6 +45,17 @@
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Opacity" Value="0.7"/>
+    </Style>
+
+    <!-- ARTIST GRAY textblock style -->
+    <Style TargetType="{x:Type TextBlock}" x:Key="ArtistTextblock" BasedOn="{StaticResource NunitoSansRegular}">
+        <Setter Property="Foreground" Value="{StaticResource ForegroundDarkBrush}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsCorrupted}" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource ForegroundRedBrush}"/>
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
 </ResourceDictionary>

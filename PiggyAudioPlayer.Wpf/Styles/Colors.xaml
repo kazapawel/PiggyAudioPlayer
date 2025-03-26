@@ -21,11 +21,14 @@
 
     <Color x:Key="ForegroundSimpleDarkGreenColor">#76C1A3</Color>
     <SolidColorBrush x:Key="ForegroundSimpleDarkGreenBrush" Color="{StaticResource ForegroundSimpleDarkGreenColor}"/>
-    
-    <!-- used in slider style -->
+
     <Color x:Key="ForegroundDarkColor">#a8a8a8</Color>
     <SolidColorBrush x:Key="ForegroundDarkBrush" Color="{StaticResource ForegroundDarkColor}"/>
+
     <Color x:Key="ForegroundSimpleLightGreenColor">#5FF697</Color>
     <SolidColorBrush x:Key="ForegroundSimpleLightGreenBrush" Color="{StaticResource ForegroundSimpleLightGreenColor}"/>
-    
+
+    <Color x:Key="ForegroundRedColor">#F22D4C</Color>
+    <SolidColorBrush x:Key="ForegroundRedBrush" Color="{StaticResource ForegroundRedColor}"/>
+
 </ResourceDictionary>
