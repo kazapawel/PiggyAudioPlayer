@@ -94,7 +94,7 @@
                 Style="{StaticResource LoopCheckbox}"
                 IsChecked="{Binding ShuffleOn, Mode=OneWayToSource}"/>
 
-            <!-- Volume slider -->
+            <!-- VOLUME slider -->
             <controls:VolumeSlider
                 Grid.Column="6"/>
         </Grid>

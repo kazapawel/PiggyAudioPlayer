@@ -37,6 +37,7 @@
 
             <TextBlock
                 Grid.Column="1"
+                Style="{StaticResource HeaderTextblock}" 
                 Text="{Binding ElementName=infoDisplay, Path=DataContext.ArtistTitle}"/>
             
             <Button 
