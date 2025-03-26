@@ -18,28 +18,13 @@
         <!-- Buttons and volume slider -->
         <Grid Grid.Row="0" HorizontalAlignment="Center">
             <Grid.ColumnDefinitions>
-
-                <!-- Loop button-->
-                <ColumnDefinition Width="auto"/>
-
-                <!-- Previous track button-->
-                <ColumnDefinition Width="auto"/>
-
-                <!-- Play/pause button-->
-                <ColumnDefinition Width="auto"/>
-
-                <!-- Next track button-->
-                <ColumnDefinition Width="auto"/>
-
-                <!-- Stop button-->
-                <ColumnDefinition Width="auto"/>
-
-                <!-- Shuffle button -->
-                <ColumnDefinition Width="auto"/>
-
-                <!-- Volume button -->
-                <ColumnDefinition Width="auto"/>
-
+                <ColumnDefinition Width="auto"/>    <!-- Loop button -->
+                <ColumnDefinition Width="auto"/>    <!-- Previous track button -->
+                <ColumnDefinition Width="auto"/>    <!-- Play/pause button-->
+                <ColumnDefinition Width="auto"/>    <!-- Next track button -->
+                <ColumnDefinition Width="auto"/>    <!-- Stopp button -->
+                <ColumnDefinition Width="auto"/>    <!-- Shuffle button -->
+                <ColumnDefinition Width="auto"/>    <!-- Volume button -->
             </Grid.ColumnDefinitions>
 
             <!-- LOOP button -->
@@ -99,20 +84,13 @@
                 Grid.Column="6"/>
         </Grid>
 
-        <!-- Time and position slider -->
+        <!-- Position / time -->
         <Grid Grid.Row="1"
               Margin="5">
             <Grid.ColumnDefinitions>
-
-                <!-- Current time -->
-                <ColumnDefinition Width="auto"/>
-
-                <!-- Time slider -->
-                <ColumnDefinition Width="*"/>
-
-                <!-- Total time / Remaining time -->
-                <ColumnDefinition Width="auto"/>
-
+                <ColumnDefinition Width="auto"/>    <!-- Current time -->
+                <ColumnDefinition Width="*"/>       <!-- Time slider -->
+                <ColumnDefinition Width="auto"/>    <!-- Total time / Remaining time -->
             </Grid.ColumnDefinitions>
 
             <!-- CURRENT TIME textblock -->
