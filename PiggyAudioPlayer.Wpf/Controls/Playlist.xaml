@@ -9,14 +9,15 @@
              Loaded="OnUserControlLoaded">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>     <!-- 1. listbox -->
-            <RowDefinition Height="auto"/>  <!-- 2. buttons -->
+            <RowDefinition Height="*"/>     <!-- 1. Listbox -->
+            <RowDefinition Height="auto"/>  <!-- 2. Buttons -->
         </Grid.RowDefinitions>
 
         <!-- Playlist listbox -->
         <ListBox 
             Grid.Row="0"
-            x:Name="playlistListbox"                
+            x:Name="playlistListbox"          
+            Style="{StaticResource PlaylistStyle}"
             ItemsSource="{Binding PlaylistItems}"                                                
             SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
             SelectionMode="Extended"

@@ -1,7 +1,6 @@
 ﻿<Application x:Class="PiggyAudioPlayer.Wpf.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:PiggyAudioPlayer.Wpf"
              xmlns:converters="clr-namespace:PiggyAudioPlayer.Wpf.Converters"
              x:Name="MainApplication">
     <Application.Resources>
@@ -26,14 +25,18 @@
 
                 <!-- Slider styles -->
                 <ResourceDictionary Source="Styles/SliderStyles.xaml"/>
+                
+                <!-- Listbox styles -->
+                <ResourceDictionary Source="Styles/ListboxStyles.xaml"/>
+
+                <!-- Image styles -->
+                <ResourceDictionary Source="Styles/ImageStyles.xaml"/>
 
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Converters -->
             <converters:AudioPlayerStateToBooleanConverter x:Key="AudioPlayerStateToBooleanConverter"/>
             <converters:AudioPlayerStateToImagePathConverter x:Key="AudioPlayerStateToImagePathConverter"/>
-            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
-
         </ResourceDictionary>
     </Application.Resources>
 </Application>

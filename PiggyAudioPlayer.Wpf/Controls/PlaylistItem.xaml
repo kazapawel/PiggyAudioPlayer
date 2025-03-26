@@ -13,28 +13,25 @@
     
     <Grid Background="Transparent" AllowDrop="True">
         <Grid.ColumnDefinitions>
-
-            <!-- Play/pause image -->
-            <ColumnDefinition Width="26"/>
-            
-            <!-- Track info - title, artist etc. -->
-            <ColumnDefinition Width="*"/>
-            
-            <!-- Time -->
-            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="26"/>      <!-- Play/pause image -->
+            <ColumnDefinition Width="*"/>       <!-- Track info - title, artist etc. -->
+            <ColumnDefinition Width="auto"/>    <!-- Time -->
         </Grid.ColumnDefinitions>
 
-
         <!-- Play/pause image -->
-        <TextBlock 
+        <!--<TextBlock 
             Grid.Column="0"
             Width="18"
             Text="P"
             Background="LightGreen"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
-            Visibility="{Binding IsPlaying, Converter={StaticResource VisibleIfTrueConverter}}"/>
-
+            Visibility="{Binding IsPlaying, Converter={StaticResource VisibleIfTrueConverter}}"/>-->
+        <Image Grid.Column="0"
+               Source="pack://application:,,,/Images/Playlist/note_modern.png"
+               Style="{StaticResource NoteImageStyle}"
+               Width="18"
+               Visibility="{Binding IsPlaying, Converter={StaticResource VisibleIfTrueConverter}}"               />
         <!-- Track info grid -->
         <Grid 
             Grid.Column="1" 
