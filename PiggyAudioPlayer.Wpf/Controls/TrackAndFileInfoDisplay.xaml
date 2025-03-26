@@ -49,8 +49,8 @@
             TextTrimming="CharacterEllipsis"
             FontSize="10"
             Opacity="0.7"
-            Visibility="{Binding IsNotStopped, Converter={StaticResource BooleanToVisibilityConverter}}">
-            <TextBlock.Text>
+            Text="{Binding FileProperties}"/>
+        <!--<TextBlock.Text>
                 <MultiBinding StringFormat="{}{0} | {1} | {2} | {3}">
                     <Binding Path="Description"/>
                     <Binding Path="AudioChannelsDescription"/>
@@ -58,6 +58,6 @@
                     <Binding Path="AudioBitrate"/>
                 </MultiBinding>
             </TextBlock.Text>
-        </TextBlock>
+        </TextBlock>-->
     </Grid>
 </UserControl>

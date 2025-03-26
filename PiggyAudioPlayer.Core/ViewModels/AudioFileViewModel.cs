@@ -2,7 +2,6 @@
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.ViewModels.Base;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
-using System.Runtime.InteropServices;
 
 namespace PiggyAudioPlayer.Core.ViewModels
 {
@@ -16,7 +15,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public string Title => (_model?.Title ?? _model?.FileName) ?? string.Empty;
         public string Artist => _model?.Artist ?? string.Empty;
         public string Album => _model?.Album ?? string.Empty;
-        public string Description => _model?.Description;// ?? string.Empty;
+        public string Description => _model?.Description ?? string.Empty;
         public string AudioChannels => _model?.AudioChannels.ToString() ?? string.Empty;
         public string AudioChannelsDescription => _model is not null ? _model?.AudioChannels > 1 ? "stereo" : "mono" : string.Empty;
         public string AudioSampleRate => _model?.AudioSampleRate.ToString() ?? string.Empty; // Hz
@@ -24,20 +23,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public string AudioBitrate => _model?.AudioBitrate.ToString() ?? string.Empty;
         public string ArtistTitle => _model is null ? string.Empty : $"{_model.Artist} - {_model.Title}";
 
-        private bool _isNotStopped;
-        public bool IsNotStopped
-        {
-            get => _isNotStopped;
-            set
-            {
-                if (_isNotStopped == value)
-                    return;
-
-                _isNotStopped = value;
-                NotifyPropertyChanged(nameof(IsNotStopped));
-            }
-        }
-
+        public string FileProperties => _model is null ? string.Empty : $"{_model.Description} | {(_model.AudioChannels > 1 ? "stereo" : "mono")} | {_model.AudioSampleRate} Hz | {_model.AudioBitrate}";
         public AudioFileViewModel(
             IAudioFileMetadataRepository metadataRepository,
             AudioProviderStore audioProviderStore,
@@ -62,14 +48,12 @@ namespace PiggyAudioPlayer.Core.ViewModels
         {
             _model = await _metadataRepository.GetAudioFileMetadataAsync(_audioProviderStore.LoadedAudioPath);
             NotifyPropertyChanged(null);
-            IsNotStopped = true;
         }
 
         private void OnAudioPlaybackStopped()
         {
             _model = null;
             NotifyPropertyChanged(null);
-            IsNotStopped = false;
         }
 
         public override void Dispose()
