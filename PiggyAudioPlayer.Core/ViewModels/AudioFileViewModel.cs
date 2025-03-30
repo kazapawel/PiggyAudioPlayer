@@ -21,7 +21,11 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public string AudioSampleRate => _model?.AudioSampleRate.ToString() ?? string.Empty; // Hz
         public string BitsPerSample => _model?.BitsPerSample.ToString() ?? string.Empty;
         public string AudioBitrate => _model?.AudioBitrate.ToString() ?? string.Empty;
-        public string ArtistTitle => _model is null ? string.Empty : $"{_model.Artist} - {_model.Title}";
+        public string ArtistTitle => _model is null 
+            ? string.Empty 
+            : string.IsNullOrEmpty(_model.Artist) && string.IsNullOrEmpty(_model.Title)
+                ? _model.FileName
+                : $"{_model.Artist} - {_model.Title}";
 
         public string FileProperties => _model is null ? string.Empty : $"{_model.Description} | {(_model.AudioChannels > 1 ? "stereo" : "mono")} | {_model.AudioSampleRate} Hz | {_model.AudioBitrate}";
         public AudioFileViewModel(
