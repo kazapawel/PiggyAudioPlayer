@@ -18,7 +18,7 @@
                               GlassFrameThickness="0"
                               CornerRadius="0"
                               CaptionHeight="20"
-                              ResizeBorderThickness="9"/>
+                              ResizeBorderThickness="7"/>
             </Setter.Value>
         </Setter>
     </Style>

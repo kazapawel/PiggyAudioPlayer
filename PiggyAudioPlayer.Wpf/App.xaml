@@ -32,6 +32,9 @@
                 <!-- Image styles -->
                 <ResourceDictionary Source="Styles/ImageStyles.xaml"/>
 
+                <!-- Scrollbar styles -->
+                <ResourceDictionary Source="Styles/ScrollbarStyles.xaml"/>
+                
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Converters -->
