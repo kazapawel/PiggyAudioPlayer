@@ -91,7 +91,7 @@
             </ListBox.ItemContainerStyle>-->
 
             <ListBox.ContextMenu>
-                <ContextMenu>
+                <ContextMenu> 
 
 
                     <Border BorderThickness="1"
@@ -130,44 +130,42 @@
             <!-- "Items:" -->
             <TextBlock 
                 Grid.Column="0"
-                Text="Items:"
+                Style="{StaticResource WhiteTextblock}"
+                Padding="2"
                 FontSize="11"
+                Text="Items:"
                 VerticalAlignment="Center"/>
 
-            <!--Items quantity -->
+            <!-- Items quantity -->
             <TextBlock 
                 Grid.Column="1"
+                Style="{StaticResource WhiteTextblock}"
                 Text="{Binding ItemsQuantity}"
+                Padding="2"
                 FontSize="11"
                 VerticalAlignment="Center"/>
 
             <!-- Add item button -->
             <Button
                 Grid.Column="2"
-                Content="Add"
+                Style="{StaticResource PlaylistOptionButton}"
+                Tag="pack://application:,,,/Images/Playlist/addfile_modern.png"
                 Click="OnAddFilesButtonClick"/>
             
             <!-- Remove items button -->
             <Button 
                 Grid.Column="3"
                 x:Name="removeItemsButton"
-                Content="Delete"
+                Style="{StaticResource PlaylistOptionButton}"
+                Tag="pack://application:,,,/Images/Playlist/removefile_modern.png"
                 Command="{Binding RemoveItemsCommand}"
                 CommandParameter="{Binding ElementName=playlistListbox, Path=SelectedItems}"/>
-            
-            <!--
-            <Button Grid.Column="4"
-                    x:Name="removeTrackButton"
-                    Style="{StaticResource ModernImageButtonSmall}"
-                    Tag="pack://application:,,,/Images/Modern/Playlist/removefile_modern.png"
-                    CommandParameter="{Binding ElementName=PlaylistListbox, Path=SelectedItems}"
-                    Command="{Binding RemoveTracksFromPlaylistCommand}"
-                    />-->
-           
+
             <!-- Clear playlist button-->
             <Button 
                 Grid.Column="4"
-                Content="Clear"
+                Style="{StaticResource PlaylistOptionButton}"
+                Tag="pack://application:,,,/Images/Playlist/clear_modern.png"
                 Click="OnClearButtonClick"/>
         </Grid>
     </Grid>
