@@ -22,6 +22,8 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         {
             try
             {
+                _playlistViewModel.IsBusy = true;
+
                 if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
                     return;
 
@@ -34,6 +36,10 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             {
                 // TO DO: error service
                 throw;
+            }
+            finally
+            {
+                _playlistViewModel.IsBusy = false;
             }
         }
     }

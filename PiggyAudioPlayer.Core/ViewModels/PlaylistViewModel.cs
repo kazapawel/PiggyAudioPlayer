@@ -47,6 +47,11 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         private bool _callFlag;
 
+        /// <summary>
+        ///     For async commands.
+        /// </summary>
+        private bool _isBusy;
+
         private PlaylistItemViewModel _doubleClickedItem;
         private PlaylistItemViewModel _movedItem;
 
@@ -68,6 +73,21 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public long ItemsQuantity => PlaylistItems.Count;
 
+        /// <summary>
+        ///     True for async operations.
+        /// </summary>
+        public bool IsBusy
+        {
+            get => _isBusy;
+            set
+            {
+                if (value == _isBusy)
+                    return;
+
+                _isBusy = value;
+                NotifyPropertyChanged(nameof(IsBusy));
+            }
+        }
 
         public PlaylistItemViewModel DoubleClickedItem
         {

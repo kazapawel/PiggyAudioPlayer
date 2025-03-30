@@ -113,8 +113,8 @@
             Text="Adding items..."
             FontSize="11"
             VerticalAlignment="Center"
-            HorizontalAlignment="Left"/>
-            <!--Visibility="{Binding Info, Converter={StaticResource BoolToVisibilityConverter}}"-->
+            HorizontalAlignment="Left"
+            Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}"/>
 
         <Grid
             Grid.Row="1"
@@ -166,7 +166,7 @@
                 Grid.Column="4"
                 Style="{StaticResource PlaylistOptionButton}"
                 Tag="pack://application:,,,/Images/Playlist/clear_modern.png"
-                Click="OnClearButtonClick"/>
+                Command="{Binding ClearPlaylistCommand}"/>
         </Grid>
     </Grid>
 </UserControl>

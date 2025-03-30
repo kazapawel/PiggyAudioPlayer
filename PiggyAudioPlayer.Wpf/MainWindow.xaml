@@ -30,16 +30,18 @@
             
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto"/> <!-- Image -->
-                <ColumnDefinition Width="*"/>    <!-- Header -->
+                <ColumnDefinition Width="*"/>    <!-- Header text -->
                 <ColumnDefinition Width="auto"/> <!-- Minimize button -->
                 <ColumnDefinition Width="auto"/> <!-- Close button -->
             </Grid.ColumnDefinitions>
 
+            <!-- Header title/artist -->
             <TextBlock
                 Grid.Column="1"
                 Style="{StaticResource HeaderTextblock}" 
                 Text="{Binding ElementName=infoDisplay, Path=DataContext.ArtistTitle}"/>
             
+            <!-- Minimize button --> 
             <Button 
                 Grid.Column="2"
                 x:Name="minimizeButton"
@@ -48,6 +50,7 @@
                 Tag="pack://application:,,,/Images/System/minimize_modern.png"
                 Click="OnMinimizeButtonClick"/>
 
+            <!-- Close button -->
             <Button 
                 Grid.Column="3"
                 x:Name="closeButton"
