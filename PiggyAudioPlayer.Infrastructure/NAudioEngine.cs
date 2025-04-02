@@ -23,7 +23,7 @@ namespace PiggyAudioPlayer.Infrastructure
 
         public double Volume
         {
-            get => _volume;
+            get => _volume; // TO DO: revert exp
             set
             {
                 _volume = value;
@@ -31,7 +31,7 @@ namespace PiggyAudioPlayer.Infrastructure
                 if (_outputDevice is null)
                     return;
 
-                _outputDevice.Volume = (float)(_volume / 100);
+                _outputDevice.Volume = (float)Math.Pow(_volume / 100, 2);
             }
         }
 
@@ -127,7 +127,7 @@ namespace PiggyAudioPlayer.Infrastructure
             if (_outputDevice is null || _audioFileReader is null)
                 return;
 
-            _outputDevice.Volume = (float)(_volume / 100);
+            _outputDevice.Volume = (float)Math.Pow(_volume / 100, 2);
             _cachedLength = _audioFileReader.Length;
 
             _outputDevice?.Play();
