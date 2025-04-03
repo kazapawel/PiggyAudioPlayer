@@ -30,6 +30,8 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         {
             try
             {
+                _playlistViewModel.IsBusy = true;
+
                 if (string.IsNullOrWhiteSpace(_playlistSettings.PlaylistPath)
                     || !File.Exists(_playlistSettings.PlaylistPath))
                 {
@@ -47,6 +49,10 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             {
                 // TO DO: error service
                 throw;
+            }
+            finally
+            {
+                _playlistViewModel.IsBusy = false;
             }
         }
     }

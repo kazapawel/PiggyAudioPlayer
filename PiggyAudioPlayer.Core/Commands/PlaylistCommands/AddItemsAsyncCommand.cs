@@ -74,7 +74,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 
         }
 
-        #region FileHelpers
+        #region FileHelpers - maybe put this into service
 
         /// <summary>
         ///     Gets all files paths from parent directory and all subdirectories.

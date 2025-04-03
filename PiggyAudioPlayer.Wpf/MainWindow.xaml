@@ -17,7 +17,7 @@
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="35"/>    <!-- 0. Title Bar-->
+            <RowDefinition Height="auto"/>    <!-- 0. Title Bar-->
             <RowDefinition Height="auto"/>  <!-- 1. AudioPlayer Gui -->
             <RowDefinition Height="*"/>     <!-- 2. Playlist -->
             <RowDefinition Height="auto"/>  <!-- 3. Track and file info -->

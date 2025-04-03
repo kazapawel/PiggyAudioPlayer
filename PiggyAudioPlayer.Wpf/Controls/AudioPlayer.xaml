@@ -76,7 +76,7 @@
                 Grid.Column="5"
                 Width="26"
                 Height="26"
-                Style="{StaticResource LoopCheckbox}"
+                Style="{StaticResource ShuffleCheckbox}"
                 IsChecked="{Binding ShuffleOn, Mode=OneWayToSource}"/>
 
             <!-- VOLUME slider -->
