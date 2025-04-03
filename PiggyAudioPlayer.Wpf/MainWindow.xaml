@@ -10,7 +10,7 @@
         Title="{Binding ElementName=infoDisplay, Path=DataContext.ArtistTitle}"         
         Style="{StaticResource MainWindowStyle}"
         MinWidth="370"
-        MinHeight="203"
+        MinHeight="195"
         Width="320"
         Height="450"
         AllowDrop="True">
