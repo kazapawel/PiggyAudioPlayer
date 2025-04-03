@@ -1,7 +1,5 @@
 ﻿using Microsoft.Win32;
-using PiggyAudioPlayer.Core.Extensions;
 using System.ComponentModel;
-using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -13,11 +11,6 @@ namespace PiggyAudioPlayer.Wpf.Controls
     /// </summary>
     public partial class Playlist : UserControl
     {
-        #region PrivateFields
-
-
-
-        #endregion
         #region Commands
 
         public ICommand UserControlLoadedCommand
@@ -67,23 +60,6 @@ namespace PiggyAudioPlayer.Wpf.Controls
                 typeof(Playlist),
                 new PropertyMetadata(null)
             );
-
-        //public IEnumerable<string> IncomingFiles
-        //{
-        //    get { return (IEnumerable<string>)GetValue(IncomingFilesProperty); }
-        //    set
-        //    {
-        //        SetValue(IncomingFilesProperty, value);
-        //        FilesDropCommand?.Execute(null);
-        //    }
-        //}
-        //public static readonly DependencyProperty IncomingFilesProperty =
-        //    DependencyProperty.Register(
-        //        "IncomingFiles",
-        //        typeof(IEnumerable<string>),
-        //        typeof(Playlist),
-        //        new FrameworkPropertyMetadata(null)
-        //    );
 
         public object MovedItem
         {
@@ -151,9 +127,6 @@ namespace PiggyAudioPlayer.Wpf.Controls
             DoubleClickedItem = item.DataContext;
         }
 
-        #endregion
-        #region AddFilesToPlaylist
-
         /// <summary>
         ///     Opens new file dialog for files selection.
         /// </summary>
@@ -173,28 +146,10 @@ namespace PiggyAudioPlayer.Wpf.Controls
             // if user selects files and presses OK
             if (dialog.ShowDialog() == true)
             {
-                // gets names of all selected files and sends them to property
-                //AddItemsToPlaylist(dialog.FileNames);
+                // invokes command with names of all selected files
+                FilesDropCommand?.Execute(dialog.FileNames);
             }
         }
-
-        /// <summary>
-        ///     Gets all files paths asynchronously. 
-        /// </summary>
-        /// <returns></returns>
-        //private async Task AddItemsToPlaylistAsync(IEnumerable<string> files)
-        //{
-        //    var data = await Task.Run(() => GetFiles(files));
-        //    AddItemsToPlaylist(data);
-        //}
-
-        /// <summary>
-        ///     Sets IncomingFiles property.
-        /// </summary>
-        //private void AddItemsToPlaylist(IEnumerable<string> files)
-        //{
-        //    IncomingFiles = files.Where(x => _extensions.Contains(Path.GetExtension(x)));
-        //}
 
         #endregion
         #region MainWindowEventsHandlers
@@ -208,7 +163,6 @@ namespace PiggyAudioPlayer.Wpf.Controls
                 return;
 
             FilesDropCommand?.Execute(e.Data.GetData(DataFormats.FileDrop));
-            //AddItemsToPlaylistAsync((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)).Await();
         }
 
         /// <summary>
