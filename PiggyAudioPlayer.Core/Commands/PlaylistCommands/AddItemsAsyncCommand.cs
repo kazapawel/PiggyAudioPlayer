@@ -8,6 +8,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IAudioFileMetadataRepository _metadataRepository;
+
         // in the future this will be elsewhere 
         private readonly string[] _extensions =
             [
@@ -31,6 +32,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                 ".3gp2",
                 ".3gpp"
             ];
+
         public AddItemsAsyncCommand(
             PlaylistViewModel playlistViewModel,
             IAudioFileMetadataRepository metadataRepository
@@ -45,13 +47,12 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 
             try
             {
+                _playlistViewModel.IsBusy = true;
+                
                 var data = (IEnumerable<string>)parameter;
-                //await AddItemsToPlaylistAsync(data);
                 var files = await Task.Run(() => GetFiles(data));
                 var incomingFiles = files.Where(x => _extensions.Contains(Path.GetExtension(x)));
                     
-                //_playlistViewModel.IsBusy = true;
-                
                 if (incomingFiles is null || !incomingFiles.Any())
                         return;
 
@@ -63,22 +64,14 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             }
             catch (Exception)
             {
-
+                // TO DO : error service
                 throw;
             }
+            finally
+            {
+                _playlistViewModel.IsBusy = false;
+            }
 
-            
-        }
-
-        private async Task AddItemsToPlaylistAsync(IEnumerable<string> files)
-        {
-            var paths = await Task.Run(() => GetFiles(files));
-            //AddItemsToPlaylist(data);
-        }
-
-        private void AddItemsToPlaylist(IEnumerable<string> files)
-        {
-            //return files.Where(x => _extensions.Contains(Path.GetExtension(x)));
         }
 
         #region FileHelpers
@@ -117,29 +110,5 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         }
 
         #endregion
-
-
-        // old:
-        //try
-        //{
-        //    _playlistViewModel.IsBusy = true;
-
-        //    if (_playlistViewModel.IncomingFilesPaths is null || !_playlistViewModel.IncomingFilesPaths.Any())
-        //        return;
-
-        //    var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(_playlistViewModel.IncomingFilesPaths);
-
-        //    foreach (var item in audioFiles)
-        //        _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
-        //}
-        //catch (Exception)
-        //{
-        //    // TO DO: error service
-        //    throw;
-        //}
-        //finally
-        //{
-        //    _playlistViewModel.IsBusy = false;
-        //}
     }
 }
