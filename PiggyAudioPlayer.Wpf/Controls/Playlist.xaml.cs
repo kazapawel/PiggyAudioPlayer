@@ -15,32 +15,10 @@ namespace PiggyAudioPlayer.Wpf.Controls
     {
         #region PrivateFields
 
-        // in the future this will be elsewhere 
-        private readonly string[] _extensions =
-            [
-                ".mp3",
-                ".wav",
-                ".aiff",
-                ".sami",
-                ".smi",
-                ".m4a",
-                ".m4v",
-                ".mov",
-                ".mp4",
-                ".avi",
-                ".aac",
-                ".adts",
-                ".asf",
-                ".wma",
-                ".wmv",
-                ".3g2",
-                ".3gp",
-                ".3gp2",
-                ".3gpp"
-            ];
+
 
         #endregion
-        #region DependencyProperties
+        #region Commands
 
         public ICommand UserControlLoadedCommand
         {
@@ -66,14 +44,16 @@ namespace PiggyAudioPlayer.Wpf.Controls
         public static readonly DependencyProperty ClearPlaylistCommandProperty =
             DependencyProperty.Register("ClearPlaylistCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
 
-        public ICommand IncomingFilesChangedCommand
+        public ICommand FilesDropCommand
         {
-            get { return (ICommand)GetValue(IncomingFilesChangedCommandProperty); }
-            set { SetValue(IncomingFilesChangedCommandProperty, value); }
+            get { return (ICommand)GetValue(FilesDropCommandProperty); }
+            set { SetValue(FilesDropCommandProperty, value); }
         }
-        public static readonly DependencyProperty IncomingFilesChangedCommandProperty =
-            DependencyProperty.Register("IncomingFilesChangedCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
+        public static readonly DependencyProperty FilesDropCommandProperty =
+            DependencyProperty.Register("FilesDropCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
 
+        #endregion
+        #region DependencyProperties
 
         public object DoubleClickedItem
         {
@@ -88,22 +68,22 @@ namespace PiggyAudioPlayer.Wpf.Controls
                 new PropertyMetadata(null)
             );
 
-        public IEnumerable<string> IncomingFiles
-        {
-            get { return (IEnumerable<string>)GetValue(IncomingFilesProperty); }
-            set
-            {
-                SetValue(IncomingFilesProperty, value);
-                IncomingFilesChangedCommand?.Execute(null);
-            }
-        }
-        public static readonly DependencyProperty IncomingFilesProperty =
-            DependencyProperty.Register(
-                "IncomingFiles",
-                typeof(IEnumerable<string>),
-                typeof(Playlist),
-                new FrameworkPropertyMetadata(null)
-            );
+        //public IEnumerable<string> IncomingFiles
+        //{
+        //    get { return (IEnumerable<string>)GetValue(IncomingFilesProperty); }
+        //    set
+        //    {
+        //        SetValue(IncomingFilesProperty, value);
+        //        FilesDropCommand?.Execute(null);
+        //    }
+        //}
+        //public static readonly DependencyProperty IncomingFilesProperty =
+        //    DependencyProperty.Register(
+        //        "IncomingFiles",
+        //        typeof(IEnumerable<string>),
+        //        typeof(Playlist),
+        //        new FrameworkPropertyMetadata(null)
+        //    );
 
         public object MovedItem
         {
@@ -194,7 +174,7 @@ namespace PiggyAudioPlayer.Wpf.Controls
             if (dialog.ShowDialog() == true)
             {
                 // gets names of all selected files and sends them to property
-                AddItemsToPlaylist(dialog.FileNames);
+                //AddItemsToPlaylist(dialog.FileNames);
             }
         }
 
@@ -202,19 +182,19 @@ namespace PiggyAudioPlayer.Wpf.Controls
         ///     Gets all files paths asynchronously. 
         /// </summary>
         /// <returns></returns>
-        private async Task AddItemsToPlaylistAsync(IEnumerable<string> files)
-        {
-            var data = await Task.Run(() => GetFiles(files));
-            AddItemsToPlaylist(data);
-        }
+        //private async Task AddItemsToPlaylistAsync(IEnumerable<string> files)
+        //{
+        //    var data = await Task.Run(() => GetFiles(files));
+        //    AddItemsToPlaylist(data);
+        //}
 
         /// <summary>
         ///     Sets IncomingFiles property.
         /// </summary>
-        private void AddItemsToPlaylist(IEnumerable<string> files)
-        {
-            IncomingFiles = files.Where(x => _extensions.Contains(Path.GetExtension(x)));
-        }
+        //private void AddItemsToPlaylist(IEnumerable<string> files)
+        //{
+        //    IncomingFiles = files.Where(x => _extensions.Contains(Path.GetExtension(x)));
+        //}
 
         #endregion
         #region MainWindowEventsHandlers
@@ -227,7 +207,8 @@ namespace PiggyAudioPlayer.Wpf.Controls
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
 
-            AddItemsToPlaylistAsync((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)).Await();
+            FilesDropCommand?.Execute(e.Data.GetData(DataFormats.FileDrop));
+            //AddItemsToPlaylistAsync((IEnumerable<string>)e.Data.GetData(DataFormats.FileDrop)).Await();
         }
 
         /// <summary>
@@ -281,42 +262,6 @@ namespace PiggyAudioPlayer.Wpf.Controls
         {
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
                 return;
-        }
-
-        #endregion
-        #region FileHelpers
-
-        /// <summary>
-        ///     Gets all files paths from parent directory and all subdirectories.
-        /// </summary>
-        private List<string> GetFiles(IEnumerable<string> data)
-        {
-            var files = new List<string>();
-
-            // first files from root directory then from subdirectories
-            foreach (var path in data.OrderBy(x => IsDirectory(x)))
-            {
-                if (IsDirectory(path))
-                {
-                    // gets all items from this directory and it's subdirectories
-                    foreach (var file in GetFiles(Directory.GetFileSystemEntries(path)))
-                        files.Add(file);
-                }
-
-                // if no directory just add files
-                else
-                    files.Add(path);
-            }
-
-            return files;
-        }
-
-        /// <summary>
-        ///     Returns true if file in given path is a directory.
-        /// </summary>
-        private bool IsDirectory(string path)
-        {
-            return (File.GetAttributes(path) & FileAttributes.Directory) == FileAttributes.Directory;
         }
 
         #endregion
