@@ -44,7 +44,6 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 
         protected override async Task ExecuteAsync(object parameter)
         {
-
             try
             {
                 _playlistViewModel.IsBusy = true;

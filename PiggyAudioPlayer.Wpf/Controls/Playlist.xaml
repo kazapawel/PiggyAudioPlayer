@@ -153,6 +153,7 @@
                 Grid.Column="2"
                 Style="{StaticResource PlaylistOptionButton}"
                 Tag="pack://application:,,,/Images/Playlist/addfile_modern.png"
+                ToolTip="Add files"
                 Click="OnAddFilesButtonClick"/>
             
             <!-- Remove items button -->
@@ -161,6 +162,7 @@
                 x:Name="removeItemsButton"
                 Style="{StaticResource PlaylistOptionButton}"
                 Tag="pack://application:,,,/Images/Playlist/removefile_modern.png"
+                ToolTip="Remove selected"
                 Command="{Binding RemoveItemsCommand}"
                 CommandParameter="{Binding ElementName=playlistListbox, Path=SelectedItems}"/>
 
@@ -169,6 +171,7 @@
                 Grid.Column="4"
                 Style="{StaticResource PlaylistOptionButton}"
                 Tag="pack://application:,,,/Images/Playlist/clear_modern.png"
+                ToolTip="Clear playlist"
                 Command="{Binding ClearPlaylistCommand}"/>
         </Grid>
     </Grid>

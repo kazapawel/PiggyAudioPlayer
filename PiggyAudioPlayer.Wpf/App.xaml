@@ -34,6 +34,9 @@
 
                 <!-- Scrollbar styles -->
                 <ResourceDictionary Source="Styles/ScrollbarStyles.xaml"/>
+
+                <!-- Tooltip styles -->
+                <ResourceDictionary Source="Styles/TooltipStyles.xaml"/>
                 
             </ResourceDictionary.MergedDictionaries>
 
