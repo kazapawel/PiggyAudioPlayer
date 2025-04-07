@@ -164,7 +164,7 @@ namespace PiggyAudioPlayer.Wpf.Controls
 
             FilesDropCommand?.Execute(e.Data.GetData(DataFormats.FileDrop));
 
-            var index = playlistListbox.SelectedIndex;
+            var index = 0;
             var item = playlistListbox.Items.GetItemAt(index);
             playlistListbox.ScrollIntoView(item);
         }

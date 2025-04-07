@@ -18,6 +18,7 @@
     <None Remove="Images\Playlist\clear_modern.png" />
     <None Remove="Images\Playlist\note_modern.png" />
     <None Remove="Images\Playlist\removefile_modern.png" />
+    <None Remove="Images\Playlist\sync_one.png" />
     <None Remove="Images\System\close_modern.png" />
     <None Remove="Images\System\minimize_modern.png" />
     <None Remove="Images\Transport\nexttrack_modern.png" />
@@ -41,6 +42,7 @@
     <Resource Include="Images\Playlist\clear_modern.png" />
     <Resource Include="Images\Playlist\note_modern.png" />
     <Resource Include="Images\Playlist\removefile_modern.png" />
+    <Resource Include="Images\Playlist\sync_one.png" />
     <Resource Include="Images\System\close_modern.png" />
     <Resource Include="Images\System\minimize_modern.png" />
     <Resource Include="Images\Transport\nexttrack_modern.png" />

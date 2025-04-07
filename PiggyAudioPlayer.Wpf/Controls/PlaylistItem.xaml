@@ -20,6 +20,7 @@
 
         <!-- IMAGE play/pause -->
         <Image Grid.Column="0"
+               x:Name="isPlayingImage"
                Source="pack://application:,,,/Images/Playlist/note_modern.png"
                Style="{StaticResource NoteImageStyle}"
                Width="18"
