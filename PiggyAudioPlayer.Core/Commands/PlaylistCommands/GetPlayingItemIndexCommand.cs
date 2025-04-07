@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
-    public class GetPlayingItemIndexCommand : CommandBase
-    {
-    }
+    //public class GetPlayingItemIndexCommand : CommandBase
+    //{
+    //}
 }
