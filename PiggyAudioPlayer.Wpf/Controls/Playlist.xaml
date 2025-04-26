@@ -175,7 +175,7 @@
                 ToolTip="Clear playlist"
                 Command="{Binding ClearPlaylistCommand}"/>
 
-            <!-- Clear playlist button-->
+            <!-- Sync with playing item button -->
             <Button 
                 Grid.Column="5"
                 Style="{StaticResource PlaylistOptionButton}"

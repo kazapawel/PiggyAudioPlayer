@@ -79,7 +79,8 @@
             FilesDropCommand="{Binding AddItemsAsyncCommand}"
             DoubleClickedItem="{Binding DoubleClickedItem, Mode=OneWayToSource}"
             TargetItem="{Binding TargetItem, Mode=OneWayToSource}"
-            MovedItem="{Binding MovedItem, Mode=OneWayToSource}"/>
+            MovedItem="{Binding MovedItem, Mode=OneWayToSource}"
+            PlayingItemIndex="{Binding PlayingItemIndex}"/>
 
         <!-- 3. -->
         <controls:TrackAndFileInfoDisplay

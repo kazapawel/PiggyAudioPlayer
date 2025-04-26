@@ -87,6 +87,19 @@ namespace PiggyAudioPlayer.Wpf.Controls
                 new PropertyMetadata(null)
             );
 
+        public int PlayingItemIndex
+        {
+            get { return (int)GetValue(PlayingItemIndexProperty); }
+            set 
+            { 
+                SetValue(PlayingItemIndexProperty, value);
+                OnSyncWithPlayingItemButtonClick();
+            }
+        }
+        public static readonly DependencyProperty PlayingItemIndexProperty =
+            DependencyProperty.Register("PlayingItemIndex", typeof(int), typeof(Playlist), new PropertyMetadata(0));
+
+
         #endregion
 
         /// <summary>
@@ -163,10 +176,6 @@ namespace PiggyAudioPlayer.Wpf.Controls
                 return;
 
             FilesDropCommand?.Execute(e.Data.GetData(DataFormats.FileDrop));
-
-            var index = 0;
-            var item = playlistListbox.Items.GetItemAt(index);
-            playlistListbox.ScrollIntoView(item);
         }
 
         /// <summary>
@@ -223,5 +232,11 @@ namespace PiggyAudioPlayer.Wpf.Controls
         }
 
         #endregion
+
+        private void OnSyncWithPlayingItemButtonClick()
+        {
+            var item = playlistListbox.Items.GetItemAt(PlayingItemIndex);
+            playlistListbox.ScrollIntoView(item);
+        }
     }
 }

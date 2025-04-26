@@ -116,7 +116,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             }
         }
 
-        public long PlayingItemIndex => PlaylistItems.IndexOf(_loadedItem);
+        public int PlayingItemIndex => PlaylistItems.IndexOf(_loadedItem);
 
         #endregion
         #region Commands
@@ -126,6 +126,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public ICommand ClearPlaylistCommand { get; set; }
         public ICommand SavePlaylistCommand { get; set; }
         public ICommand AddItemsAsyncCommand { get; set; }
+        public ICommand GetPlayingItemIndexCommand { get; set; }
 
         #endregion
 
@@ -156,6 +157,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _metadataRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
+            GetPlayingItemIndexCommand = new GetPlayingItemIndexCommand(this);
 
             _eventService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _eventService.AudioPlaybackStoppedPreview += OnAudioPlaybackStoppedPreview;
