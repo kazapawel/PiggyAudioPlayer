@@ -116,6 +116,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
             }
         }
 
+        public long PlayingItemIndex => PlaylistItems.IndexOf(_loadedItem);
+
         #endregion
         #region Commands
 
@@ -316,10 +318,13 @@ namespace PiggyAudioPlayer.Core.ViewModels
         }
 
         /// <summary>
-        ///     Moves MovedItem into TargetItem position
+        ///     Moves MovedItem into TargetItem position.
         /// </summary>
         private void OnMovedItemChanged()
         {
+            if (MovedItem == TargetItem)
+                return;
+
             PlaylistItems.Move(PlaylistItems.IndexOf(MovedItem), PlaylistItems.IndexOf(TargetItem));
         }
 
