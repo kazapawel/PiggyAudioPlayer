@@ -13,6 +13,9 @@
             <RowDefinition Height="auto"/>  <!-- 2. Buttons -->
         </Grid.RowDefinitions>
 
+        <TextBlock 
+            Grid.Row="0"
+            Text="{Binding PlayingItemIndex}"/>
         <!-- Playlist listbox -->
         <ListBox 
             Grid.Row="0"
@@ -106,7 +109,6 @@
         </ListBox>
 
         <!-- OPTIONS BUTTONS / MESSAGES -->
-        
         <!-- Messages -->
         <TextBlock 
             Grid.Row="1"
@@ -182,7 +184,7 @@
                 Tag="pack://application:,,,/Images/Playlist/sync_one.png"
                 ToolTip="Focus on playing"
                 Margin="0,0,4,0"
-                Command="{Binding GetPlayingItemIndexCommand}"/>
+                Click="Button_Click"/>
         </Grid>
     </Grid>
 </UserControl>

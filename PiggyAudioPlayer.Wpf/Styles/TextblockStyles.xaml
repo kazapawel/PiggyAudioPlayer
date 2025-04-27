@@ -42,7 +42,7 @@
     <!-- HEADER textblock style -->
     <Style TargetType="{x:Type TextBlock}" x:Key="HeaderTextblock" BasedOn="{StaticResource WhiteTextblock}">
         <Setter Property="Margin" Value="5"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontSize" Value="11"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Opacity" Value="0.7"/>
     </Style>

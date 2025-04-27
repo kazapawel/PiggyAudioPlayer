@@ -157,7 +157,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _metadataRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
-            GetPlayingItemIndexCommand = new GetPlayingItemIndexCommand(this);
+            //GetPlayingItemIndexCommand = new GetPlayingItemIndexCommand(this);
 
             _eventService.AudioPlaybackStartedPreview += OnAudioPlaybackStartedPreview;
             _eventService.AudioPlaybackStoppedPreview += OnAudioPlaybackStoppedPreview;
