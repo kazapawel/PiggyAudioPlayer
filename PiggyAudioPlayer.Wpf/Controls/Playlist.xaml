@@ -13,9 +13,6 @@
             <RowDefinition Height="auto"/>  <!-- 2. Buttons -->
         </Grid.RowDefinitions>
 
-        <TextBlock 
-            Grid.Row="0"
-            Text="{Binding PlayingItemIndex}"/>
         <!-- Playlist listbox -->
         <ListBox 
             Grid.Row="0"

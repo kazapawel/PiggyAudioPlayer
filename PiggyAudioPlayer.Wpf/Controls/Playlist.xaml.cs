@@ -1,6 +1,4 @@
 ﻿using Microsoft.Win32;
-using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
-using PiggyAudioPlayer.Core.ViewModels;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -47,6 +45,14 @@ namespace PiggyAudioPlayer.Wpf.Controls
         public static readonly DependencyProperty FilesDropCommandProperty =
             DependencyProperty.Register("FilesDropCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
 
+        public ICommand GetPlayingItemIndexCommand
+        {
+            get { return (ICommand)GetValue(GetPlayingItemIndexCommandProperty); }
+            set { SetValue(GetPlayingItemIndexCommandProperty, value); }
+        }
+        public static readonly DependencyProperty GetPlayingItemIndexCommandProperty =
+            DependencyProperty.Register("GetPlayingItemIndexCommand", typeof(ICommand), typeof(Playlist), new PropertyMetadata(null));
+
         #endregion
         #region DependencyProperties
 
@@ -89,19 +95,18 @@ namespace PiggyAudioPlayer.Wpf.Controls
                 new PropertyMetadata(null)
             );
 
-
-
-
-        //public int PlayingItemIndex
-        //{
-        //    get { return (int)GetValue(PlayingItemIndexProperty); }
-        //    set { SetValue(PlayingItemIndexProperty, value); }
-        //}
-
-        //public static readonly DependencyProperty PlayingItemIndexProperty =
-        //    DependencyProperty.Register("PlayingItemIndex", typeof(int), typeof(Playlist),
-        //        new PropertyMetadata(0));
-
+        public int PlayingItemIndex
+        {
+            get { return (int)GetValue(PlayingItemIndexProperty); }
+            set { SetValue(PlayingItemIndexProperty, value); }
+        }
+        public static readonly DependencyProperty PlayingItemIndexProperty =
+            DependencyProperty.Register(
+                "PlayingItemIndex", 
+                typeof(int),
+                typeof(Playlist),
+                new PropertyMetadata(0)
+            );
 
         #endregion
 
@@ -236,17 +241,16 @@ namespace PiggyAudioPlayer.Wpf.Controls
 
         #endregion
 
-        private static void OnSyncWithPlayingItemButtonClick(DependencyObject sender, DependencyPropertyChangedEventArgs e)
-        {
-            //var item = this.playlistListbox.Items.GetItemAt(PlayingItemIndex);
-           // playlistListbox.ScrollIntoView(item);
-        }
-
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            var data = this.DataContext as PlaylistViewModel;
-            var item = this.playlistListbox.Items.GetItemAt(data.PlayingItemIndex);
+            GetPlayingItemIndexCommand?.Execute(null); // refresh index
+            var item = this.playlistListbox.Items.GetItemAt(PlayingItemIndex);
             playlistListbox.ScrollIntoView(item);
+
+            // with viewmodel coupling:
+            //var data = this.DataContext as PlaylistViewModel;
+            //var item = this.playlistListbox.Items.GetItemAt(data.PlayingItemIndex);
+            //playlistListbox.ScrollIntoView(item);
         }
     }
 }
