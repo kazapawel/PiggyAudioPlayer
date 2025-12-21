@@ -108,14 +108,14 @@ namespace PiggyAudioPlayer.Infrastructure
 
             _isLoading = true;
 
-            await Task.Run(() => _outputDevice.Init(_audioFileReader)); 
+            await Task.Run(() => _outputDevice.Init(_audioFileReader)).ConfigureAwait(false); 
 
             _isLoading = false;
 
             if (CancelInit)
             {
                 CancelInit = false;
-                await Task.Run(DisposeDevices);
+                await Task.Run(DisposeDevices).ConfigureAwait(false);
             }
         }
 

@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiggyAudioPlayer.Core", "Pi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiggyAudioPlayer.Infrastructure", "PiggyAudioPlayer.Infrastructure\PiggyAudioPlayer.Infrastructure.csproj", "{B46561C7-ADA7-4CAA-9EC1-AA8AAE642E23}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PiggyAudioPlayer.UnitTests", "PiggyAudioPlayer.UnitTests\PiggyAudioPlayer.UnitTests.csproj", "{C6E2DDC2-E97A-4D8D-9A22-38C0C0F47334}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{B46561C7-ADA7-4CAA-9EC1-AA8AAE642E23}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B46561C7-ADA7-4CAA-9EC1-AA8AAE642E23}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B46561C7-ADA7-4CAA-9EC1-AA8AAE642E23}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C6E2DDC2-E97A-4D8D-9A22-38C0C0F47334}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6E2DDC2-E97A-4D8D-9A22-38C0C0F47334}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6E2DDC2-E97A-4D8D-9A22-38C0C0F47334}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C6E2DDC2-E97A-4D8D-9A22-38C0C0F47334}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
