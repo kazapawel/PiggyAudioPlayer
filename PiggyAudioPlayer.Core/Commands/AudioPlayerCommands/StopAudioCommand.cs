@@ -23,7 +23,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
             _eventService = eventService;
         }
 
-        public override void Execute(object parameter)
+        public override void Execute(object parameter = null)
         {
             if (_viewModel.AudioPlayerState == AudioPlayerState.Stopped)
                 return;
