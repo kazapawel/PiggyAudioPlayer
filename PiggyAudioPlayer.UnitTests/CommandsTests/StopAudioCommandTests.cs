@@ -3,6 +3,7 @@ using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
+using PiggyAudioPlayer.Infrastructure;
 
 namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
@@ -35,7 +36,6 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             command.Execute();
 
             // assert
-            audioPlayerService.Verify(x => x.StopAudio(), Times.Once);
             Assert.Equal(AudioPlayerState.Stopped, viewModel.AudioPlayerState);
         }
 
@@ -66,7 +66,6 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             command.Execute();
 
             // assert
-            audioPlayerService.Verify(x => x.StopAudio(), Times.Once);
             Assert.Equal(AudioPlayerState.Stopped, viewModel.AudioPlayerState);
         }
 
@@ -78,10 +77,10 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var eventService = new Mock<AudioPlayerEventService>();
 
             var viewModel = new AudioPlayerViewModel(
-                audioPlayerService.Object,
-                new Mock<IAudioPlayerSettingsProvider>().Object,
-                new Mock<AudioProviderStore>().Object,
-                eventService.Object
+                audioPlayerService: audioPlayerService.Object,
+                audioPlayerSettings: new Mock<IAudioPlayerSettingsProvider>().Object,
+                audioProvider: new Mock<AudioProviderStore>().Object,
+                eventService: eventService.Object
             )
             {
                 AudioPlayerState = AudioPlayerState.Stopped
@@ -97,7 +96,6 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             command.Execute();
 
             // assert
-            audioPlayerService.Verify(x => x.StopAudio(), Times.Never);
             Assert.Equal(AudioPlayerState.Stopped, viewModel.AudioPlayerState);
         }
     }

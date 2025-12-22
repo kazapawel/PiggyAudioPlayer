@@ -12,22 +12,17 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
     public class PlayPauseAudioCommandAsyncTests
     {
-        public void ExecuteAsync_StateChange()
+        public void ExecuteAsync_WhenAudioIsPlaying_ShouldChangeStateToPause()
         {
-            var audioPlayerViewModel = new Mock<AudioPlayerViewModel>();
-            var audioPlayerService = new Mock<IAudioPlayerService>();
+            //    var audioPlayerViewModel = new AudioPlayerViewModel(
+
+            //        )
+
+            //    var command = new PlayPauseAudioCommandAsync(
 
 
-            //audioPlayerViewModel.AudioPlayerState = 
-            //var command = new Mock<PlayPauseAudioCommandAsync>(
-            //    audioPlayerViewModel, audioPlayerService
-            //);
-
-
-
-            //var command = new PlayPauseAudioCommandAsync(
-
-            //    );
+            //        )
+            //}
         }
     }
 }
