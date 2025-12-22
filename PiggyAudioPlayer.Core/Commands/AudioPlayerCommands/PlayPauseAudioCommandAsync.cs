@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
+using PiggyAudioPlayer.Core.Commands.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
@@ -7,19 +8,19 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 {
     public class PlayPauseAudioCommandAsync : CommandBaseAsync
     {
-        private readonly AudioPlayerViewModel _audioPlayerViewModel;
+        private readonly IAudioPlaybackState _audioPlaybackState;
         private readonly IAudioPlayerService _audioPlayerService;
         private readonly AudioProviderStore _audioProvider;
         private readonly AudioPlayerEventService _eventService;
 
         public PlayPauseAudioCommandAsync(
-            AudioPlayerViewModel audioPlayerViewModel,
+            IAudioPlaybackState audioPlaybackState,
             IAudioPlayerService audioPlayerService,
             AudioProviderStore audioProvider,
             AudioPlayerEventService eventService
         )
         {
-            _audioPlayerViewModel = audioPlayerViewModel;
+            _audioPlaybackState = audioPlaybackState;
             _audioPlayerService = audioPlayerService;
             _audioProvider = audioProvider;
             _eventService = eventService;
@@ -35,7 +36,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
             try
             {
-                switch (_audioPlayerViewModel.AudioPlayerState)
+                switch (_audioPlaybackState.AudioPlayerState)
                 {
                     case AudioPlayerState.Stopped:
                         await PlayAudioAsync();
@@ -59,7 +60,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
         {
             _eventService.PublishAudioPlaybackStartedPreview();
 
-            _audioPlayerViewModel.AudioPlayerState = AudioPlayerState.Playing;
+            _audioPlaybackState.AudioPlayerState = AudioPlayerState.Playing;
 
             await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);
             _audioPlayerService.PlayAudio();
@@ -69,7 +70,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         private void PauseAudio()
         {
-            _audioPlayerViewModel.AudioPlayerState = AudioPlayerState.Paused;
+            _audioPlaybackState.AudioPlayerState = AudioPlayerState.Paused;
             _audioPlayerService.PauseAudio();
 
             _eventService.PublishAudioPlaybackPaused();
@@ -77,7 +78,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         private void ResumeAudio()
         {
-            _audioPlayerViewModel.AudioPlayerState = AudioPlayerState.Playing;
+            _audioPlaybackState.AudioPlayerState = AudioPlayerState.Playing;
             _audioPlayerService.ResumeAudio();
 
             _eventService.PublishAudioPlaybackStarted();
