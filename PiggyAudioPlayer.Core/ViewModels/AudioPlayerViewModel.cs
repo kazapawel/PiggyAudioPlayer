@@ -1,4 +1,5 @@
 ﻿using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
+using PiggyAudioPlayer.Core.Commands.Interfaces;
 using PiggyAudioPlayer.Core.Extensions;
 using PiggyAudioPlayer.Core.ViewModels.Base;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
@@ -19,7 +20,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         Paused = 2,
     }
 
-    public class AudioPlayerViewModel : ViewModelBase
+    public class AudioPlayerViewModel : ViewModelBase, IAudioPlaybackState
     {
         #region PrivateFields
 

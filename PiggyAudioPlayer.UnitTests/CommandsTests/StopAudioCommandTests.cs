@@ -1,9 +1,9 @@
 ﻿using Moq;
 using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
+using PiggyAudioPlayer.Core.Commands.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
-using PiggyAudioPlayer.Infrastructure;
 
 namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
@@ -15,28 +15,20 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
-
-            var viewModel = new AudioPlayerViewModel(
-                audioPlayerService.Object,
-                new Mock<IAudioPlayerSettingsProvider>().Object,
-                new Mock<AudioProviderStore>().Object,
-                eventService.Object
-            )
-            {
-                AudioPlayerState = AudioPlayerState.Playing
-            };
+            var audioPlaybackState = new Mock<IAudioPlaybackState>();
+            audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Playing);
 
             var command = new StopAudioCommand(
-                viewModel,
-                audioPlayerService.Object,
-                eventService.Object
+                audioPlaybackState: audioPlaybackState.Object,
+                audioPlayerService: audioPlayerService.Object,
+                eventService: eventService.Object
             );
 
             // act
             command.Execute();
 
             // assert
-            Assert.Equal(AudioPlayerState.Stopped, viewModel.AudioPlayerState);
+            Assert.Equal(AudioPlayerState.Stopped, audioPlaybackState.Object.AudioPlayerState);
         }
 
         [Fact]
@@ -45,28 +37,20 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
-
-            var viewModel = new AudioPlayerViewModel(
-                audioPlayerService.Object,
-                new Mock<IAudioPlayerSettingsProvider>().Object,
-                new Mock<AudioProviderStore>().Object,
-                eventService.Object
-            )
-            {
-                AudioPlayerState = AudioPlayerState.Paused
-            };
+            var audioPlaybackState = new Mock<IAudioPlaybackState>();
+            audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Paused);
 
             var command = new StopAudioCommand(
-                viewModel,
-                audioPlayerService.Object,
-                eventService.Object
+                audioPlaybackState: audioPlaybackState.Object,
+                audioPlayerService: audioPlayerService.Object,
+                eventService: eventService.Object
             );
 
             // act
             command.Execute();
 
             // assert
-            Assert.Equal(AudioPlayerState.Stopped, viewModel.AudioPlayerState);
+            Assert.Equal(AudioPlayerState.Stopped, audioPlaybackState.Object.AudioPlayerState);
         }
 
         [Fact]
@@ -75,28 +59,20 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
-
-            var viewModel = new AudioPlayerViewModel(
-                audioPlayerService: audioPlayerService.Object,
-                audioPlayerSettingsProvider: new Mock<IAudioPlayerSettingsProvider>().Object,
-                audioProvider: new Mock<AudioProviderStore>().Object,
-                eventService: eventService.Object
-            )
-            {
-                AudioPlayerState = AudioPlayerState.Stopped
-            };
+            var audioPlaybackState = new Mock<IAudioPlaybackState>();
+            audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Stopped);
 
             var command = new StopAudioCommand(
-                viewModel,
-                audioPlayerService.Object,
-                eventService.Object
+                audioPlaybackState: audioPlaybackState.Object,
+                audioPlayerService: audioPlayerService.Object,
+                eventService: eventService.Object
             );
 
             // act
             command.Execute();
 
             // assert
-            Assert.Equal(AudioPlayerState.Stopped, viewModel.AudioPlayerState);
+            Assert.Equal(AudioPlayerState.Stopped, audioPlaybackState.Object.AudioPlayerState);
         }
     }
 }
