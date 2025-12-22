@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PiggyAudioPlayer.UnitTests
+namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
     public class PlayPauseAudioCommandAsyncTests
     {
@@ -16,17 +16,17 @@ namespace PiggyAudioPlayer.UnitTests
         {
             var audioPlayerViewModel = new Mock<AudioPlayerViewModel>();
             var audioPlayerService = new Mock<IAudioPlayerService>();
-            
+
 
             //audioPlayerViewModel.AudioPlayerState = 
             //var command = new Mock<PlayPauseAudioCommandAsync>(
             //    audioPlayerViewModel, audioPlayerService
             //);
-            
+
 
 
             //var command = new PlayPauseAudioCommandAsync(
-                
+
             //    );
         }
     }

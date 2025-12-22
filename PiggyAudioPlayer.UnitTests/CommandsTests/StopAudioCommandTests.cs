@@ -4,7 +4,7 @@ using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
-namespace PiggyAudioPlayer.UnitTests
+namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
     public class StopAudioCommandTests
     {
@@ -20,12 +20,13 @@ namespace PiggyAudioPlayer.UnitTests
                 new Mock<IAudioPlayerSettingsProvider>().Object,
                 new Mock<AudioProviderStore>().Object,
                 eventService.Object
-            );
-
-            viewModel.AudioPlayerState = AudioPlayerState.Playing;
+            )
+            {
+                AudioPlayerState = AudioPlayerState.Playing
+            };
 
             var command = new StopAudioCommand(
-                viewModel, 
+                viewModel,
                 audioPlayerService.Object,
                 eventService.Object
             );
@@ -50,9 +51,10 @@ namespace PiggyAudioPlayer.UnitTests
                 new Mock<IAudioPlayerSettingsProvider>().Object,
                 new Mock<AudioProviderStore>().Object,
                 eventService.Object
-            );
-
-            viewModel.AudioPlayerState = AudioPlayerState.Paused;
+            )
+            {
+                AudioPlayerState = AudioPlayerState.Paused
+            };
 
             var command = new StopAudioCommand(
                 viewModel,
@@ -80,9 +82,10 @@ namespace PiggyAudioPlayer.UnitTests
                 new Mock<IAudioPlayerSettingsProvider>().Object,
                 new Mock<AudioProviderStore>().Object,
                 eventService.Object
-            );
-
-            viewModel.AudioPlayerState = AudioPlayerState.Stopped;
+            )
+            {
+                AudioPlayerState = AudioPlayerState.Stopped
+            };
 
             var command = new StopAudioCommand(
                 viewModel,
