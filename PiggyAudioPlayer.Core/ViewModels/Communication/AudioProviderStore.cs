@@ -1,4 +1,4 @@
-﻿using PiggyAudioPlayer.Core.Interfaces;
+﻿using PiggyAudioPlayer.Core.Abstractions;
 
 namespace PiggyAudioPlayer.Core.ViewModels.Communication
 {

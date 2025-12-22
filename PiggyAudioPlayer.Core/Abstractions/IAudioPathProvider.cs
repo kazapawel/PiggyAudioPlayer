@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Core.Interfaces
+﻿namespace PiggyAudioPlayer.Core.Abstractions
 {
     public interface IAudioPathProvider
     {
