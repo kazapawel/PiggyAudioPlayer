@@ -78,7 +78,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
 
             var viewModel = new AudioPlayerViewModel(
                 audioPlayerService: audioPlayerService.Object,
-                audioPlayerSettings: new Mock<IAudioPlayerSettingsProvider>().Object,
+                audioPlayerSettingsProvider: new Mock<IAudioPlayerSettingsProvider>().Object,
                 audioProvider: new Mock<AudioProviderStore>().Object,
                 eventService: eventService.Object
             )

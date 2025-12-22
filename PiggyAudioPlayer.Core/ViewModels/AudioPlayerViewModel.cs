@@ -24,7 +24,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         #region PrivateFields
 
         private readonly IAudioPlayerService _audioPlayerService;
-        private readonly IAudioPlayerSettingsProvider _audioPlayerSettings;
+        private readonly IAudioPlayerSettingsProvider _audioPlayerSettingsProvider;
 
         private readonly AudioProviderStore _audioProvider;
         private readonly AudioPlayerEventService _eventService;
@@ -121,13 +121,13 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public AudioPlayerViewModel(
             IAudioPlayerService audioPlayerService,
-            IAudioPlayerSettingsProvider audioPlayerSettings,
+            IAudioPlayerSettingsProvider audioPlayerSettingsProvider,
             AudioProviderStore audioProvider,
             AudioPlayerEventService eventService
         )
         {
             _audioPlayerService = audioPlayerService;
-            _audioPlayerSettings = audioPlayerSettings;
+            _audioPlayerSettingsProvider = audioPlayerSettingsProvider;
             _audioProvider = audioProvider;
             _eventService = eventService;
             _timerService = new AudioPlayerUpdateService(this);
@@ -136,8 +136,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
             StopAudioCommand = new StopAudioCommand(this, _audioPlayerService, _eventService);
             GoNextCommad = new GoNextCommand(this, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _eventService);
-            LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _audioPlayerSettings);
-            SaveUserSettingsCommand = new SaveUserSettingsCommand(this, _audioPlayerSettings);
+            LoadUserSettingsCommand = new LoadUserSettingsCommand(this, _audioPlayerSettingsProvider);
+            SaveUserSettingsCommand = new SaveUserSettingsCommand(this, _audioPlayerSettingsProvider);
 
             _eventService.AudioPlaybackStarted += OnAudioPlaybackStarted;
             _eventService.AudioPlaybackPaused += OnAudioPlaybackPaused;
