@@ -1,5 +1,5 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
-using PiggyAudioPlayer.Core.Commands.Interfaces;
+using PiggyAudioPlayer.Core.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
@@ -10,13 +10,13 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
     {
         private readonly IAudioPlaybackState _audioPlaybackState;
         private readonly IAudioPlayerService _audioPlayerService;
-        private readonly AudioProviderStore _audioProvider;
+        private readonly IAudioPathProvider _audioProvider;
         private readonly AudioPlayerEventService _eventService;
 
         public PlayPauseAudioCommandAsync(
             IAudioPlaybackState audioPlaybackState,
             IAudioPlayerService audioPlayerService,
-            AudioProviderStore audioProvider,
+            IAudioPathProvider audioProvider,
             AudioPlayerEventService eventService
         )
         {

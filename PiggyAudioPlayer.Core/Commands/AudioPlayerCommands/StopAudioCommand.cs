@@ -1,5 +1,5 @@
 ﻿using PiggyAudioPlayer.Core.Commands.Base;
-using PiggyAudioPlayer.Core.Commands.Interfaces;
+using PiggyAudioPlayer.Core.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;

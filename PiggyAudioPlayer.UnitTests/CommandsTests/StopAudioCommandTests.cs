@@ -1,6 +1,6 @@
 ﻿using Moq;
 using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
-using PiggyAudioPlayer.Core.Commands.Interfaces;
+using PiggyAudioPlayer.Core.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;

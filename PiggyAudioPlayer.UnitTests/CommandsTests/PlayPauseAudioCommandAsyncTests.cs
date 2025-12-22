@@ -1,6 +1,6 @@
 ﻿using Moq;
 using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
-using PiggyAudioPlayer.Core.Commands.Interfaces;
+using PiggyAudioPlayer.Core.Interfaces;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
@@ -14,8 +14,10 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         {
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
-            var audioProviderStore = new AudioProviderStore { LoadedAudioPath = "default" };
             var eventService = new Mock<AudioPlayerEventService>();
+            
+            var audioPathProvider = new Mock<IAudioPathProvider>();
+            audioPathProvider.SetupProperty(x => x.LoadedAudioPath, "default_path");
 
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Playing);
@@ -23,7 +25,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var command = new PlayPauseAudioCommandAsync(
                 audioPlaybackState: audioPlaybackState.Object,
                 audioPlayerService: audioPlayerService.Object,
-                audioProvider: audioProviderStore,
+                audioProvider: audioPathProvider.Object,
                 eventService: eventService.Object
             );
 
@@ -39,15 +41,18 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         {
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
-            var audioProviderStore = new AudioProviderStore { LoadedAudioPath = "default" };
             var eventService = new Mock<AudioPlayerEventService>();
+            
+            var audioPathProvider = new Mock<IAudioPathProvider>();
+            audioPathProvider.SetupProperty(x => x.LoadedAudioPath, "default_path");
+
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Paused);
 
             var command = new PlayPauseAudioCommandAsync(
                 audioPlaybackState: audioPlaybackState.Object,
                 audioPlayerService: audioPlayerService.Object,
-                audioProvider: audioProviderStore,
+                audioProvider: audioPathProvider.Object,
                 eventService: eventService.Object
             );
 
@@ -63,15 +68,18 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         {
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
-            var audioProviderStore = new AudioProviderStore { LoadedAudioPath = "default" };
             var eventService = new Mock<AudioPlayerEventService>();
+
+            var audioPathProvider = new Mock<IAudioPathProvider>();
+            audioPathProvider.SetupProperty(x => x.LoadedAudioPath, "default_path");
+            
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Stopped);
 
             var command = new PlayPauseAudioCommandAsync(
                 audioPlaybackState: audioPlaybackState.Object,
                 audioPlayerService: audioPlayerService.Object,
-                audioProvider: audioProviderStore,
+                audioProvider: audioPathProvider.Object,
                 eventService: eventService.Object
             );
 

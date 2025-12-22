@@ -1,6 +1,8 @@
-﻿namespace PiggyAudioPlayer.Core.ViewModels.Communication
+﻿using PiggyAudioPlayer.Core.Interfaces;
+
+namespace PiggyAudioPlayer.Core.ViewModels.Communication
 {
-    public class AudioProviderStore
+    public class AudioProviderStore : IAudioPathProvider
     {
         private string _path;
 
