@@ -3,12 +3,6 @@ using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
@@ -20,18 +14,13 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var audioPlayerSettingsProvider = new Mock<IAudioPlayerSettingsProvider>();
-            var audioProviderStore = new Mock<AudioProviderStore>();
+            var audioProviderStore = new AudioProviderStore { LoadedAudioPath = "default"};
             var eventService = new Mock<AudioPlayerEventService>();
-
-            //audioProviderStore.SetupAllProperties();
-            //audioProviderStore.SetupSet(x => x.LoadedAudioPath = "default");
-            //audioProviderStore.Setup(x => x.LoadedAudioPath).Returns("not empty");
-            audioProviderStore.SetupProperty(x => x.LoadedAudioPath, "default");
 
             var audioPlayerViewModel = new AudioPlayerViewModel(
                 audioPlayerService: audioPlayerService.Object,
                 audioPlayerSettingsProvider: audioPlayerSettingsProvider.Object,
-                audioProvider: audioProviderStore.Object,
+                audioProvider: audioProviderStore,
                 eventService: eventService.Object
             )
             {
@@ -42,7 +31,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var command = new PlayPauseAudioCommandAsync(
                 audioPlayerViewModel: audioPlayerViewModel,
                 audioPlayerService: audioPlayerService.Object,
-                audioProvider: audioProviderStore.Object,
+                audioProvider: audioProviderStore,
                 eventService: eventService.Object
             );
 
@@ -53,5 +42,71 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             Assert.Equal(AudioPlayerState.Paused, audioPlayerViewModel.AudioPlayerState);
 
             }
+
+        [Fact]
+        public void ExecuteAsync_WhenAudioIsPaused_ShouldChangeStateToPlaying()
+        {
+            // arrange
+            var audioPlayerService = new Mock<IAudioPlayerService>();
+            var audioPlayerSettingsProvider = new Mock<IAudioPlayerSettingsProvider>();
+            var audioProviderStore = new AudioProviderStore { LoadedAudioPath = "default" };
+            var eventService = new Mock<AudioPlayerEventService>();
+
+            var audioPlayerViewModel = new AudioPlayerViewModel(
+                audioPlayerService: audioPlayerService.Object,
+                audioPlayerSettingsProvider: audioPlayerSettingsProvider.Object,
+                audioProvider: audioProviderStore,
+                eventService: eventService.Object
+            )
+            {
+                AudioPlayerState = AudioPlayerState.Paused
+            };
+
+            var command = new PlayPauseAudioCommandAsync(
+                audioPlayerViewModel: audioPlayerViewModel,
+                audioPlayerService: audioPlayerService.Object,
+                audioProvider: audioProviderStore,
+                eventService: eventService.Object
+            );
+
+            // act
+            command.Execute(null);
+
+            // assert
+            Assert.Equal(AudioPlayerState.Playing, audioPlayerViewModel.AudioPlayerState);
+        }
+
+        [Fact]
+        public void ExecuteAsync_WhenAudioIsStopped_ShouldChangeStateToPlaying()
+        {
+            // arrange
+            var audioPlayerService = new Mock<IAudioPlayerService>();
+            var audioPlayerSettingsProvider = new Mock<IAudioPlayerSettingsProvider>();
+            var audioProviderStore = new AudioProviderStore { LoadedAudioPath = "default" };
+            var eventService = new Mock<AudioPlayerEventService>();
+
+            var audioPlayerViewModel = new AudioPlayerViewModel(
+                audioPlayerService: audioPlayerService.Object,
+                audioPlayerSettingsProvider: audioPlayerSettingsProvider.Object,
+                audioProvider: audioProviderStore,
+                eventService: eventService.Object
+            )
+            {
+                AudioPlayerState = AudioPlayerState.Stopped
+            };
+
+            var command = new PlayPauseAudioCommandAsync(
+                audioPlayerViewModel: audioPlayerViewModel,
+                audioPlayerService: audioPlayerService.Object,
+                audioProvider: audioProviderStore,
+                eventService: eventService.Object
+            );
+
+            // act
+            command.Execute(null);
+
+            // assert
+            Assert.Equal(AudioPlayerState.Playing, audioPlayerViewModel.AudioPlayerState);
+        }
     }
 }
