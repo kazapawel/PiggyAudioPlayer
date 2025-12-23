@@ -1,4 +1,5 @@
-﻿using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
+﻿using PiggyAudioPlayer.Core.Abstractions;
+using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.Models.Playlist;
 using PiggyAudioPlayer.Core.ViewModels.Base;
@@ -12,7 +13,7 @@ using Timer = System.Timers.Timer;
 
 namespace PiggyAudioPlayer.Core.ViewModels
 {
-    public class PlaylistViewModel : ViewModelBase
+    public class PlaylistViewModel : ViewModelBase, IPlaylistItems<PlaylistItemViewModel>
     {
         #region PrivateFields
 
