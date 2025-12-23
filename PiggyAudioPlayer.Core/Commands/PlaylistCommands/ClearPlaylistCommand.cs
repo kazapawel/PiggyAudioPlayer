@@ -1,20 +1,21 @@
-﻿using PiggyAudioPlayer.Core.Commands.Base;
+﻿using PiggyAudioPlayer.Core.Abstractions;
+using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.ViewModels;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
     public class ClearPlaylistCommand : CommandBase
     {
-        private readonly PlaylistViewModel _viewModel;
+        private readonly IPlaylistItems<PlaylistItemViewModel> _playlist;
 
-        public ClearPlaylistCommand(PlaylistViewModel playlistViewModel)
+        public ClearPlaylistCommand(IPlaylistItems<PlaylistItemViewModel> playlist)
         {
-            _viewModel = playlistViewModel;
+            _playlist = playlist;
         }
 
         public override void Execute(object parameter)
         {
-            _viewModel.PlaylistItems.Clear();
+            _playlist.PlaylistItems.Clear();
         }
     }
 }
