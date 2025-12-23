@@ -7,11 +7,11 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
     public class RemoveItemsCommand : CommandBase
     {
-        private readonly IPlaylistItems<PlaylistItemViewModel> _viewModel;
+        private readonly IPlaylistItems<PlaylistItemViewModel> _playlist;
 
         public RemoveItemsCommand(IPlaylistItems<PlaylistItemViewModel> playlistViewModel)
         {
-            _viewModel = playlistViewModel;
+            _playlist = playlistViewModel;
         }
 
         public override void Execute(object parameter)
@@ -24,7 +24,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                 .ToList();
 
             foreach (var item in itemsToRemove)
-                _viewModel.PlaylistItems.Remove(item);
+                _playlist.PlaylistItems.Remove(item);
         }
     }
 }

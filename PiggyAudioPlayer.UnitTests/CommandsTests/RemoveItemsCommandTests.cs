@@ -16,7 +16,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
     public class RemoveItemsCommandTests
     {
         [Fact]
-        public void Execute_NotIList_ShouldNotRemoveItems()
+        public void Execute_WhenParameterIsNotIList_DoesNothing()
         {
             // arrange
             var item1 = new PlaylistItemViewModel(new AudioFileMetadata("path1", "file1"));
@@ -46,9 +46,8 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             Assert.Contains(item3, viewModel.Object.PlaylistItems);
         }
         
-
         [Fact]
-        public void Execute_RemoveAll_ShouldBeEmptyCollection()
+        public void Execute_WhenSelectedItemsExists_RemovesThemFromPlaylist()
         {
             // arrange
             var item1 = new PlaylistItemViewModel(new AudioFileMetadata("path1", "file1"));
@@ -62,15 +61,43 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
 
             var command = new RemoveItemsCommand(viewModel.Object);
 
-            var itemsToRemove = new ObservableCollection<PlaylistItemViewModel> { item1, item2, item3 };
+            var itemsToRemove = new ObservableCollection<PlaylistItemViewModel> { item1, item2 };
 
             // act
             command.Execute(itemsToRemove);
 
             // assert
-            Assert.Empty(viewModel.Object.PlaylistItems);
+            Assert.DoesNotContain(item1, viewModel.Object.PlaylistItems);
+            Assert.DoesNotContain(item2, viewModel.Object.PlaylistItems);
+            Assert.Contains(item3, viewModel.Object.PlaylistItems);
         }
 
-        
+        [Fact]
+        public void Execute_WhenSelectedItemIsNotInPlaylist_DoesNothing()
+        {
+            // arrange
+            var item1 = new PlaylistItemViewModel(new AudioFileMetadata("path1", "file1"));
+            var item2 = new PlaylistItemViewModel(new AudioFileMetadata("path2", "file2"));
+            var item3 = new PlaylistItemViewModel(new AudioFileMetadata("path3", "file3"));
+            var item4 = new PlaylistItemViewModel(new AudioFileMetadata("path4", "file4"));
+
+            var playlistItems = new ObservableCollection<PlaylistItemViewModel> { item1, item2, item3 };
+
+            var viewModel = new Mock<IPlaylistItems<PlaylistItemViewModel>>();
+            viewModel.SetupProperty(x => x.PlaylistItems, playlistItems);
+
+            var command = new RemoveItemsCommand(viewModel.Object);
+
+            var itemsToRemove = new ObservableCollection<PlaylistItemViewModel> { item4 };
+
+            // act
+            command.Execute(itemsToRemove);
+
+            // assert
+            Assert.DoesNotContain(item4, viewModel.Object.PlaylistItems);
+            Assert.Contains(item1, viewModel.Object.PlaylistItems);
+            Assert.Contains(item2, viewModel.Object.PlaylistItems);
+            Assert.Contains(item3, viewModel.Object.PlaylistItems);
+        }
     }
 }
