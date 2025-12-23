@@ -6,9 +6,9 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
     public class ClearPlaylistCommand : CommandBase
     {
-        private readonly IPlaylistItems<PlaylistItemViewModel> _playlist;
+        private readonly IPlaylist<PlaylistItemViewModel> _playlist;
 
-        public ClearPlaylistCommand(IPlaylistItems<PlaylistItemViewModel> playlist)
+        public ClearPlaylistCommand(IPlaylist<PlaylistItemViewModel> playlist)
         {
             _playlist = playlist;
         }

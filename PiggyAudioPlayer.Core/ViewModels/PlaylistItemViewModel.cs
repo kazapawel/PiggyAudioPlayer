@@ -10,7 +10,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
     {
         #region PRIVATE MEMBERS
 
-        private AudioFileMetadata _model;
+        private readonly AudioFileMetadata _model;
         private bool isPlaying;
 
         #endregion

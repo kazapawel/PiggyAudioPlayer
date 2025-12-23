@@ -1,4 +1,5 @@
-﻿using PiggyAudioPlayer.Core.Commands.Base;
+﻿using PiggyAudioPlayer.Core.Abstractions;
+using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.ViewModels;
 
@@ -6,7 +7,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
     public class AddItemsAsyncCommand : CommandBaseAsync
     {
-        private readonly PlaylistViewModel _playlistViewModel;
+        private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
         private readonly IAudioFileMetadataRepository _metadataRepository;
 
         // in the future this will be elsewhere 
@@ -34,7 +35,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             ];
 
         public AddItemsAsyncCommand(
-            PlaylistViewModel playlistViewModel,
+            IPlaylist<PlaylistItemViewModel> playlistViewModel,
             IAudioFileMetadataRepository metadataRepository
         )
         {
@@ -46,10 +47,12 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         {
             try
             {
+                if (parameter is not IEnumerable<string> filePaths)
+                    return;
+
                 _playlistViewModel.IsBusy = true;
                 
-                var data = (IEnumerable<string>)parameter;
-                var files = await Task.Run(() => GetFiles(data));
+                var files = await Task.Run(() => GetFiles(filePaths));
                 var incomingFiles = files.Where(x => _extensions.Contains(Path.GetExtension(x)));
                     
                 if (incomingFiles is null || !incomingFiles.Any())

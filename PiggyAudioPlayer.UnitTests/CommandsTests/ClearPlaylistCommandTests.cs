@@ -19,7 +19,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
 
             var playlistItems = new ObservableCollection<PlaylistItemViewModel> { item1, item2, item3 };
 
-            var viewModel = new Mock<IPlaylistItems<PlaylistItemViewModel>>();
+            var viewModel = new Mock<IPlaylist<PlaylistItemViewModel>>();
             viewModel.SetupProperty(x => x.PlaylistItems, playlistItems);
 
             var command = new ClearPlaylistCommand(viewModel.Object);

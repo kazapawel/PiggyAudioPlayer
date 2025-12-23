@@ -13,7 +13,7 @@ using Timer = System.Timers.Timer;
 
 namespace PiggyAudioPlayer.Core.ViewModels
 {
-    public class PlaylistViewModel : ViewModelBase, IPlaylistItems<PlaylistItemViewModel>
+    public class PlaylistViewModel : ViewModelBase, IPlaylist<PlaylistItemViewModel>
     {
         #region PrivateFields
 

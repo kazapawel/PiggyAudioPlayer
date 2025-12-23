@@ -2,8 +2,9 @@
 
 namespace PiggyAudioPlayer.Core.Abstractions
 {
-    public interface IPlaylistItems<T>
+    public interface IPlaylist<T>
     {
         ObservableCollection<T> PlaylistItems { get; set; }
+        bool IsBusy { get; set; }
     }
 }

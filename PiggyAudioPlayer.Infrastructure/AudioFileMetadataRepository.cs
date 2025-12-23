@@ -11,15 +11,25 @@ namespace PiggyAudioPlayer.Infrastructure
 
         public async Task<List<AudioFileMetadata>> GetAudioFilesMetadataByPathsAsync(IEnumerable<string> paths)
         {
-            var result = new List<AudioFileMetadata>();
+            var semaphore = new SemaphoreSlim(Environment.ProcessorCount);
 
-            foreach (var path in paths)
+            var tasks = paths.Select(async path =>
             {
-                var item = await GetAudioFileMetadataAsync(path);
-                await Task.Run(() => result.Add(item));
-            }
+                await semaphore.WaitAsync();
 
-            return result;
+                try
+                {
+                    return await GetAudioFileMetadataAsync(path);
+                }
+                finally
+                {
+                    semaphore.Release();
+                }
+            });
+
+            var results = await Task.WhenAll(tasks);
+
+            return [.. results];
         }
 
         private AudioFileMetadata GetAudioFileMetadata(string path)
