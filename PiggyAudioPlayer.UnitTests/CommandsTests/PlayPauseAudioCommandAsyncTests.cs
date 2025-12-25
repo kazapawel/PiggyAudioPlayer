@@ -10,7 +10,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
     public class PlayPauseAudioCommandAsyncTests
     {
         [Fact]
-        public void ExecuteAsync_WhenAudioIsPlaying_ShouldChangeStateToPause()
+        public async Task ExecuteAsync_WhenAudioIsPlaying_ShouldChangeStateToPause()
         {
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
@@ -30,14 +30,14 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             );
 
             // act
-            command.Execute(null);
+            await command.ExecuteAsync(null);
 
             // assert
             Assert.Equal(AudioPlayerState.Paused, audioPlaybackState.Object.AudioPlayerState);
         }
 
         [Fact]
-        public void ExecuteAsync_WhenAudioIsPaused_ShouldChangeStateToPlaying()
+        public async Task ExecuteAsync_WhenAudioIsPaused_ShouldChangeStateToPlaying()
         {
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
@@ -57,14 +57,14 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             );
 
             // act
-            command.Execute(null);
+            await command.ExecuteAsync(null);
 
             // assert
             Assert.Equal(AudioPlayerState.Playing, audioPlaybackState.Object.AudioPlayerState);
         }
 
         [Fact]
-        public void ExecuteAsync_WhenAudioIsStopped_ShouldChangeStateToPlaying()
+        public async Task ExecuteAsync_WhenAudioIsStopped_ShouldChangeStateToPlaying()
         {
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
@@ -84,7 +84,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             );
 
             // act
-            command.Execute(null);
+            await command.ExecuteAsync(null);
 
             // assert
             Assert.Equal(AudioPlayerState.Playing, audioPlaybackState.Object.AudioPlayerState);

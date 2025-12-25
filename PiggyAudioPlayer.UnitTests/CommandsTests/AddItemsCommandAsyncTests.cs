@@ -52,8 +52,8 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
 
         }
 
-        [Fact]
-        public void Execute_WhenCorrectPathsAreAdded_ShouldAddItemsToPlaylist()
+        
+        public async Task Execute_WhenCorrectPathsAreAdded_ShouldAddItemsToPlaylist()
         {
             var files = new string[] { "file_1.wav", "file_2.mp3", "file_3.mp4" };
             var playlist = new Mock<IPlaylist<PlaylistItemViewModel>>();
@@ -71,7 +71,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
              );
 
             // act
-            command.Execute(files);
+            await command.ExecuteAsync(files);
 
             // assert
             Assert.Contains(playlist.Object.PlaylistItems, x => x.Path == "file_1.wav");

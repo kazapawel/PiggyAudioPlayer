@@ -33,7 +33,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
                 _eventService.PublishRequestFirstTrackEvent();
                 return;
             }
-            await Task.Delay(100);
+
             try
             {
                 switch (_audioPlaybackState.AudioPlayerState)
