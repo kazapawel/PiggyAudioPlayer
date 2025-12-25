@@ -9,38 +9,20 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
         private readonly IAudioFileMetadataRepository _metadataRepository;
+        private readonly ISupportedFileExtensionProvider _extensionProvider;
 
         // in the future this will be elsewhere 
-        private readonly string[] _extensions =
-            [
-                ".mp3",
-                ".wav",
-                ".aiff",
-                ".sami",
-                ".smi",
-                ".m4a",
-                ".m4v",
-                ".mov",
-                ".mp4",
-                ".avi",
-                ".aac",
-                ".adts",
-                ".asf",
-                ".wma",
-                ".wmv",
-                ".3g2",
-                ".3gp",
-                ".3gp2",
-                ".3gpp"
-            ];
+        
 
         public AddItemsAsyncCommand(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
-            IAudioFileMetadataRepository metadataRepository
+            IAudioFileMetadataRepository metadataRepository,
+            ISupportedFileExtensionProvider extensionProvider
         )
         {
             _playlistViewModel = playlistViewModel;
             _metadataRepository = metadataRepository;
+            _extensionProvider = extensionProvider;
         }
 
         protected override async Task ExecuteAsync(object parameter)
@@ -52,13 +34,15 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 
                 _playlistViewModel.IsBusy = true;
                 
-                var files = await Task.Run(() => GetFiles(filePaths));
-                var incomingFiles = files.Where(x => _extensions.Contains(Path.GetExtension(x)));
+                var allFiles = await Task.Run(() => GetFiles(filePaths));
+                
+                var supportedFiles = allFiles
+                    .Where(x => _extensionProvider.SupportedFileExtensions.Contains(Path.GetExtension(x)));
                     
-                if (incomingFiles is null || !incomingFiles.Any())
+                if (supportedFiles is null || !supportedFiles.Any())
                         return;
 
-                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(incomingFiles);
+                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(supportedFiles);
                 
                 foreach (var item in audioFiles)
                     _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
