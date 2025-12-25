@@ -2,6 +2,6 @@
 {
     public interface ISupportedFileExtensionProvider
     {
-        string[] SupportedFileExtensions { get; };
+        string[] SupportedFileExtensions { get; }
     }
 }

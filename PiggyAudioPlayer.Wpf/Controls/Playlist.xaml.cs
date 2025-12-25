@@ -241,16 +241,16 @@ namespace PiggyAudioPlayer.Wpf.Controls
 
         #endregion
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void OnSyncButtonClick(object sender, RoutedEventArgs e)
         {
             GetPlayingItemIndexCommand?.Execute(null); // refresh index
+
+            // do nothing on empty playlist
+            if (PlayingItemIndex < 0)
+                return;
+
             var item = this.playlistListbox.Items.GetItemAt(PlayingItemIndex);
             playlistListbox.ScrollIntoView(item);
-
-            // with viewmodel coupling:
-            //var data = this.DataContext as PlaylistViewModel;
-            //var item = this.playlistListbox.Items.GetItemAt(data.PlayingItemIndex);
-            //playlistListbox.ScrollIntoView(item);
         }
     }
 }

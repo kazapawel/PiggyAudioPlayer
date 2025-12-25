@@ -2,7 +2,7 @@
 
 namespace PiggyAudioPlayer.Infrastructure
 {
-    internal class SupportedFileExtensionProvider : ISupportedFileExtensionProvider
+    public class SupportedFileExtensionProvider : ISupportedFileExtensionProvider
     {
         private readonly string[] _extensions =
             [

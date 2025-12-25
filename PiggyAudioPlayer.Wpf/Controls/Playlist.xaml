@@ -181,7 +181,7 @@
                 Tag="pack://application:,,,/Images/Playlist/sync_one.png"
                 ToolTip="Focus on playing"
                 Margin="0,0,4,0"
-                Click="Button_Click"/>
+                Click="OnSyncButtonClick"/>
         </Grid>
     </Grid>
 </UserControl>
