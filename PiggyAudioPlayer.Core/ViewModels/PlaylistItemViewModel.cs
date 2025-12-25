@@ -17,12 +17,26 @@ namespace PiggyAudioPlayer.Core.ViewModels
         #region PUBLIC PROPERTIES
 
         public bool IsCorrupted => _model.IsCorrupted;
-        public string Title => _model.IsCorrupted ? _model.FileName : _model.Title ?? _model.FileName;
         public string Artist => _model.IsCorrupted ? _model.ErrorMessage : _model.Artist ?? _model.Path;
         public string Album => _model.Album ?? string.Empty;
         public string Path => _model.Path;
         public string TimeTotal => $"{_model.Duration.Hours * 60 + _model.Duration.Minutes}:{_model.Duration.Seconds:D2}";
+        public string Title
+        {
+            get
+            {
+                if (_model.IsCorrupted)
+                {
+                    return _model.FileName
+                        ?? _model.Title
+                        ?? "-";
+                }
 
+                return _model.Title
+                    ?? _model.FileName
+                    ?? "-";
+            }
+        }
         /// <summary>
         ///     Flag for icon display.
         /// </summary>

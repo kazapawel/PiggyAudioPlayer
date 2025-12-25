@@ -26,7 +26,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             _playlistSettings = playlistSettings;
         }
 
-        protected override async Task ExecuteAsync(object parameter)
+        public override async Task ExecuteAsync(object parameter)
         {
             try
             {

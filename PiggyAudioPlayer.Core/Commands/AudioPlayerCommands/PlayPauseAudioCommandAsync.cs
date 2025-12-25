@@ -26,14 +26,14 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
             _eventService = eventService;
         }
 
-        protected override async Task ExecuteAsync(object parameter)
+        public override async Task ExecuteAsync(object parameter)
         {
             if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
             {
                 _eventService.PublishRequestFirstTrackEvent();
                 return;
             }
-
+            await Task.Delay(100);
             try
             {
                 switch (_audioPlaybackState.AudioPlayerState)

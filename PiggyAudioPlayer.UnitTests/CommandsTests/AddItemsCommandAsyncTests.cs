@@ -52,7 +52,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
 
         }
 
-
+        [Fact]
         public void Execute_WhenCorrectPathsAreAdded_ShouldAddItemsToPlaylist()
         {
             var files = new string[] { "file_1.wav", "file_2.mp3", "file_3.mp4" };
@@ -74,9 +74,9 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             command.Execute(files);
 
             // assert
-            Assert.Contains(playlistItems, x => x.Path == "file_1.wav");
-            Assert.Contains(playlistItems, x => x.Path == "file_2.wav");
-            Assert.Contains(playlistItems, x => x.Path == "file_3.wav");
+            Assert.Contains(playlist.Object.PlaylistItems, x => x.Path == "file_1.wav");
+            Assert.Contains(playlist.Object.PlaylistItems, x => x.Path == "file_2.wav");
+            Assert.Contains(playlist.Object.PlaylistItems, x => x.Path == "file_3.wav");
         }
     }
 }

@@ -46,14 +46,25 @@ namespace PiggyAudioPlayer.Core.Commands.Base
         /// </summary>
         public async void Execute(object parameter)
         {
-            IsExecuting = true;
-            await ExecuteAsync(parameter);
-            IsExecuting = false;
+            if (IsExecuting)
+                return;
+
+            try
+            {
+                IsExecuting = true;
+                await ExecuteAsync(parameter);
+
+            }
+            finally
+            {
+                IsExecuting = false;
+            }
+
         }
 
         /// <summary>
         /// 
         /// </summary>
-        protected abstract Task ExecuteAsync(object parameter);
+        public abstract Task ExecuteAsync(object parameter);
     }
 }

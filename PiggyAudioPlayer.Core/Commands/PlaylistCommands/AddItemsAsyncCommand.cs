@@ -25,26 +25,26 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             _extensionProvider = extensionProvider;
         }
 
-        protected override async Task ExecuteAsync(object parameter)
+        public override async Task ExecuteAsync(object parameter)
         {
             try
             {
-                if (parameter is not IEnumerable<string> filePaths)
+                if (parameter is not IEnumerable<string> paths)
                     return;
 
-
                 _playlistViewModel.IsBusy = true;
-                
-                var allFiles = await Task.Run(() => GetFiles(filePaths));
+
+                var files = new string[] { "file_1.wav", "file_2.mp3", "file_3.mp4" };
+
+                var allFiles = await Task.Run(() => GetFiles(paths));
                 
                 var supportedFiles = allFiles
                     .Where(x => _extensionProvider.SupportedFileExtensions.Contains(Path.GetExtension(x)));
                     
-                //if (supportedFiles is null || !supportedFiles.Any())
-                //        return;
-                var filePaths2 = new string[] { "file_1.wav", "file_2.mp3", "file_3.mp4" };
+                if (supportedFiles is null || !supportedFiles.Any())
+                        return;
 
-                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(filePaths2);
+                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(supportedFiles);
                 
                 foreach (var item in audioFiles)
                     _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
@@ -74,10 +74,10 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             // first files from root directory then from subdirectories
             foreach (var path in data)
             {
-                if (!Path.Exists(path))
-                    continue;
+                //if (!Path.Exists(path))
+                    //continue;
 
-                if (IsDirectory(path))
+                if (Path.Exists(path) && IsDirectory(path))
                 {
                     // gets all items from this directory and it's subdirectories
                     foreach (var file in GetFiles(Directory.GetFileSystemEntries(path)))
