@@ -32,6 +32,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                 if (parameter is not IEnumerable<string> filePaths)
                     return;
 
+
                 _playlistViewModel.IsBusy = true;
                 
                 var allFiles = await Task.Run(() => GetFiles(filePaths));
@@ -39,10 +40,11 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                 var supportedFiles = allFiles
                     .Where(x => _extensionProvider.SupportedFileExtensions.Contains(Path.GetExtension(x)));
                     
-                if (supportedFiles is null || !supportedFiles.Any())
-                        return;
+                //if (supportedFiles is null || !supportedFiles.Any())
+                //        return;
+                var filePaths2 = new string[] { "file_1.wav", "file_2.mp3", "file_3.mp4" };
 
-                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(supportedFiles);
+                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(filePaths2);
                 
                 foreach (var item in audioFiles)
                     _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
@@ -70,8 +72,11 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             var files = new List<string>();
 
             // first files from root directory then from subdirectories
-            foreach (var path in data.OrderBy(x => IsDirectory(x)))
+            foreach (var path in data)
             {
+                if (!Path.Exists(path))
+                    continue;
+
                 if (IsDirectory(path))
                 {
                     // gets all items from this directory and it's subdirectories

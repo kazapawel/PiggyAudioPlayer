@@ -66,7 +66,8 @@ namespace PiggyAudioPlayer.Infrastructure
             catch (Exception)
             {
                 // TO DO:
-                throw;
+                // log error
+                return;
             }
         }
 

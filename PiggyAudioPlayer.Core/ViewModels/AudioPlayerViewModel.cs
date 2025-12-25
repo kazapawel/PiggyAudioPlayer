@@ -170,6 +170,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
             _eventService.PublishAudioPlaybackStartedPreview();
 
+            // TO DO: create service responses if load or play failed
             AudioPlayerState = AudioPlayerState.Playing;
 
             await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);

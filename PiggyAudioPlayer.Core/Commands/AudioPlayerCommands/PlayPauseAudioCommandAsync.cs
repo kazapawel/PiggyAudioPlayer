@@ -51,8 +51,8 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
             }
             catch (Exception)
             {
-                // TO DO: error service
-                throw;
+                // TO DO: log error
+                return;
             };
         }
 
