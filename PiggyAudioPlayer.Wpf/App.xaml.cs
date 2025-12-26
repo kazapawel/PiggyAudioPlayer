@@ -21,6 +21,7 @@ namespace PiggyAudioPlayer.Wpf
             var metadataRepository = new AudioFileMetadataRepository();
             var eventService = new AudioPlayerEventService();
             var audioProvider = new AudioProviderStore();
+            var fileEnumarotr = new FileEnumerator();
             var extensionProvider = new SupportedFileExtensionProvider();
             var userSettingsService = new UserSettingsService();
 
@@ -38,6 +39,7 @@ namespace PiggyAudioPlayer.Wpf
                 metadataRepository, 
                 userSettingsService,
                 audioProvider,
+                fileEnumarotr,
                 extensionProvider,
                 eventService 
             );

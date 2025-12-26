@@ -9,6 +9,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
         private readonly IAudioFileMetadataRepository _metadataRepository;
+        private readonly IFileEnumerator _fileEnumerator;
         private readonly ISupportedFileExtensionProvider _extensionProvider;
 
         // in the future this will be elsewhere 
@@ -17,11 +18,13 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         public AddItemsAsyncCommand(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
             IAudioFileMetadataRepository metadataRepository,
+            IFileEnumerator fileEnumerator,
             ISupportedFileExtensionProvider extensionProvider
         )
         {
             _playlistViewModel = playlistViewModel;
             _metadataRepository = metadataRepository;
+            _fileEnumerator = fileEnumerator;
             _extensionProvider = extensionProvider;
         }
 
@@ -34,10 +37,11 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 
                 _playlistViewModel.IsBusy = true;
 
-                var files = new string[] { "file_1.wav", "file_2.mp3", "file_3.mp4" };
-
-                var allFiles = await Task.Run(() => GetFiles(paths));
+                //var files = new string[] { "file_1.wav", "file_2.mp3", "file_3.mp4" };
+                //var allFiles = await Task.Run(() => GetFiles(paths));
                 
+                var allFiles = _fileEnumerator.GetAllFilesPaths(paths);
+
                 var supportedFiles = allFiles
                     .Where(x => _extensionProvider.SupportedFileExtensions.Contains(Path.GetExtension(x)));
                     
@@ -87,6 +91,8 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                 // if no directory just add files
                 else
                     files.Add(path);
+
+                
             }
 
             return files;
