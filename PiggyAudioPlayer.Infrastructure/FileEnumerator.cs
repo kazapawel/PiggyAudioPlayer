@@ -28,5 +28,25 @@ namespace PiggyAudioPlayer.Infrastructure
 
             return [.. files];
         }
+
+        // TO DO: leave it for now
+        public IEnumerable<string> EnumerateFiles(IEnumerable<string> paths)
+        {
+            foreach (var path in paths)
+            {
+                if (!Path.Exists(path))
+                    continue;
+
+                if (Directory.Exists(path))
+                {
+                    foreach (var file in EnumerateFiles(Directory.GetFileSystemEntries(path)))
+                        yield return file;
+                }
+                else
+                {
+                    yield return path;
+                }
+            }
+        }
     }
 }

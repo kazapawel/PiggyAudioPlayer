@@ -13,7 +13,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         private readonly ISupportedFileExtensionProvider _extensionProvider;
 
         // in the future this will be elsewhere 
-        
+
 
         public AddItemsAsyncCommand(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
@@ -37,22 +37,22 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 
                 _playlistViewModel.IsBusy = true;
 
-                //var files = new string[] { "file_1.wav", "file_2.mp3", "file_3.mp4" };
-                //var allFiles = await Task.Run(() => GetFiles(paths));
-                
-                var allFiles = _fileEnumerator.GetAllFilesPaths(paths);
+                var allFiles = await Task.Run(() => _fileEnumerator.GetAllFilesPaths(paths));
 
                 var supportedFiles = allFiles
                     .Where(x => _extensionProvider.SupportedFileExtensions.Contains(Path.GetExtension(x)));
-                    
+
                 if (supportedFiles is null || !supportedFiles.Any())
-                        return;
+                    return;
 
                 var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(supportedFiles);
-                
+
                 foreach (var item in audioFiles)
                     _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
 
+                // TO DO: test in future how adding files one by one works
+                //Dispatcher.Invoke(() =>
+                //      _playlistViewModel.PlaylistItems.Add(...)
             }
             catch (Exception)
             {
@@ -79,7 +79,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             foreach (var path in data)
             {
                 //if (!Path.Exists(path))
-                    //continue;
+                //continue;
 
                 if (Path.Exists(path) && IsDirectory(path))
                 {
@@ -92,7 +92,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                 else
                     files.Add(path);
 
-                
+
             }
 
             return files;

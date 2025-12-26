@@ -2,6 +2,7 @@
 {
     public interface IFileEnumerator
     {
-        public string[] GetAllFilesPaths(IEnumerable<string> paths);
+        string[] GetAllFilesPaths(IEnumerable<string> paths);
+        IEnumerable<string> EnumerateFiles(IEnumerable<string> paths);
     }
 }
