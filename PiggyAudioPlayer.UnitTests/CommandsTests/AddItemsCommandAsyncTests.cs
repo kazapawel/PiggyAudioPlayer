@@ -15,12 +15,12 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
     public class AddItemsCommandAsyncTests
     {
-        
-        public void Execute_WhenParameterIsNotIEnumerableString_DoesNothing()
+        [Fact]   
+        public async Task Execute_WhenParameterIsNotIEnumerableString_DoesNothing()
         {
             // arrange
             var repository = new Mock<IAudioFileMetadataRepository>();
-            var parameter = new Dictionary<string, string> { { "one", "one" } };
+            var fileEnumerator = new Mock<IFileEnumerator>();
             var extensionProvider = new Mock<ISupportedFileExtensionProvider>();
 
             var item1 = new PlaylistItemViewModel(new AudioFileMetadata("path1", "file1"));
@@ -30,15 +30,18 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var playlistItems = new ObservableCollection<PlaylistItemViewModel> { item1, item2, item3 };
             var playlist  = new Mock<IPlaylist<PlaylistItemViewModel>>();
             playlist.SetupProperty(x => x.PlaylistItems, playlistItems);
+            
+            var command = new AddItemsAsyncCommand(
+                playlistViewModel: playlist.Object,
+                metadataRepository: repository.Object,
+                fileEnumerator: fileEnumerator.Object,
+                extensionProvider: extensionProvider.Object
+            );
 
-            //var command = new AddItemsAsyncCommand(
-            //    playlistViewModel: playlist.Object,
-            //    metadataRepository: repository.Object,
-            //    extensionProvider: extensionProvider.Object
-            //);
-
-            //// act
-            //command.Execute(parameter);
+            var parameter = new Dictionary<string, string> { { "one", "one" } };
+            
+            // act
+            await command.ExecuteAsync(parameter);
 
             // assert
             Assert.Equal(3, playlist.Object.PlaylistItems.Count);
