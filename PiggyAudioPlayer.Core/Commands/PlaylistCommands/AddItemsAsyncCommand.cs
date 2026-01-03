@@ -12,9 +12,6 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         private readonly IFileEnumerator _fileEnumerator;
         private readonly ISupportedFileExtensionProvider _extensionProvider;
 
-        // in the future this will be elsewhere 
-
-
         public AddItemsAsyncCommand(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
             IAudioFileMetadataRepository metadataRepository,

@@ -1,15 +1,9 @@
-﻿using Microsoft.VisualStudio.TestPlatform.CommunicationUtilities.Serialization;
-using Moq;
+﻿using Moq;
 using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.ViewModels;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
