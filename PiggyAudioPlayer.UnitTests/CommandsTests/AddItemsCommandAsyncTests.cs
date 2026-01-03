@@ -28,6 +28,11 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
                 new [] {".mp3", ".wav", ".aiff" },
                 1
             },
+            {
+                new [] { "file_1.wav", "file_2.mp3"},
+                new [] {".aiff" },
+                0
+            },
         };
         
         [Fact]
@@ -68,41 +73,6 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         public void Execute_WhenAddingFilesToPlaylist_ShouldChangeState()
         {
 
-        }
-
-        
-        public async Task Execute_WhenCorrectPathsAreAdded_ShouldAddItemsToPlaylist2(string[] inputPaths)
-        {
-            var extensionProvider = new Mock<ISupportedFileExtensionProvider>();
-            extensionProvider.Setup(x => x.SupportedFileExtensions).Returns([".mp3", ".wav", ".aiff"]);
-
-            var fileEnumerator = new Mock<IFileEnumerator>();
-            fileEnumerator
-                .Setup(x => x.GetAllFilesPaths(It.IsAny<string[]>()))
-                .Returns((string[] paths) => paths);
-
-            var metadataRepository = new Mock<IAudioFileMetadataRepository>();
-            metadataRepository
-                .Setup(x => x.GetAudioFilesMetadataByPathsAsync(It.IsAny<IEnumerable<string>>()))
-                .ReturnsAsync((IEnumerable<string> paths) => paths.Select(path => new AudioFileMetadata(path, "file_name"))
-                .ToList());
-
-            var playlist = new Mock<IPlaylist<PlaylistItemViewModel>>();
-            var playlistItems = new ObservableCollection<PlaylistItemViewModel>();
-            playlist.SetupProperty(x => x.PlaylistItems, playlistItems);
-
-            var command = new AddItemsAsyncCommand(
-                 playlistViewModel: playlist.Object,
-                 metadataRepository: metadataRepository.Object,
-                 fileEnumerator: fileEnumerator.Object,
-                 extensionProvider: extensionProvider.Object
-             );
-
-            // act
-            await command.ExecuteAsync(inputPaths);
-
-            // assert
-            Assert.Contains(playlist.Object.PlaylistItems, x => x.Path == "file_1.wav");
         }
 
         [Theory]

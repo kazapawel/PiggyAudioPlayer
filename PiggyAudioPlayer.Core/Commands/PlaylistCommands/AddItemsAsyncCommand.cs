@@ -62,47 +62,5 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             }
 
         }
-
-        #region FileHelpers - maybe put this into service
-
-        /// <summary>
-        ///     Gets all files paths from parent directory and all subdirectories.
-        /// </summary>
-        private List<string> GetFiles(IEnumerable<string> data)
-        {
-            var files = new List<string>();
-
-            // first files from root directory then from subdirectories
-            foreach (var path in data)
-            {
-                //if (!Path.Exists(path))
-                //continue;
-
-                if (Path.Exists(path) && IsDirectory(path))
-                {
-                    // gets all items from this directory and it's subdirectories
-                    foreach (var file in GetFiles(Directory.GetFileSystemEntries(path)))
-                        files.Add(file);
-                }
-
-                // if no directory just add files
-                else
-                    files.Add(path);
-
-
-            }
-
-            return files;
-        }
-
-        /// <summary>
-        ///     Returns true if file in given path is a directory.
-        /// </summary>
-        private bool IsDirectory(string path)
-        {
-            return (File.GetAttributes(path) & FileAttributes.Directory) == FileAttributes.Directory;
-        }
-
-        #endregion
     }
 }
