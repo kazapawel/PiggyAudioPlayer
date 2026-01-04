@@ -9,12 +9,10 @@
         {
             try
             {
-            await task;
-
+                await task;
             }
-            catch (Exception e)
+            catch
             {
-
                 throw;
             }
         }
