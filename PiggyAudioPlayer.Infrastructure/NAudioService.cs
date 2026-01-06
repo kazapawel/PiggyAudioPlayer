@@ -78,7 +78,7 @@ namespace PiggyAudioPlayer.Infrastructure
                 _audioEngine.Volume = _volume;
                 _audioEngine.PlayAudio();
             }
-            catch (Exception soe)
+            catch (Exception)
             {
                 // TO DO:
                 throw;
