@@ -1,6 +1,5 @@
-﻿using PiggyAudioPlayer.Core.Commands.Base;
-using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
-using PiggyAudioPlayer.Core.Models.Playlist;
+﻿using PiggyAudioPlayer.Core.Abstractions;
+using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
@@ -10,13 +9,13 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IPlaylistRepository _playlistRepository;
-        private readonly IAudioFileMetadataRepository _metadataRepository;
+        private readonly IAudioFileMetadataService _metadataRepository;
         private readonly IPlaylistSettingsProvider _playlistSettings;
 
         public LoadPlaylistAsyncCommand(
             PlaylistViewModel viewModel,
             IPlaylistRepository playlistRepository,
-            IAudioFileMetadataRepository metadataRepository,
+            IAudioFileMetadataService metadataRepository,
             IPlaylistSettingsProvider playlistSettings
         )
         {
@@ -43,7 +42,9 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                 var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(playlist.Items);
 
                 foreach (var item in audioFiles)
+                {
                     _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
+                }
             }
             catch (Exception)
             {

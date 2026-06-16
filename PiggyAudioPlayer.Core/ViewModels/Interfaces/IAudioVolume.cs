@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Core.Abstractions
+﻿namespace PiggyAudioPlayer.Core.ViewModels.Interfaces
 {
     public interface IAudioVolume
     {

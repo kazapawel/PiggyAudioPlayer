@@ -1,5 +1,4 @@
 ﻿using Moq;
-using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Commands.AudioPlayerCommands;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 

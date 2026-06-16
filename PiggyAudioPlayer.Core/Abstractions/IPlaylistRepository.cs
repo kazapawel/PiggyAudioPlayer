@@ -1,4 +1,6 @@
-﻿namespace PiggyAudioPlayer.Core.Models.Playlist
+﻿using PiggyAudioPlayer.Core.Models;
+
+namespace PiggyAudioPlayer.Core.Abstractions
 {
     public interface IPlaylistRepository
     {

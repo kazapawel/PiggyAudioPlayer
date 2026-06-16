@@ -1,20 +1,20 @@
 ﻿using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Commands.Base;
-using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.ViewModels;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
     public class AddItemsAsyncCommand : CommandBaseAsync
     {
         private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
-        private readonly IAudioFileMetadataRepository _metadataRepository;
+        private readonly IAudioFileMetadataService _metadataRepository;
         private readonly IFileEnumerator _fileEnumerator;
         private readonly ISupportedFileExtensionProvider _extensionProvider;
 
         public AddItemsAsyncCommand(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
-            IAudioFileMetadataRepository metadataRepository,
+            IAudioFileMetadataService metadataRepository,
             IFileEnumerator fileEnumerator,
             ISupportedFileExtensionProvider extensionProvider
         )

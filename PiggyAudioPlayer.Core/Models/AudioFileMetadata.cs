@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Core.Models.AudioFileMetadata
+﻿namespace PiggyAudioPlayer.Core.Models
 {
     public class AudioFileMetadata
     {

@@ -1,7 +1,5 @@
 ﻿using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
-using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
-using PiggyAudioPlayer.Core.Models.Playlist;
 using PiggyAudioPlayer.Core.ViewModels.Base;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
@@ -18,7 +16,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         #region PrivateFields
 
         private readonly IPlaylistRepository _playlistRepository;
-        private readonly IAudioFileMetadataRepository _metadataRepository;
+        private readonly IAudioFileMetadataService _metadataRepository;
         private readonly IPlaylistSettingsProvider _playlistSettings;
         private readonly AudioPlayerEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
@@ -136,7 +134,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public PlaylistViewModel(
             IPlaylistRepository playlistRepository,
-            IAudioFileMetadataRepository metadataRepository,
+            IAudioFileMetadataService metadataRepository,
             IPlaylistSettingsProvider playlistSettings,
             AudioProviderStore audioProvider,
             IFileEnumerator fileEnumerator,

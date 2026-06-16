@@ -1,4 +1,5 @@
-﻿using PiggyAudioPlayer.Core.Models.Playlist;
+﻿using PiggyAudioPlayer.Core.Abstractions;
+using PiggyAudioPlayer.Core.Models;
 
 namespace PiggyAudioPlayer.Infrastructure
 {

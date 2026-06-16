@@ -1,4 +1,4 @@
-﻿using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
+﻿using PiggyAudioPlayer.Core.Models;
 using PiggyAudioPlayer.Core.ViewModels.Base;
 
 namespace PiggyAudioPlayer.Core.ViewModels

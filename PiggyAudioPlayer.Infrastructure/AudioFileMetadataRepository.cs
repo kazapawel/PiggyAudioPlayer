@@ -1,8 +1,9 @@
-﻿using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
+﻿using PiggyAudioPlayer.Core.Abstractions;
+using PiggyAudioPlayer.Core.Models;
 
 namespace PiggyAudioPlayer.Infrastructure
 {
-    public class AudioFileMetadataRepository : IAudioFileMetadataRepository
+    public class AudioFileMetadataRepository : IAudioFileMetadataService
     {
         public async Task<AudioFileMetadata> GetAudioFileMetadataAsync(string path)
         {
@@ -11,20 +12,24 @@ namespace PiggyAudioPlayer.Infrastructure
 
         public async Task<List<AudioFileMetadata>> GetAudioFilesMetadataByPathsAsync(IEnumerable<string> paths)
         {
-            var semaphore = new SemaphoreSlim(Environment.ProcessorCount);
+            //var semaphore = new SemaphoreSlim(Environment.ProcessorCount);
 
+            //var tasks = paths.Select(async path =>
+            //{
+            //    await semaphore.WaitAsync();
+
+            //    try
+            //    {
+            //        return await GetAudioFileMetadataAsync(path);
+            //    }
+            //    finally
+            //    {
+            //        semaphore.Release();
+            //    }
+            //});
             var tasks = paths.Select(async path =>
             {
-                await semaphore.WaitAsync();
-
-                try
-                {
-                    return await GetAudioFileMetadataAsync(path);
-                }
-                finally
-                {
-                    semaphore.Release();
-                }
+                return await GetAudioFileMetadataAsync(path);
             });
 
             var results = await Task.WhenAll(tasks);

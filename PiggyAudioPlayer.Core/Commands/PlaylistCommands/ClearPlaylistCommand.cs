@@ -1,6 +1,6 @@
-﻿using PiggyAudioPlayer.Core.Abstractions;
-using PiggyAudioPlayer.Core.Commands.Base;
+﻿using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.ViewModels;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {

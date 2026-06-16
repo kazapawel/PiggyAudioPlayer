@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Core.Models.Playlist
+﻿namespace PiggyAudioPlayer.Core.Models
 {
     public class Playlist
     {

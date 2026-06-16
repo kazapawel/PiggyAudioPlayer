@@ -1,5 +1,6 @@
-﻿using PiggyAudioPlayer.Core.Extensions;
-using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
+﻿using PiggyAudioPlayer.Core.Abstractions;
+using PiggyAudioPlayer.Core.Extensions;
+using PiggyAudioPlayer.Core.Models;
 using PiggyAudioPlayer.Core.ViewModels.Base;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 
@@ -10,7 +11,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private AudioFileMetadata _model;
         private readonly AudioPlayerEventService _eventService;
         private readonly AudioProviderStore _audioProviderStore;
-        private readonly IAudioFileMetadataRepository _metadataRepository;
+        private readonly IAudioFileMetadataService _metadataRepository;
 
         public string Title => (_model?.Title ?? _model?.FileName) ?? string.Empty;
         public string Artist => _model?.Artist ?? string.Empty;
@@ -29,7 +30,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         public string FileProperties => _model is null ? string.Empty : $"{_model.Description} | {(_model.AudioChannels > 1 ? "stereo" : "mono")} | {_model.AudioSampleRate} Hz | {_model.AudioBitrate}";
         public AudioFileViewModel(
-            IAudioFileMetadataRepository metadataRepository,
+            IAudioFileMetadataService metadataRepository,
             AudioProviderStore audioProviderStore,
             AudioPlayerEventService eventService
         )

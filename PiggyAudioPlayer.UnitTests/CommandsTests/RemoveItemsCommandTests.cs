@@ -1,8 +1,8 @@
 ﻿using Moq;
-using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.ViewModels;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using System.Collections.ObjectModel;
 
 namespace PiggyAudioPlayer.UnitTests.CommandsTests

@@ -129,6 +129,7 @@ namespace PiggyAudioPlayer.Infrastructure
 
             _outputDevice.Volume = (float)Math.Pow(_volume / 100, 2);
             _cachedLength = _audioFileReader.Length;
+            _stoppedBeforeEnd = false; // maybe temp fix - i hate flags
 
             _outputDevice?.Play();
         }

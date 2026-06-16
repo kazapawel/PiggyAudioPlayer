@@ -1,4 +1,4 @@
-﻿namespace PiggyAudioPlayer.Core.ViewModels.Interfaces
+﻿namespace PiggyAudioPlayer.Core.Abstractions
 {
     public interface IAudioEngine
     {

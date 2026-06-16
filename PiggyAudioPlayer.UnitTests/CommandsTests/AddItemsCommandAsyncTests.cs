@@ -3,6 +3,7 @@ using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
 using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
 using PiggyAudioPlayer.Core.ViewModels;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using PiggyAudioPlayer.Infrastructure;
 using System;
 using System.Collections.Generic;
@@ -39,7 +40,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         public async Task Execute_WhenParameterIsNotIEnumerableString_DoesNothing()
         {
             // arrange
-            var repository = new Mock<IAudioFileMetadataRepository>();
+            var repository = new Mock<IAudioFileMetadataService>();
             var fileEnumerator = new Mock<IFileEnumerator>();
             var extensionProvider = new Mock<ISupportedFileExtensionProvider>();
 
@@ -90,7 +91,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var extensionProvider = new Mock<ISupportedFileExtensionProvider>();
             extensionProvider.Setup(x => x.SupportedFileExtensions).Returns(supportedExtensions);
 
-            var metadataRepository = new Mock<IAudioFileMetadataRepository>();
+            var metadataRepository = new Mock<IAudioFileMetadataService>();
             metadataRepository.Setup(x => x.GetAudioFilesMetadataByPathsAsync(It.IsAny<IEnumerable<string>>()))
                 .ReturnsAsync((IEnumerable<string> paths) => paths.Select(p => new AudioFileMetadata(path: p, fileName: "ech")).ToList());
 

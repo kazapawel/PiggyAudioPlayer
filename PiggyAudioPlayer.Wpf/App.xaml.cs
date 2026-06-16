@@ -1,5 +1,4 @@
-﻿using PiggyAudioPlayer.Core.Abstractions;
-using PiggyAudioPlayer.Core.ViewModels;
+﻿using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Infrastructure;
 using PiggyAudioPlayer.Wpf.UserSettings;
