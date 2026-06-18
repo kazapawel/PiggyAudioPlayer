@@ -138,7 +138,6 @@ namespace PiggyAudioPlayer.Core.ViewModels
             IPlaylistSettingsProvider playlistSettings,
             AudioProviderStore audioProvider,
             IFileEnumerator fileEnumerator,
-            ISupportedFileExtensionProvider extensionProvider,
             AudioPlayerEventService eventService
         )
         {
@@ -153,9 +152,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
-            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, _playlistSettings);
+            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, fileEnumerator, _playlistSettings);
             SavePlaylistCommand = new SavePlaylistAsyncCommand(this, _playlistRepository, _playlistSettings);
-            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _metadataRepository, fileEnumerator, extensionProvider);
+            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _metadataRepository, fileEnumerator);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
             GetPlayingItemIndexCommand = new GetPlayingItemIndexCommand(this);

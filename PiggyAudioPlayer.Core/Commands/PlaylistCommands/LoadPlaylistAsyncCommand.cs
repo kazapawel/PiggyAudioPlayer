@@ -9,19 +9,22 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IPlaylistRepository _playlistRepository;
-        private readonly IAudioFileMetadataService _metadataRepository;
+        private readonly IAudioFileMetadataService _metadataService;
         private readonly IPlaylistSettingsProvider _playlistSettings;
+        private readonly IFileEnumerator _fileEnumerator;
 
         public LoadPlaylistAsyncCommand(
             PlaylistViewModel viewModel,
             IPlaylistRepository playlistRepository,
-            IAudioFileMetadataService metadataRepository,
+            IAudioFileMetadataService metadataService,
+            IFileEnumerator fileEnumerator,
             IPlaylistSettingsProvider playlistSettings
         )
         {
             _playlistViewModel = viewModel;
             _playlistRepository = playlistRepository;
-            _metadataRepository = metadataRepository;
+            _metadataService = metadataService;
+            _fileEnumerator = fileEnumerator;
             _playlistSettings = playlistSettings;
         }
 
@@ -29,22 +32,32 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         {
             try
             {
-                _playlistViewModel.IsBusy = true;
+                //_playlistViewModel.IsBusy = true;
 
-                if (string.IsNullOrWhiteSpace(_playlistSettings.PlaylistPath)
-                    || !File.Exists(_playlistSettings.PlaylistPath))
-                {
-                    _playlistSettings.PlaylistPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "default_piggy_playlist.txt");
-                    return;
-                }
+                //if (string.IsNullOrWhiteSpace(_playlistSettings.PlaylistPath)
+                //    || !File.Exists(_playlistSettings.PlaylistPath))
+                //{
+                //    _playlistSettings.PlaylistPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "default_piggy_playlist.txt");
+                //    return;
+                //}
 
-                var playlist = await _playlistRepository.GetPlaylistByPathAsync(_playlistSettings.PlaylistPath);
-                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(playlist.Items);
+                //var playlist = await _playlistRepository.GetPlaylistByPathAsync(_playlistSettings.PlaylistPath);
 
-                foreach (var item in audioFiles)
-                {
-                    _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
-                }
+                //var allFiles = _fileEnumerator.GetAllFilesPaths(playlist.Items);
+                ////var audioFiles = await _metadataService.GetAudioFilesMetadataAsync(playlist.Items);
+
+                //var audioFiles = await Task.Run(() => _metadataService.GetAudioFilesMetadata(playlist.Items));
+
+                //foreach (var item in audioFiles)
+                //{
+                //    var itemViewModel = item.IsSuccess
+                //        ? new PlaylistItemViewModel(item.Data)
+                //        : new PlaylistItemViewModel(
+                //            path: "err "//item.Data.Path
+                //        );
+
+                //    _playlistViewModel.PlaylistItems.Add(itemViewModel);
+                //}
             }
             catch (Exception)
             {

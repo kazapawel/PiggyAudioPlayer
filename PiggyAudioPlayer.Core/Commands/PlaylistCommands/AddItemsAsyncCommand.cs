@@ -10,19 +10,16 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
         private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
         private readonly IAudioFileMetadataService _metadataRepository;
         private readonly IFileEnumerator _fileEnumerator;
-        private readonly ISupportedFileExtensionProvider _extensionProvider;
 
         public AddItemsAsyncCommand(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
             IAudioFileMetadataService metadataRepository,
-            IFileEnumerator fileEnumerator,
-            ISupportedFileExtensionProvider extensionProvider
+            IFileEnumerator fileEnumerator
         )
         {
             _playlistViewModel = playlistViewModel;
             _metadataRepository = metadataRepository;
             _fileEnumerator = fileEnumerator;
-            _extensionProvider = extensionProvider;
         }
 
         public override async Task ExecuteAsync(object parameter)
@@ -34,18 +31,33 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 
                 _playlistViewModel.IsBusy = true;
 
-                var allFiles = await Task.Run(() => _fileEnumerator.GetAllFilesPaths(paths));
-
-                var supportedFiles = allFiles
-                    .Where(x => _extensionProvider.SupportedFileExtensions.Contains(Path.GetExtension(x)));
-
-                if (supportedFiles is null || !supportedFiles.Any())
+                //var allFiles = await Task.Run(() => _fileEnumerator.GetAllFilesPaths(paths));
+                //var allFiles = _fileEnumerator.GetAllFilesPaths(paths);
+                var supportedFiles = await _fileEnumerator.GetSupportedFilesAsync(paths);
+                
+                if (supportedFiles is null || supportedFiles.Length == 0)
                     return;
 
-                var audioFiles = await _metadataRepository.GetAudioFilesMetadataByPathsAsync(supportedFiles);
+                // TO DO:
+                //var results = await _metadataRepository.GetAudioFilesMetadataAsync(supportedFiles);
+                //var results = await Task.Run(() => _metadataRepository.GetAudioFilesMetadata(supportedFiles));
 
-                foreach (var item in audioFiles)
-                    _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item));
+                //foreach (var item in results)
+                //{
+                //    _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item.Data));
+
+                //}
+                //var empt3 = results.Where(item => string.IsNullOrWhiteSpace(item.Data.Path)).ToArray();
+                //foreach (var item in results)
+                //{
+                //    var itemViewModel = item.IsSuccess
+                //        ? new PlaylistItemViewModel(item.Data)
+                //        : new PlaylistItemViewModel(
+                //            path: item.Data.Path
+                //        );
+
+                //    _playlistViewModel.PlaylistItems.Add(itemViewModel);
+                //}
 
                 // TO DO: test in future how adding files one by one works
                 //Dispatcher.Invoke(() =>

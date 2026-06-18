@@ -51,7 +51,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         private async Task OnAudioPlaybackStartedPreviewAsync()
         {
-            _model = await _metadataRepository.GetAudioFileMetadataAsync(_audioProviderStore.LoadedAudioPath);
+            // TO DO:
+            var result =  await _metadataRepository.GetAudioFileMetadataAsync(_audioProviderStore.LoadedAudioPath);
+            _model = result.Data;
             NotifyPropertyChanged(null);
         }
 
