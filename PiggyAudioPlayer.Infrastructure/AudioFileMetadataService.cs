@@ -15,7 +15,7 @@ namespace PiggyAudioPlayer.Infrastructure
                 if (tags is null)
                 {
                     return ServiceResult<AudioFileMetadata>.Failure(
-                        errorMessage: "No metadata"
+                        errorMessage: "No metadata."
                     );
                 }
 
@@ -39,23 +39,20 @@ namespace PiggyAudioPlayer.Infrastructure
             catch (Exception e)
             {
                 return ServiceResult<AudioFileMetadata>.Failure(
-                    errorMessage: "Exception while getting metadata"
-                    //errorData: e // TO DO:
+                    errorMessage: "Exception while getting metadata",
+                    errorData: e.GetBaseException().Message // TO DO:
                 );
             }
         }
 
         public List<ServiceResult<AudioFileMetadata>> GetAudioFilesMetadata(IEnumerable<string> paths)
         {
-
             var result = new List<ServiceResult<AudioFileMetadata>>();
 
             foreach (var path in paths)
             {
                 result.Add(GetAudioFileMetadata(path));
             }
-
-            //var results = await Task.WhenAll(tasks);
 
             return result;
         }
@@ -101,40 +98,11 @@ namespace PiggyAudioPlayer.Infrastructure
 
         public async Task<List<ServiceResult<AudioFileMetadata>>> GetAudioFilesMetadataAsync(IEnumerable<string> paths)
         {
-            //var result = new List<ServiceResult<AudioFileMetadata>>();
 
-            //foreach (var path in paths)
-            //{
-            //    result.Add(await Task.Run(() => GetAudioFilesMetadata(path)));
-            //}
+            return await Task.Run(() => GetAudioFilesMetadata(paths));
 
-            var result = await Task.Run(() => GetAudioFilesMetadata(paths));
 
-            //var results = await Task.WhenAll(tasks);
-
-            return result;
-            //var result = new List<ServiceResult<AudioFileMetadata>>();
-
-            //foreach (var path in paths)
-            //{
-            //    result.Add(await GetAudioFileMetadataAsync(path));
-            //}
-
-            ////var results = await Task.WhenAll(tasks);
-
-            //return result;
-
-            //var bag = new ConcurrentBag<>
-            //try
-            //{
-
-            //}
-            //catch (Exception e)
-            //{
-            //    return 
-            //    throw;
-            //}
-
+            // ========================================
             //var semaphore = new SemaphoreSlim(Environment.ProcessorCount);
 
             //var tasks = paths.Select(async path =>
