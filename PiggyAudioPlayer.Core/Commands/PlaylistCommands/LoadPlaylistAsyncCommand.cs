@@ -41,23 +41,23 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                     return;
                 }
 
-                var playlist = await _playlistRepository.GetPlaylistByPathAsync(_playlistSettings.PlaylistPath);
+                //var playlist = await _playlistRepository.GetPlaylistByPathAsync(_playlistSettings.PlaylistPath);
 
-                var allFiles = await _fileEnumerator.GetSupportedFilesAsync(playlist.Items);
+                //var allFiles = await _fileEnumerator.GetSupportedFilesAsync(playlist.Items);
 
-                var audioFiles = await Task.Run(() => _metadataService
-                .GetAudioFilesMetadata(allFiles));
+                //var audioFiles = await Task.Run(() => _metadataService
+                //.GetAudioFiles(allFiles));
 
-                foreach (var item in audioFiles)
-                {
-                    var itemViewModel = item.IsSuccess
-                        ? new PlaylistItemViewModel(item.Data)
-                        : new PlaylistItemViewModel(
-                            path: item.Data.Path
-                        );
+                //foreach (var item in audioFiles)
+                //{
+                //    var itemViewModel = item.IsSuccess
+                //        ? new PlaylistItemViewModel(item.Data)
+                //        : new PlaylistItemViewModel(
+                //            path: item.Data.Path
+                //        );
 
-                    _playlistViewModel.PlaylistItems.Add(itemViewModel);
-                }
+                //    _playlistViewModel.PlaylistItems.Add(itemViewModel);
+                //}
             }
             catch (Exception)
             {

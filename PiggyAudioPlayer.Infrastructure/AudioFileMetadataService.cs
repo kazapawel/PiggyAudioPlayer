@@ -1,5 +1,6 @@
 ﻿using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Models;
+using System.IO;
 using TagLib.Matroska;
 
 namespace PiggyAudioPlayer.Infrastructure
@@ -32,203 +33,238 @@ namespace PiggyAudioPlayer.Infrastructure
 
         public ServiceResult<AudioFileMetadata> GetAudioFileMetadata(string path)
         {
-            try
-            {
-                var tags = TagLib.File.Create(path);
+            throw new NotImplementedException();
+            //try
+            //{
+            //    var tags = TagLib.File.Create(path);
 
-                if (tags is null)
-                {
-                    return ServiceResult<AudioFileMetadata>.Failure(
-                        errorMessage: "No metadata."
-                    );
-                }
+            //    if (tags is null)
+            //    {
+            //        return ServiceResult<AudioFileMetadata>.Failure(
+            //            errorMessage: "No metadata."
+            //        );
+            //    }
 
-                var metadata = new AudioFileMetadata(
-                    path: path,
-                    fileName: Path.GetFileName(path),
-                    title: tags.Tag.Title,
-                    artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
-                    album: tags.Tag.Album,
-                    duration: tags.Properties.Duration,
-                    description: tags.Properties.Description,
-                    audioChannels: tags.Properties.AudioChannels,
-                    audioSampleRate: tags.Properties.AudioSampleRate,
-                    audioBitrate: tags.Properties.AudioBitrate,
-                    bitsPerSample: tags.Properties.BitsPerSample);
+            //    var metadata = new AudioFileMetadata(
+            //        path: path,
+            //        fileName: Path.GetFileName(path),
+            //        title: tags.Tag.Title,
+            //        artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
+            //        album: tags.Tag.Album,
+            //        duration: tags.Properties.Duration,
+            //        description: tags.Properties.Description,
+            //        audioChannels: tags.Properties.AudioChannels,
+            //        audioSampleRate: tags.Properties.AudioSampleRate,
+            //        audioBitrate: tags.Properties.AudioBitrate,
+            //        bitsPerSample: tags.Properties.BitsPerSample);
 
-                return ServiceResult<AudioFileMetadata>.Success(
-                    data: metadata
-                );
-            }
-            catch (Exception e)
-            {
-                return ServiceResult<AudioFileMetadata>.Failure(
-                    errorMessage: "Exception while getting metadata",
-                    errorData: e.GetBaseException().Message // TO DO:
-                );
-            }
+            //    return ServiceResult<AudioFileMetadata>.Success(
+            //        data: metadata
+            //    );
+            //}
+            //catch (Exception e)
+            //{
+            //    return ServiceResult<AudioFileMetadata>.Failure(
+            //        errorMessage: "Exception while getting metadata",
+            //        errorData: e.GetBaseException().Message // TO DO:
+            //    );
+            //}
         }
 
-        public List<ServiceResult<AudioFileMetadata>> GetAudioFilesMetadata(IEnumerable<string> paths)
+        public Task<ServiceResult<AudioFileMetadata>> GetAudioFileMetadataAsync(string path)
         {
-            var result = new List<ServiceResult<AudioFileMetadata>>();
+            throw new NotImplementedException();
+        }
+
+        //public List<ServiceResult<AudioFileMetadata>> GetAudioFilesMetadata(IEnumerable<string> paths)
+        //{
+        //    var result = new List<ServiceResult<AudioFileMetadata>>();
+
+        //    foreach (var path in paths)
+        //    {
+        //        result.Add(GetAudioFileMetadata(path));
+        //    }
+
+        //    return result;
+        //}
+
+        //public async Task<ServiceResult<AudioFileMetadata>> GetAudioFileMetadataAsync(string path)
+        //{
+        //    try
+        //    {
+        //        var tags = await Task.Run(() => TagLib.File.Create(path));
+
+        //        if (tags is null)
+        //        {
+        //            return ServiceResult<AudioFileMetadata>.Failure(
+        //                errorMessage: "No metadata"
+        //            );
+        //        }
+
+        //        var metadata = new AudioFileMetadata(
+        //            path: path,
+        //            fileName: Path.GetFileName(path),
+        //            title: tags.Tag.Title,
+        //            artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
+        //            album: tags.Tag.Album,
+        //            duration: tags.Properties.Duration,
+        //            description: tags.Properties.Description,
+        //            audioChannels: tags.Properties.AudioChannels,
+        //            audioSampleRate: tags.Properties.AudioSampleRate,
+        //            audioBitrate: tags.Properties.AudioBitrate,
+        //            bitsPerSample: tags.Properties.BitsPerSample);
+
+        //        return ServiceResult<AudioFileMetadata>.Success(
+        //            data: metadata
+        //        );
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        return ServiceResult<AudioFileMetadata>.Failure(
+        //            errorMessage: "Exception while getting metadata",
+        //            errorData: e // TO DO:
+        //        );
+        //    }
+        //}
+
+        //public async Task<List<ServiceResult<AudioFileMetadata>>> GetAudioFilesAsync(IEnumerable<string> paths)
+        //{
+
+        //    //return await Task.Run(() => GetAudioFilesMetadata(paths));
+
+
+        //    // ========================================
+        //    //var semaphore = new SemaphoreSlim(Environment.ProcessorCount);
+
+        //    //var tasks = paths.Select(async path =>
+        //    //{
+        //    //    await semaphore.WaitAsync();
+
+        //    //    try
+        //    //    {
+        //    //        return await GetAudioFileMetadataAsync(path);
+        //    //    }
+        //    //    finally
+        //    //    {
+        //    //        semaphore.Release();
+        //    //    }
+        //    //});
+
+        //    //var tasks = paths.Select(async path =>
+        //    //{
+        //    //    return await Task.Run(() => GetMetadata(path));
+        //    //});
+
+        //    //var results = await Task.WhenAll(tasks);
+
+        //    //return [.. results];
+        //}
+
+        public List<AudioFileResult> GetAudioFiles(IEnumerable<string> paths)
+        {
+            var result = new List<AudioFileResult>();
+            var subDirs = new List<string>();
 
             foreach (var path in paths)
             {
-                result.Add(GetAudioFileMetadata(path));
+                // path is invalid
+                if (!Path.Exists(path))
+                {
+                    var file = new AudioFile(
+                        Path: path,
+                        FileName: path
+                    );
+
+                    result.Add(AudioFileResult.Failure(
+                        data: file,
+                        context: new AudioFileResult.AudioFileFailureContext(
+                            Reason: AudioFileResult.AudioFileMetadataFailureReason.PathNotExists,
+                            Error: "Path do not exists"
+                        )
+                    ));
+                    
+                    continue;
+                }
+
+                // path is directory
+                if (Directory.Exists(path))
+                {
+                    subDirs.Add(path);
+                }
+
+                // first - files from this directory
+                else
+                {
+                    var file = new AudioFile(
+                        Path: path,
+                        FileName: Path.GetFileName(path)
+                    );
+
+                    result.Add(AudioFileResult.Success(file));
+                }
+            }
+
+            // files from subdirectories
+            foreach (var subDir in subDirs)
+            {
+                try
+                {
+                    // gets all items from this subdirectory and it's subdirectories
+                    var all = Directory.GetFileSystemEntries(subDir);
+                    result.AddRange(GetAudioFiles(all));
+                }
+                catch (Exception)
+                {
+                    // do not add content of this directory
+                }
             }
 
             return result;
         }
 
-        public async Task<ServiceResult<AudioFileMetadata>> GetAudioFileMetadataAsync(string path)
+        public async Task<List<AudioFileResult>> GetAudioFilesAsync(IEnumerable<string> paths)
         {
-            try
-            {
-                var tags = await Task.Run(() => TagLib.File.Create(path));
-
-                if (tags is null)
-                {
-                    return ServiceResult<AudioFileMetadata>.Failure(
-                        errorMessage: "No metadata"
-                    );
-                }
-
-                var metadata = new AudioFileMetadata(
-                    path: path,
-                    fileName: Path.GetFileName(path),
-                    title: tags.Tag.Title,
-                    artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
-                    album: tags.Tag.Album,
-                    duration: tags.Properties.Duration,
-                    description: tags.Properties.Description,
-                    audioChannels: tags.Properties.AudioChannels,
-                    audioSampleRate: tags.Properties.AudioSampleRate,
-                    audioBitrate: tags.Properties.AudioBitrate,
-                    bitsPerSample: tags.Properties.BitsPerSample);
-
-                return ServiceResult<AudioFileMetadata>.Success(
-                    data: metadata
-                );
-            }
-            catch (Exception e)
-            {
-                return ServiceResult<AudioFileMetadata>.Failure(
-                    errorMessage: "Exception while getting metadata",
-                    errorData: e // TO DO:
-                );
-            }
+            return await Task.Run(() => GetAudioFiles(paths));
         }
 
-        public async Task<List<ServiceResult<AudioFileMetadata>>> GetAudioFilesMetadataAsync(IEnumerable<string> paths)
-        {
+        //private ServiceResult<AudioFileMetadata> GetMetadata(string path)
+        //{
+        //    try
+        //    {
+        //        var tags = TagLib.File.Create(path);
 
-            return await Task.Run(() => GetAudioFilesMetadata(paths));
+        //        if (tags is null)
+        //        {
+        //            return ServiceResult<AudioFileMetadata>.Failure(
+        //                errorMessage: "No metadata"
+        //            );
+        //        }
 
+        //        var metadata = new AudioFileMetadata(
+        //            path: path,
+        //            fileName: Path.GetFileName(path),
+        //            title: tags.Tag.Title,
+        //            artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
+        //            album: tags.Tag.Album,
+        //            duration: tags.Properties.Duration,
+        //            description: tags.Properties.Description,
+        //            audioChannels: tags.Properties.AudioChannels,
+        //            audioSampleRate: tags.Properties.AudioSampleRate,
+        //            audioBitrate: tags.Properties.AudioBitrate,
+        //            bitsPerSample: tags.Properties.BitsPerSample);
 
-            // ========================================
-            //var semaphore = new SemaphoreSlim(Environment.ProcessorCount);
-
-            //var tasks = paths.Select(async path =>
-            //{
-            //    await semaphore.WaitAsync();
-
-            //    try
-            //    {
-            //        return await GetAudioFileMetadataAsync(path);
-            //    }
-            //    finally
-            //    {
-            //        semaphore.Release();
-            //    }
-            //});
-
-            //var tasks = paths.Select(async path =>
-            //{
-            //    return await Task.Run(() => GetMetadata(path));
-            //});
-
-            //var results = await Task.WhenAll(tasks);
-
-            //return [.. results];
-        }
-
-        private string[] GetAll(IEnumerable<string> paths)
-        {
-            var result = new List<ServiceResult<AudioFileMetadata>>();
-
-            // first files from root directory then from subdirectories
-            foreach (var path in paths)
-            {
-                if (!Path.Exists(path))
-                {
-                    var file = new AudioFileMetadata(
-                        path:  path,
-                    );
-
-                    result.Add(ServiceResult.Failure(
-                        
-                        )
-                }
-                    continue;
-
-                if (Directory.Exists(path))
-                {
-                    // TO DO: what if exception happens here?
-                    // gets all items from this directory and it's subdirectories
-                    foreach (var file in GetAll(Directory.GetFileSystemEntries(path)))
-                    {
-                        //if (_extensions.Contains(Path.GetExtension(file)))
-                        files.Add(file);
-                    }
-                }
-
-                // if no directory just add files
-                else
-                    files.Add(path);
-            }
-
-            return [.. files];
-        }
-
-        private ServiceResult<AudioFileMetadata> GetMetadata(string path)
-        {
-            try
-            {
-                var tags = TagLib.File.Create(path);
-
-                if (tags is null)
-                {
-                    return ServiceResult<AudioFileMetadata>.Failure(
-                        errorMessage: "No metadata"
-                    );
-                }
-
-                var metadata = new AudioFileMetadata(
-                    path: path,
-                    fileName: Path.GetFileName(path),
-                    title: tags.Tag.Title,
-                    artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
-                    album: tags.Tag.Album,
-                    duration: tags.Properties.Duration,
-                    description: tags.Properties.Description,
-                    audioChannels: tags.Properties.AudioChannels,
-                    audioSampleRate: tags.Properties.AudioSampleRate,
-                    audioBitrate: tags.Properties.AudioBitrate,
-                    bitsPerSample: tags.Properties.BitsPerSample);
-
-                return ServiceResult<AudioFileMetadata>.Success(
-                    data: metadata
-                );
-            }
-            catch (Exception e)
-            {
-                return ServiceResult<AudioFileMetadata>.Failure(
-                    errorMessage: "Exception while getting metadata",
-                    errorData: e // TO DO:
-                );
-            }
-        }
+        //        return ServiceResult<AudioFileMetadata>.Success(
+        //            data: metadata
+        //        );
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        return ServiceResult<AudioFileMetadata>.Failure(
+        //            errorMessage: "Exception while getting metadata",
+        //            errorData: e // TO DO:
+        //        );
+        //    }
+        //}
         //private async Task<TagLib.File> GetMetadataAsync(string path)
         //{
         //    try

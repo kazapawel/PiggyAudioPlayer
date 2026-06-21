@@ -10,18 +10,18 @@ namespace PiggyAudioPlayer.Core.ViewModels
     {
         #region PRIVATE MEMBERS
 
-        private readonly AudioFileMetadata _model;
+        private readonly AudioFile _model;
         private bool isPlaying;
 
         #endregion
         #region PUBLIC PROPERTIES
 
+        public string Title => _model.Metadata is null  ? _model.FileName : _model.Metadata.Title;
+        public string Artist => _model.Metadata is null ? _model.FileName : _model.Metadata.Artist;
         public bool IsCorrupted { get; init; } //_model.IsCorrupted;
-        public string Artist { get; init; } //_model.IsCorrupted ? _model.ErrorMessage : _model.Artist ?? _model.Path;
         public string Album { get; init; } //_model.Album ?? string.Empty;
         public string Path { get; init; } // _model.Path;
         public string TimeTotal { get; init; }
-        public string Title { get; init; }
         //{
         //    get
         //    {
@@ -58,23 +58,18 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// <summary>
         ///     Default constructor.
         /// </summary>
-        public PlaylistItemViewModel(AudioFileMetadata model)
-        {
-            IsCorrupted = false;
-            Artist = model.IsCorrupted ? model.ErrorMessage : model.Artist ?? model.Path;
-            Album  = model.Album ?? string.Empty;
-            Path = model.Path;
-            TimeTotal = $"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
-            Title = model.Title ?? model.FileName ?? "-";
-        }
-
         public PlaylistItemViewModel(
-            string path
-            )
+            AudioFile model,
+            bool isCorrupted
+        )
         {
-            IsCorrupted = true;
-            Title = path;
-            Path = path;
+            _model = model;
+            IsCorrupted = isCorrupted;
+            //Artist = model.Metadata.Artist ?? model.Path;
+            //Album  = model.Album ?? string.Empty;
+            //Path = model.Path;
+            //TimeTotal = $"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
+            //Title = model.Title ?? model.FileName ?? "-";
         }
     }
 }

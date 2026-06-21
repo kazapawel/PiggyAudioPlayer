@@ -5,6 +5,7 @@ public interface IAudioFileMetadataService
 {
     ServiceResult<AudioFileMetadata> GetAudioFileMetadata(string path);
     Task<ServiceResult<AudioFileMetadata>> GetAudioFileMetadataAsync(string path);
-    List<ServiceResult<AudioFileMetadata>> GetAudioFilesMetadata(IEnumerable<string> paths);
-    Task<List<ServiceResult<AudioFileMetadata>>> GetAudioFilesMetadataAsync(IEnumerable<string> paths);
+    
+    List<AudioFileResult> GetAudioFiles(IEnumerable<string> paths);
+    Task<List<AudioFileResult>> GetAudioFilesAsync(IEnumerable<string> paths);
 }

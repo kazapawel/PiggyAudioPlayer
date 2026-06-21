@@ -31,23 +31,22 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             {
                 _playlistViewModel.IsBusy = true;
 
-                var supportedFiles = await _fileEnumerator.GetSupportedFilesAsync(paths);
-                
-                if (supportedFiles is null || supportedFiles.Length == 0)
-                    return;
+                //var supportedFiles = await _fileEnumerator.GetSupportedFilesAsync(paths);
 
-                //var results = _metadataService.GetAudioFilesMetadata(supportedFiles);
-                var results = await Task.Run(() => _metadataService.GetAudioFilesMetadata(supportedFiles));
+                //if (supportedFiles is null || supportedFiles.Length == 0)
+                //    return;
 
-                //var results = await _metadataService.GetAudioFilesMetadataAsync(supportedFiles);
+                //var results = await Task.Run(() => _metadataService.GetAudioFiles(supportedFiles));
+
+
+                //var results = _metadataService.GetAudioFiles(paths);
+                var results = await _metadataService.GetAudioFilesAsync(paths);
 
                 foreach (var item in results)
                 {
                     var itemViewModel = item.IsSuccess
-                        ? new PlaylistItemViewModel(item.Data)
-                        : new PlaylistItemViewModel(
-                            path: item.Data.Path
-                        );
+                        ? new PlaylistItemViewModel(item.Data, false)
+                        : new PlaylistItemViewModel(item.Data, true);
 
                     _playlistViewModel.PlaylistItems.Add(itemViewModel);
                 }

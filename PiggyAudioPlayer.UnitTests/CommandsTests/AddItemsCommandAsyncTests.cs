@@ -92,7 +92,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             extensionProvider.Setup(x => x.SupportedFileExtensions).Returns(supportedExtensions);
 
             var metadataRepository = new Mock<IAudioFileMetadataService>();
-            metadataRepository.Setup(x => x.GetAudioFilesMetadataAsync(It.IsAny<IEnumerable<string>>()))
+            metadataRepository.Setup(x => x.GetAudioFilesAsync(It.IsAny<IEnumerable<string>>()))
                 .ReturnsAsync((IEnumerable<string> paths) => paths.Select(p => new AudioFileMetadata(path: p, fileName: "ech")).ToList());
 
             var playlistViewModel = new Mock<IPlaylist<PlaylistItemViewModel>>();

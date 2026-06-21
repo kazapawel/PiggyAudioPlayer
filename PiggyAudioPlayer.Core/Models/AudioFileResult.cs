@@ -25,10 +25,9 @@
         ) => new(false, data, context);
 
         public sealed record AudioFileFailureContext(
-            string Path,
-            string Error,
             AudioFileMetadataFailureReason Reason,
-            object? Metadata
+            string Error,
+            object? Metadata = default
         );
 
         public enum AudioFileMetadataFailureReason
