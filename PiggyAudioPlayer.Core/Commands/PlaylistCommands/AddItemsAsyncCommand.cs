@@ -8,12 +8,12 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     public class AddItemsAsyncCommand : CommandBaseAsync
     {
         private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
-        private readonly IAudioFileMetadataService _metadataService;
+        private readonly IAudioFileService _metadataService;
         private readonly IFileEnumerator _fileEnumerator;
 
         public AddItemsAsyncCommand(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
-            IAudioFileMetadataService metadataService,
+            IAudioFileService metadataService,
             IFileEnumerator fileEnumerator
         )
         {

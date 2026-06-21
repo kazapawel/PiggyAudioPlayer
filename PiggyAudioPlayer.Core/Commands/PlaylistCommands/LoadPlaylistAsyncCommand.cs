@@ -9,14 +9,14 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IPlaylistRepository _playlistRepository;
-        private readonly IAudioFileMetadataService _metadataService;
+        private readonly IAudioFileService _metadataService;
         private readonly IPlaylistSettingsProvider _playlistSettings;
         private readonly IFileEnumerator _fileEnumerator;
 
         public LoadPlaylistAsyncCommand(
             PlaylistViewModel viewModel,
             IPlaylistRepository playlistRepository,
-            IAudioFileMetadataService metadataService,
+            IAudioFileService metadataService,
             IFileEnumerator fileEnumerator,
             IPlaylistSettingsProvider playlistSettings
         )

@@ -16,7 +16,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         #region PrivateFields
 
         private readonly IPlaylistRepository _playlistRepository;
-        private readonly IAudioFileMetadataService _metadataRepository;
+        private readonly IAudioFileService _metadataRepository;
         private readonly IPlaylistSettingsProvider _playlistSettings;
         private readonly AudioPlayerEventService _eventService;
         private readonly AudioProviderStore _audioProvider;
@@ -134,7 +134,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// </summary>
         public PlaylistViewModel(
             IPlaylistRepository playlistRepository,
-            IAudioFileMetadataService metadataRepository,
+            IAudioFileService metadataRepository,
             IPlaylistSettingsProvider playlistSettings,
             AudioProviderStore audioProvider,
             IFileEnumerator fileEnumerator,

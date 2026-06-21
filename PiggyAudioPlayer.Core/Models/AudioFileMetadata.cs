@@ -2,6 +2,19 @@
 {
     public record AudioFileMetadata
     {
+        public AudioFileMetadata(string title, string artist, string album, TimeSpan duration, string description, int audioChannels, int audioSampleRate, int audioBitrate, int bitsPerSample)
+        {
+            Title = title;
+            Artist = artist;
+            Album = album;
+            Duration = duration;
+            Description = description;
+            AudioChannels = audioChannels;
+            AudioSampleRate = audioSampleRate;
+            AudioBitrate = audioBitrate;
+            BitsPerSample = bitsPerSample;
+        }
+
         /// <summary>
         ///     Audio's title. If title is not set gets file's name.
         /// </summary>

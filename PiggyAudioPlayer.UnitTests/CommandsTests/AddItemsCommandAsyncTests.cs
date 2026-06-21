@@ -40,7 +40,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         public async Task Execute_WhenParameterIsNotIEnumerableString_DoesNothing()
         {
             // arrange
-            var repository = new Mock<IAudioFileMetadataService>();
+            var repository = new Mock<IAudioFileService>();
             var fileEnumerator = new Mock<IFileEnumerator>();
             var extensionProvider = new Mock<ISupportedFileExtensionProvider>();
 
@@ -91,7 +91,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var extensionProvider = new Mock<ISupportedFileExtensionProvider>();
             extensionProvider.Setup(x => x.SupportedFileExtensions).Returns(supportedExtensions);
 
-            var metadataRepository = new Mock<IAudioFileMetadataService>();
+            var metadataRepository = new Mock<IAudioFileService>();
             metadataRepository.Setup(x => x.GetAudioFilesAsync(It.IsAny<IEnumerable<string>>()))
                 .ReturnsAsync((IEnumerable<string> paths) => paths.Select(p => new AudioFileMetadata(path: p, fileName: "ech")).ToList());
 

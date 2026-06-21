@@ -1,11 +1,9 @@
 ﻿using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Models;
-using System.IO;
-using TagLib.Matroska;
 
 namespace PiggyAudioPlayer.Infrastructure
 {
-    public class AudioFileMetadataService : IAudioFileMetadataService
+    public class AudioFileService : IAudioFileService
     {
         // TO DO: inject via ctor
         private readonly HashSet<string> _extensions =
@@ -30,6 +28,145 @@ namespace PiggyAudioPlayer.Infrastructure
                 ".3gp2",
                 ".3gpp"
             ];
+
+        public async Task<List<AudioFileResult>> GetAudioFilesAsync(IEnumerable<string> paths)
+        {
+            return await Task.Run(() => GetAudioFiles(paths));
+        }
+
+        private List<AudioFileResult> GetAudioFiles(IEnumerable<string> paths)
+        {
+            var result = new List<AudioFileResult>();
+            var subDirs = new List<string>();
+
+            foreach (var path in paths)
+            {
+                // path is invalid
+                if (!Path.Exists(path))
+                {
+                    var file = new AudioFile(
+                        Path: path,
+                        FileName: path
+                    );
+
+                    result.Add(AudioFileResult.Failure(
+                        data: file,
+                        context: new AudioFileResult.AudioFileFailureContext(
+                            Reason: AudioFileResult.AudioFileMetadataFailureReason.PathNotExists,
+                            Error: "Path do not exists"
+                        )
+                    ));
+
+                    continue;
+                }
+
+                if (Directory.Exists(path))
+                {
+                    subDirs.Add(path);
+                }
+
+                else
+                {
+                    try
+                    {
+                        if (!_extensions.Contains(Path.GetExtension(path)))
+                        {
+                            var file = new AudioFile(
+                                Path: path,
+                                FileName: Path.GetFileName(path)
+                            );
+
+                            result.Add(AudioFileResult.Failure(
+                                data: file,
+                                context: new AudioFileResult.AudioFileFailureContext(
+                                    Reason: AudioFileResult.AudioFileMetadataFailureReason.FileTypeNotSupported,
+                                    Error: "File type not supported."
+                                )
+                            ));
+
+                            continue;
+                        }
+
+                        var tags = TagLib.File.Create(path);
+
+                        if (tags is null)
+                        {
+                            var file = new AudioFile(
+                                Path: path,
+                                FileName: Path.GetFileName(path)
+                            );
+
+                            result.Add(AudioFileResult.Failure(
+                                data: file,
+                                context: new AudioFileResult.AudioFileFailureContext(
+                                    Reason: AudioFileResult.AudioFileMetadataFailureReason.NoMetadata,
+                                    Error: "No metadata"
+                                )
+                            ));
+                        }
+                        else
+                        {
+                            var metadata = new AudioFileMetadata(
+                                title: tags.Tag.Title,
+                                artist: tags.Tag.Performers.Length > 0 ? tags.Tag.Performers[0] : null, // check here for more
+                                album: tags.Tag.Album,
+                                duration: tags.Properties.Duration,
+                                description: tags.Properties.Description,
+                                audioChannels: tags.Properties.AudioChannels,
+                                audioSampleRate: tags.Properties.AudioSampleRate,
+                                audioBitrate: tags.Properties.AudioBitrate,
+                                bitsPerSample: tags.Properties.BitsPerSample
+                            );
+
+                            var file = new AudioFile(
+                                Path: path,
+                                FileName: Path.GetFileName(path),
+                                Metadata: metadata
+                            );
+
+                            result.Add(AudioFileResult.Success(file));
+                        }
+
+
+                    }
+                    catch(Exception e)
+                    {
+                        var file = new AudioFile(
+                                Path: path,
+                                FileName: Path.GetFileName(path)
+                            );
+
+                        result.Add(AudioFileResult.Failure(
+                                data: file,
+                                context: new AudioFileResult.AudioFileFailureContext(
+                                    Reason: AudioFileResult.AudioFileMetadataFailureReason.Exception,
+                                    Error: e.GetBaseException().Message,
+                                    Metadata: e
+                                )
+                            ));
+                    }
+
+                }
+            }
+
+            // files from subdirectories
+            foreach (var subDir in subDirs)
+            {
+                try
+                {
+                    // gets all items from this subdirectory and it's subdirectories
+                    var all = Directory.GetFileSystemEntries(subDir);
+                    result.AddRange(GetAudioFiles(all));
+                }
+                catch (Exception)
+                {
+                    // do not add content of this directory
+                }
+            }
+
+            return result;
+        }
+
 
         public ServiceResult<AudioFileMetadata> GetAudioFileMetadata(string path)
         {
@@ -160,72 +297,7 @@ namespace PiggyAudioPlayer.Infrastructure
         //    //return [.. results];
         //}
 
-        public List<AudioFileResult> GetAudioFiles(IEnumerable<string> paths)
-        {
-            var result = new List<AudioFileResult>();
-            var subDirs = new List<string>();
 
-            foreach (var path in paths)
-            {
-                // path is invalid
-                if (!Path.Exists(path))
-                {
-                    var file = new AudioFile(
-                        Path: path,
-                        FileName: path
-                    );
-
-                    result.Add(AudioFileResult.Failure(
-                        data: file,
-                        context: new AudioFileResult.AudioFileFailureContext(
-                            Reason: AudioFileResult.AudioFileMetadataFailureReason.PathNotExists,
-                            Error: "Path do not exists"
-                        )
-                    ));
-                    
-                    continue;
-                }
-
-                // path is directory
-                if (Directory.Exists(path))
-                {
-                    subDirs.Add(path);
-                }
-
-                // first - files from this directory
-                else
-                {
-                    var file = new AudioFile(
-                        Path: path,
-                        FileName: Path.GetFileName(path)
-                    );
-
-                    result.Add(AudioFileResult.Success(file));
-                }
-            }
-
-            // files from subdirectories
-            foreach (var subDir in subDirs)
-            {
-                try
-                {
-                    // gets all items from this subdirectory and it's subdirectories
-                    var all = Directory.GetFileSystemEntries(subDir);
-                    result.AddRange(GetAudioFiles(all));
-                }
-                catch (Exception)
-                {
-                    // do not add content of this directory
-                }
-            }
-
-            return result;
-        }
-
-        public async Task<List<AudioFileResult>> GetAudioFilesAsync(IEnumerable<string> paths)
-        {
-            return await Task.Run(() => GetAudioFiles(paths));
-        }
 
         //private ServiceResult<AudioFileMetadata> GetMetadata(string path)
         //{
