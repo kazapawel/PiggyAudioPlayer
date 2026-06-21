@@ -6,6 +6,30 @@ namespace PiggyAudioPlayer.Infrastructure
 {
     public class AudioFileMetadataService : IAudioFileMetadataService
     {
+        // TO DO: inject via ctor
+        private readonly HashSet<string> _extensions =
+            [
+                ".mp3",
+                ".wav",
+                ".aiff",
+                ".sami",
+                ".smi",
+                ".m4a",
+                ".m4v",
+                ".mov",
+                ".mp4",
+                ".avi",
+                ".aac",
+                ".adts",
+                ".asf",
+                ".wma",
+                ".wmv",
+                ".3g2",
+                ".3gp",
+                ".3gp2",
+                ".3gpp"
+            ];
+
         public ServiceResult<AudioFileMetadata> GetAudioFileMetadata(string path)
         {
             try
@@ -129,7 +153,43 @@ namespace PiggyAudioPlayer.Infrastructure
             //return [.. results];
         }
 
+        private string[] GetAll(IEnumerable<string> paths)
+        {
+            var result = new List<ServiceResult<AudioFileMetadata>>();
 
+            // first files from root directory then from subdirectories
+            foreach (var path in paths)
+            {
+                if (!Path.Exists(path))
+                {
+                    var file = new AudioFileMetadata(
+                        path:  path,
+                    );
+
+                    result.Add(ServiceResult.Failure(
+                        
+                        )
+                }
+                    continue;
+
+                if (Directory.Exists(path))
+                {
+                    // TO DO: what if exception happens here?
+                    // gets all items from this directory and it's subdirectories
+                    foreach (var file in GetAll(Directory.GetFileSystemEntries(path)))
+                    {
+                        //if (_extensions.Contains(Path.GetExtension(file)))
+                        files.Add(file);
+                    }
+                }
+
+                // if no directory just add files
+                else
+                    files.Add(path);
+            }
+
+            return [.. files];
+        }
 
         private ServiceResult<AudioFileMetadata> GetMetadata(string path)
         {
