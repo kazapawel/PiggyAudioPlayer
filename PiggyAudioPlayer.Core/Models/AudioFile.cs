@@ -1,6 +1,6 @@
 ﻿namespace PiggyAudioPlayer.Core.Models
 {
-    public record AudioFile(string Path, string FileName, AudioFileMetadata? Metadata = default);
+    public record AudioFile(string Path, string? FileName = default, AudioFileMetadata? Metadata = default);
     //{
     //    /// <summary>
     //    ///     Audio file's full path.

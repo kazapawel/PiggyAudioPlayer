@@ -55,21 +55,22 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         #endregion
 
-        /// <summary>
-        ///     Default constructor.
-        /// </summary>
-        public PlaylistItemViewModel(
-            AudioFile model,
-            bool isCorrupted
-        )
+        public PlaylistItemViewModel(AudioFile model)
         {
             _model = model;
-            IsCorrupted = isCorrupted;
             //Artist = model.Metadata.Artist ?? model.Path;
             //Album  = model.Album ?? string.Empty;
             //Path = model.Path;
             //TimeTotal = $"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
             //Title = model.Title ?? model.FileName ?? "-";
+        }
+
+        public PlaylistItemViewModel(
+            AudioFile model,
+            string? message = default
+        )
+        {
+            IsCorrupted = true;
         }
     }
 }

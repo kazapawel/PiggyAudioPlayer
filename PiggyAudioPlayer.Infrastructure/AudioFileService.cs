@@ -29,12 +29,7 @@ namespace PiggyAudioPlayer.Infrastructure
                 ".3gpp"
             ];
 
-        public async Task<List<AudioFileResult>> GetAudioFilesAsync(IEnumerable<string> paths)
-        {
-            return await Task.Run(() => GetAudioFiles(paths));
-        }
-
-        private List<AudioFileResult> GetAudioFiles(IEnumerable<string> paths)
+        public List<AudioFileResult> GetAudioFiles(IEnumerable<string> paths)
         {
             var result = new List<AudioFileResult>();
             var subDirs = new List<string>();
@@ -44,15 +39,12 @@ namespace PiggyAudioPlayer.Infrastructure
                 // path is invalid
                 if (!Path.Exists(path))
                 {
-                    var file = new AudioFile(
-                        Path: path,
-                        FileName: path
-                    );
+                    var file = new AudioFile(Path: path);
 
                     result.Add(AudioFileResult.Failure(
                         data: file,
                         context: new AudioFileResult.AudioFileFailureContext(
-                            Reason: AudioFileResult.AudioFileMetadataFailureReason.PathNotExists,
+                            Reason: AudioFileResult.AudioFileMetadataFailureReason.PathNotFound,
                             Error: "Path do not exists"
                         )
                     ));
@@ -132,20 +124,19 @@ namespace PiggyAudioPlayer.Infrastructure
                     catch(Exception e)
                     {
                         var file = new AudioFile(
-                                Path: path,
-                                FileName: Path.GetFileName(path)
-                            );
+                            Path: path,
+                            FileName: Path.GetFileName(path)
+                        );
 
                         result.Add(AudioFileResult.Failure(
-                                data: file,
-                                context: new AudioFileResult.AudioFileFailureContext(
-                                    Reason: AudioFileResult.AudioFileMetadataFailureReason.Exception,
-                                    Error: e.GetBaseException().Message,
-                                    Metadata: e
-                                )
-                            ));
+                            data: file,
+                            context: new AudioFileResult.AudioFileFailureContext(
+                                Reason: AudioFileResult.AudioFileMetadataFailureReason.Exception,
+                                Error: e.GetBaseException().Message,
+                                Metadata: e
+                            )
+                        ));
                     }
-
                 }
             }
 
@@ -158,7 +149,7 @@ namespace PiggyAudioPlayer.Infrastructure
                     var all = Directory.GetFileSystemEntries(subDir);
                     result.AddRange(GetAudioFiles(all));
                 }
-                catch (Exception)
+                catch
                 {
                     // do not add content of this directory
                 }
@@ -166,7 +157,6 @@ namespace PiggyAudioPlayer.Infrastructure
 
             return result;
         }
-
 
         public ServiceResult<AudioFileMetadata> GetAudioFileMetadata(string path)
         {

@@ -2,6 +2,7 @@
 using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
+using static PiggyAudioPlayer.Core.Models.AudioFileResult;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
@@ -9,56 +10,53 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
         private readonly IAudioFileService _metadataService;
-        private readonly IFileEnumerator _fileEnumerator;
 
         public AddItemsAsyncCommand(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
-            IAudioFileService metadataService,
-            IFileEnumerator fileEnumerator
+            IAudioFileService metadataService
         )
         {
             _playlistViewModel = playlistViewModel;
             _metadataService = metadataService;
-            _fileEnumerator = fileEnumerator;
         }
 
         public override async Task ExecuteAsync(object parameter)
         {
-            if (parameter is not IEnumerable<string> paths) 
+            if (parameter is not IEnumerable<string> paths)
+            {
                 return;
+            }
 
             try
             {
                 _playlistViewModel.IsBusy = true;
 
-                //var supportedFiles = await _fileEnumerator.GetSupportedFilesAsync(paths);
-
-                //if (supportedFiles is null || supportedFiles.Length == 0)
-                //    return;
-
-                //var results = await Task.Run(() => _metadataService.GetAudioFiles(supportedFiles));
-
-
-                //var results = _metadataService.GetAudioFiles(paths);
-                var results = await _metadataService.GetAudioFilesAsync(paths);
+                var results = await Task.Run(() => _metadataService.GetAudioFiles(paths));
 
                 foreach (var item in results)
                 {
-                    var itemViewModel = item.IsSuccess
-                        ? new PlaylistItemViewModel(item.Data, false)
-                        : new PlaylistItemViewModel(item.Data, true);
-
-                    _playlistViewModel.PlaylistItems.Add(itemViewModel);
+                    if (item.IsSuccess)
+                    {
+                        _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item.Data));
+                    }
+                    else
+                    {
+                        // move this to mapper and remove mapping from PlaylistItemViewModel
+                        var playlistItem = item.FailureContext.Reason switch
+                        {
+                            AudioFileMetadataFailureReason.NoMetadata => new PlaylistItemViewModel(item.Data),
+                            _ => new PlaylistItemViewModel(item.Data, item.FailureContext.Error),
+                            // AudioFileMetadataFailureReason.FileTypeNotSupported
+                            // AudioFileMetadataFailureReason.FileTypeNotSupported => new PlaylistItemViewModel(item.Data, item.FailureContext.Error),
+                        };
+                        
+                        _playlistViewModel.PlaylistItems.Add(playlistItem);
+                    }
                 }
-
-                // TO DO: test in future how adding files one by one works
-                //Dispatcher.Invoke(() =>
-                //      _playlistViewModel.PlaylistItems.Add(...)
             }
             catch (Exception e)
             {
                 // TO DO : error service
-                //throw;
             }
             finally
             {

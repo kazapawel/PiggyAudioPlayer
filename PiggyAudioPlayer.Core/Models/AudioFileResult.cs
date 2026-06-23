@@ -33,7 +33,7 @@
         public enum AudioFileMetadataFailureReason
         {
             Exception,
-            PathNotExists,
+            PathNotFound,
             FileTypeNotSupported,
             NoMetadata,
             MetadataCorrupted,
