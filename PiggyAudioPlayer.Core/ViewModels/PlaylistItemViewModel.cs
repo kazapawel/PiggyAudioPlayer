@@ -16,27 +16,13 @@ namespace PiggyAudioPlayer.Core.ViewModels
         #endregion
         #region PUBLIC PROPERTIES
 
-        public string Title => _model.Metadata is null  ? _model.FileName : _model.Metadata.Title;
-        public string Artist => _model.Metadata is null ? _model.FileName : _model.Metadata.Artist;
-        public bool IsCorrupted { get; init; } //_model.IsCorrupted;
-        public string Album { get; init; } //_model.Album ?? string.Empty;
-        public string Path { get; init; } // _model.Path;
-        public string TimeTotal { get; init; }
-        //{
-        //    get
-        //    {
-        //        if (_model.IsCorrupted)
-        //        {
-        //            return _model.FileName
-        //                ?? _model.Title
-        //                ?? "-";
-        //        }
+        public string Title => _model.Metadata is null ? (_model.FileName ?? _model.Path) : (_model.Metadata.Title ?? "-");
+        public string Artist => _model.Metadata is null ? (_model.FileName ?? _model.Path) : _model.Metadata.Artist;
+        public bool IsCorrupted { get; init; }
+        public string Album => _model?.Metadata?.Album ?? string.Empty;
+        public string Path => _model.Path;
+        public string TimeTotal => $"{_model.Metadata?.Duration.Hours * 60 + _model.Metadata?.Duration.Minutes}:{_model.Metadata?.Duration.Seconds:D2}";
 
-        //        return _model.Title
-        //            ?? _model.FileName
-        //            ?? "-";
-        //    }
-        //}
         /// <summary>
         ///     Flag for icon display.
         /// </summary>
@@ -58,18 +44,14 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public PlaylistItemViewModel(AudioFile model)
         {
             _model = model;
-            //Artist = model.Metadata.Artist ?? model.Path;
-            //Album  = model.Album ?? string.Empty;
-            //Path = model.Path;
-            //TimeTotal = $"{model.Duration.Hours * 60 + model.Duration.Minutes}:{model.Duration.Seconds:D2}";
-            //Title = model.Title ?? model.FileName ?? "-";
         }
 
         public PlaylistItemViewModel(
             AudioFile model,
-            string? message = default
+            string error = default
         )
         {
+            _model = model;
             IsCorrupted = true;
         }
     }
