@@ -124,7 +124,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public ICommand RemoveItemsCommand { get; set; }
         public ICommand ClearPlaylistCommand { get; set; }
         public ICommand SavePlaylistCommand { get; set; }
-        public ICommand AddItemsAsyncCommand { get; set; }
+        public ICommand AddItemsCommandAsync { get; set; }
         public ICommand GetPlayingItemIndexCommand { get; set; }
 
         #endregion
@@ -154,7 +154,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
             LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, fileEnumerator, _playlistSettings);
             SavePlaylistCommand = new SavePlaylistAsyncCommand(this, _playlistRepository, _playlistSettings);
-            AddItemsAsyncCommand = new AddItemsAsyncCommand(this, _metadataRepository);
+            AddItemsCommandAsync = new AddItemsCommandAsync(this, _metadataRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
             GetPlayingItemIndexCommand = new GetPlayingItemIndexCommand(this);

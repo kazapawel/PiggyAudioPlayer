@@ -5,7 +5,6 @@ namespace PiggyAudioPlayer.Infrastructure
 {
     public class AudioFileService : IAudioFileService
     {
-        // TO DO: inject via ctor
         private readonly HashSet<string> _extensions =
             [
                 ".mp3",
@@ -118,8 +117,6 @@ namespace PiggyAudioPlayer.Infrastructure
 
                             result.Add(AudioFileResult.Success(file));
                         }
-
-
                     }
                     catch(Exception e)
                     {

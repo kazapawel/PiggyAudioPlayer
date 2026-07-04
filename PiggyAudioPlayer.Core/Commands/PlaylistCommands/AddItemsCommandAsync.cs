@@ -6,12 +6,12 @@ using static PiggyAudioPlayer.Core.Models.AudioFileResult;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
-    public class AddItemsAsyncCommand : CommandBaseAsync
+    public class AddItemsCommandAsync : CommandBaseAsync
     {
         private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
         private readonly IAudioFileService _metadataService;
 
-        public AddItemsAsyncCommand(
+        public AddItemsCommandAsync(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
             IAudioFileService metadataService
         )
