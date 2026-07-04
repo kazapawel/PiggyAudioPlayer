@@ -48,6 +48,7 @@
                 Style="{StaticResource ArtistTextblock}"
                 Margin="2,0,15,1"
                 Text="{Binding Artist,Mode=OneTime}"/>
+
             <!--Grid.Row="1"
                 Background="Yellow"
                 HorizontalAlignment="Left"

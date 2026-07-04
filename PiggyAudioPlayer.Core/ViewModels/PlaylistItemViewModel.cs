@@ -11,18 +11,31 @@ namespace PiggyAudioPlayer.Core.ViewModels
         #region PRIVATE MEMBERS
 
         private readonly AudioFile _model;
+        private readonly string? _errorMessage;
         private bool isPlaying;
 
         #endregion
         #region PUBLIC PROPERTIES
 
-        public string Title => _model.Metadata is null ? (_model.FileName ?? _model.Path) : (_model.Metadata.Title ?? "-");
-        public string Artist => _model.Metadata is null ? (_model.FileName ?? _model.Path) : _model.Metadata.Artist;
-        public bool IsCorrupted { get; init; }
-        public string Album => _model?.Metadata?.Album ?? string.Empty;
+        public string Title => IsCorrupted
+            ? _model.FileName ?? _model.Path
+            : _model.Metadata is null 
+                ? (_model.FileName ?? _model.Path) 
+                : (_model.Metadata.Title ?? _model.FileName ?? _model.Path);
+        
+        public string Artist => IsCorrupted
+            ? _errorMessage ?? "Unknown error"
+            : _model.Metadata is null 
+                ? (_model.FileName ?? _model.Path)
+                : (string.IsNullOrWhiteSpace(_model.Metadata.Artist) 
+                    ? _model.FileName ?? _model.Path
+                    : $"{_model.Metadata.Artist}{(_model.Metadata.Album != null ? $" - {_model.Metadata.Album}" : "")}" ?? _model.FileName ?? "-");
+
+        //public string Album => _model?.Metadata?.Album ?? string.Empty;
         public string Path => _model.Path;
         public string TimeTotal => $"{_model.Metadata?.Duration.Hours * 60 + _model.Metadata?.Duration.Minutes}:{_model.Metadata?.Duration.Seconds:D2}";
-
+        public bool IsCorrupted { get; }
+        
         /// <summary>
         ///     Flag for icon display.
         /// </summary>
@@ -41,18 +54,15 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
         #endregion
 
-        public PlaylistItemViewModel(AudioFile model)
-        {
-            _model = model;
-        }
-
         public PlaylistItemViewModel(
             AudioFile model,
-            string error = default
+            bool isCorrupted = false,
+            string? errorMessage = default
         )
         {
             _model = model;
-            IsCorrupted = true;
+            IsCorrupted = isCorrupted;
+            _errorMessage = errorMessage;
         }
     }
 }

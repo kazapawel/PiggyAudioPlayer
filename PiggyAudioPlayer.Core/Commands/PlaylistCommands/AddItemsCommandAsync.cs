@@ -41,16 +41,14 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                     }
                     else
                     {
-                        // move this to mapper and remove mapping from PlaylistItemViewModel
-                        var playlistItem = item.FailureContext.Reason switch
+                        if (item.FailureContext.Reason != AudioFileMetadataFailureReason.FileTypeNotSupported)
                         {
-                            AudioFileMetadataFailureReason.NoMetadata => new PlaylistItemViewModel(item.Data),
-                            _ => new PlaylistItemViewModel(item.Data, item.FailureContext.Error),
-                            // AudioFileMetadataFailureReason.FileTypeNotSupported
-                            // AudioFileMetadataFailureReason.FileTypeNotSupported => new PlaylistItemViewModel(item.Data, item.FailureContext.Error),
-                        };
-                        
-                        _playlistViewModel.PlaylistItems.Add(playlistItem);
+                            _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(
+                                item.Data,
+                                isCorrupted: true,
+                                item.FailureContext.Error
+                            ));
+                        }
                     }
                 }
             }
@@ -62,7 +60,6 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             {
                 _playlistViewModel.IsBusy = false;
             }
-
         }
     }
 }
