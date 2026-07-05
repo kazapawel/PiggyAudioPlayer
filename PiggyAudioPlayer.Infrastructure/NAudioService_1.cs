@@ -105,5 +105,10 @@ namespace PiggyAudioPlayer.Infrastructure
         {
             AudioEnded?.Invoke();
         }
+
+        public void LoadAudio(string path)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

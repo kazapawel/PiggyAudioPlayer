@@ -38,7 +38,7 @@ namespace PiggyAudioPlayer.Infrastructure
                 if (_audioFileReader is null)
                     return;
 
-                _audioFileReader.Position = (long)(value * _audioFileReader.Length  / 100d);
+                _audioFileReader.Position = (long)(value * _audioFileReader.Length / 100d);
             }
         }
 
@@ -64,7 +64,7 @@ namespace PiggyAudioPlayer.Infrastructure
         /// </summary>
         public void PlayAudio()
         {
-            _stoppedBeforeEnd = false;
+            //_stoppedBeforeEnd = false;
             _outputDevice?.Play();
         }
 
@@ -97,7 +97,7 @@ namespace PiggyAudioPlayer.Infrastructure
             _stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
             _outputDevice?.Stop();
 
-            //DisposeDevices();
+            DisposeDevices();
         }
 
         #endregion
@@ -115,7 +115,7 @@ namespace PiggyAudioPlayer.Infrastructure
             else
             {
                 _stoppedBeforeEnd = false;
-                DisposeDevices();
+                //DisposeDevices();
             }
         }
 
