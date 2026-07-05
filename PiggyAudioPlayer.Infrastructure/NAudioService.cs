@@ -8,8 +8,8 @@ namespace PiggyAudioPlayer.Infrastructure
 
         private readonly NAudioEngine _audioEngine = new();
         private double _volume; // switching between engines requires volume caching
-        //private readonly Queue<NAudioEngineOld> _engines;
-        //private NAudioEngineOld _audioEngine => _engines.Peek();
+        private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
+        private int _version;
 
         #endregion
         #region Properties
@@ -38,16 +38,41 @@ namespace PiggyAudioPlayer.Infrastructure
 
         #endregion
 
+        public async Task LoadAudioAsync(string path)
+        {
+            //var version = Interlocked.Increment(ref _version);
+
+            //await _semaphoreSlim.WaitAsync();
+            //try
+            //{
+            //    if (_version != version)
+            //        return;
+
+            //    await Task.Run(() => LoadAudio(path));
+            //}
+            //finally
+            //{
+            //    _semaphoreSlim.Release();
+            //}
+
+            await Task.Run(() => LoadAudio(path));
+        }
+
         public void LoadAudio(string path)
         {
-            //_audioEngine.StopAudio();
             _audioEngine.Init(path);
             _audioEngine.Volume = _volume;
         }
 
         public void PlayAudio()
         {
-            _audioEngine.PlayAudio();
+            try
+            {
+                _audioEngine.PlayAudio();
+            }
+            catch (Exception e)
+            {
+            }
         }
 
         public void PauseAudio()

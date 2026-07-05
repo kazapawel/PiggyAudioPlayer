@@ -8,10 +8,7 @@ namespace PiggyAudioPlayer.Infrastructure
 
         private WaveOutEvent? _outputDevice;
         private MediaFoundationReader? _audioFileReader;
-
-        private bool _isLoading;
         private bool _stoppedBeforeEnd;
-        //private long _cachedLength; // this is for slightly better performance
 
         #endregion
         #region Properties
@@ -64,7 +61,9 @@ namespace PiggyAudioPlayer.Infrastructure
         /// </summary>
         public void PlayAudio()
         {
-            //_stoppedBeforeEnd = false;
+            if (_outputDevice is null)
+                return;
+
             _outputDevice?.Play();
         }
 
@@ -91,7 +90,7 @@ namespace PiggyAudioPlayer.Infrastructure
         /// </summary>
         public void StopAudio()
         {
-            if (_outputDevice?.PlaybackState == PlaybackState.Stopped)
+            if (_outputDevice is null || _outputDevice?.PlaybackState == PlaybackState.Stopped)
                 return;
 
             _stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
@@ -112,11 +111,8 @@ namespace PiggyAudioPlayer.Infrastructure
                 DisposeDevices();
                 AudioEnded?.Invoke(this, null);
             }
-            else
-            {
-                _stoppedBeforeEnd = false;
-                //DisposeDevices();
-            }
+
+            _stoppedBeforeEnd = false;
         }
 
         /// <summary>
