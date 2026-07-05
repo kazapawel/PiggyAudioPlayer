@@ -6,9 +6,14 @@ namespace PiggyAudioPlayer.Infrastructure
     {
         #region PrivateFields
 
-        private readonly NAudioEngine _audioEngine = new();
+        private readonly NAudioEngine _audioEngine;
         private double _volume;
 
+        public NAudioService()
+        {
+            _audioEngine = new();
+            _audioEngine.AudioEnded += OnAudioEnded;
+        }
         #endregion
         #region Properties
 
@@ -51,6 +56,7 @@ namespace PiggyAudioPlayer.Infrastructure
                     // TO DO: proper result type
                     //"The byte stream type of the given URL is unsupported. (0xC00D36C4)"
                     result = false;
+                    _audioEngine.DisposeDevices();
                 }
             });
 

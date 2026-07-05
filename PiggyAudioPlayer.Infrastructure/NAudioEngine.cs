@@ -118,7 +118,7 @@ namespace PiggyAudioPlayer.Infrastructure
         /// <summary>
         ///     Clean up.
         /// </summary>
-        private void DisposeDevices()
+        public void DisposeDevices()
         {
             if (_outputDevice is null && _audioFileReader is null)
                 return;
