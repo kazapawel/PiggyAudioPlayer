@@ -7,9 +7,7 @@ namespace PiggyAudioPlayer.Infrastructure
         #region PrivateFields
 
         private readonly NAudioEngine _audioEngine = new();
-        private double _volume; // switching between engines requires volume caching
-        private readonly SemaphoreSlim _semaphoreSlim = new(1, 1);
-        private int _version;
+        private double _volume;
 
         #endregion
         #region Properties
@@ -38,30 +36,25 @@ namespace PiggyAudioPlayer.Infrastructure
 
         #endregion
 
-        public async Task LoadAudioAsync(string path)
+        public async Task<bool> LoadAudioAsync(string path)
         {
-            //var version = Interlocked.Increment(ref _version);
+            var result = true;
+            await Task.Run(() =>
+            {
+                try
+                {
+                    _audioEngine.Init(path);
+                    _audioEngine.Volume = _volume;
+                }
+                catch (Exception e)
+                {
+                    // TO DO: proper result type
+                    //"The byte stream type of the given URL is unsupported. (0xC00D36C4)"
+                    result = false;
+                }
+            });
 
-            //await _semaphoreSlim.WaitAsync();
-            //try
-            //{
-            //    if (_version != version)
-            //        return;
-
-            //    await Task.Run(() => LoadAudio(path));
-            //}
-            //finally
-            //{
-            //    _semaphoreSlim.Release();
-            //}
-
-            await Task.Run(() => LoadAudio(path));
-        }
-
-        public void LoadAudio(string path)
-        {
-            _audioEngine.Init(path);
-            _audioEngine.Volume = _volume;
+            return result;
         }
 
         public void PlayAudio()
@@ -72,6 +65,8 @@ namespace PiggyAudioPlayer.Infrastructure
             }
             catch (Exception e)
             {
+                // this is a hack to prevent "Must call Init first"
+                // fix in future with multiple engines
             }
         }
 

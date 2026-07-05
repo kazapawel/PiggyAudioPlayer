@@ -53,19 +53,23 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
             {
                 // TO DO: log error
                 return;
-            };
+            }
         }
 
         private async Task PlayAudioAsync()
         {
             _eventService.PublishAudioPlaybackStartedPreview();
 
+            var initResult = await _audioPlayerService.LoadAudioAsync(_audioProvider.AudioFile.Path);
+
+            if (!initResult)
+            {
+                _eventService.PublishAudioPlaybackStoppedPreview(); // temporary solution for removing is playing flag
+                return;
+            }
+
             _audioPlaybackState.AudioPlayerState = AudioPlayerState.Playing;
-
-            await _audioPlayerService.LoadAudioAsync(_audioProvider.AudioFile.Path);
-            //await Task.Run(()=> _audioPlayerService.LoadAudio(_audioProvider.AudioFile.Path));
             _audioPlayerService.PlayAudio();
-
             _eventService.PublishAudioPlaybackStarted();
         }
 

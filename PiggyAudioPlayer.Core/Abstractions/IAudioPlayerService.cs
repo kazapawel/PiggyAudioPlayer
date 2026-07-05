@@ -6,8 +6,7 @@
         double Position { get; set; }
         TimeSpan? CurrentTime { get;}
         TimeSpan? TotalTime { get; }
-        Task LoadAudioAsync(string path);
-        //void LoadAudio(string path);
+        Task<bool> LoadAudioAsync(string path);
         void PlayAudio();
         void PauseAudio();
         void ResumeAudio();
