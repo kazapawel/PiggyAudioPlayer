@@ -5,33 +5,23 @@ namespace PiggyAudioPlayer.Infrastructure
     public class NAudioEngine
     {
         #region PrivateFields
-        
+
         private WaveOutEvent? _outputDevice;
         private MediaFoundationReader? _audioFileReader;
+
         private bool _isLoading;
         private bool _stoppedBeforeEnd;
-        private double _volume;
-        private long _cachedLength; // this is for slightly better performance
+        //private long _cachedLength; // this is for slightly better performance
 
         #endregion
         #region Properties
 
-        public long Id { get; set; }
-        public bool IsLoading => _isLoading;
-        public bool CancelInit { get; set; }
-
-
         public double Volume
         {
-            get => _volume; // TO DO: revert exp
             set
             {
-                _volume = value;
-
-                if (_outputDevice is null)
-                    return;
-
-                _outputDevice.Volume = (float)Math.Pow(_volume / 100, 2);
+                if (_outputDevice != null)
+                    _outputDevice.Volume = (float)Math.Pow(value / 100, 2);
             }
         }
 
@@ -39,98 +29,42 @@ namespace PiggyAudioPlayer.Infrastructure
         {
             get
             {
-                return _outputDevice is null || _audioFileReader is null
+                return _audioFileReader is null
                     ? 0
-                    : (double)(_audioFileReader.Position * 100) / _cachedLength;
+                    : (double)_audioFileReader.Position / _audioFileReader.Length * 100;
             }
             set
             {
-                if (_outputDevice != null && _audioFileReader != null)
-                    _audioFileReader.Position = (long)value * (_cachedLength / 100);
+                if (_audioFileReader is null)
+                    return;
+
+                _audioFileReader.Position = (long)(value * _audioFileReader.Length  / 100d);
             }
         }
 
-        public TimeSpan? CurrentTime
-        {
-            get
-            {
-                return _audioFileReader != null
-                    ? _audioFileReader.CurrentTime
-                    : null;
-            }
-        }
-
-        public TimeSpan? TotalTime
-        {
-            get
-            {
-                return _audioFileReader != null
-                    ? _audioFileReader.TotalTime
-                    : null;
-            }
-        }
+        public TimeSpan? CurrentTime => _audioFileReader?.CurrentTime;
+        public TimeSpan? TotalTime => _audioFileReader?.TotalTime;
 
         public event EventHandler AudioEnded;
 
         #endregion
         #region PublicMethods
 
-        public void CreateDevices(string path)
+        public void Init(string path)
         {
             _outputDevice = new WaveOutEvent { DesiredLatency = 100 };
             _outputDevice.PlaybackStopped += OnPlaybackStopped;
             _audioFileReader = new MediaFoundationReader(path);
-        }
 
-        // not used right now
-        //public void Init(string path)
-        //{
-        //    _isLoading = true;
-
-        //    _outputDevice.Init(_audioFileReader);
-
-        //    _isLoading = false;
-
-        //    if (CancelInit)
-        //    {
-        //        CancelInit = false;
-        //        DisposeDevices();
-        //    }
-        //}
-
-        /// <summary>
-        ///     Initializes audio.
-        /// </summary>
-        public async Task InitAsync(string path)
-        {
-            if(_outputDevice is null || _audioFileReader is null)
-                return;
-
-            _isLoading = true;
-
-            await Task.Run(() => _outputDevice.Init(_audioFileReader)).ConfigureAwait(false); 
-
-            _isLoading = false;
-
-            if (CancelInit)
-            {
-                CancelInit = false;
-                await Task.Run(DisposeDevices).ConfigureAwait(false);
-            }
+            _outputDevice.Init(_audioFileReader);
         }
 
         /// <summary>
-        ///     Plays audio loaded into _audioFileReader.
+        ///     Plays loaded audio.
         /// </summary>
         public void PlayAudio()
         {
-            if (_outputDevice is null || _audioFileReader is null)
-                return;
-
-            _outputDevice.Volume = (float)Math.Pow(_volume / 100, 2);
-            _cachedLength = _audioFileReader.Length;
-            _stoppedBeforeEnd = false; // maybe temp fix - i hate flags
-
+            _stoppedBeforeEnd = false;
             _outputDevice?.Play();
         }
 
@@ -148,7 +82,6 @@ namespace PiggyAudioPlayer.Infrastructure
         /// </summary>
         public void ResumeAudio()
         {
-            // unpause audio    
             if (_outputDevice?.PlaybackState == PlaybackState.Paused)
                 _outputDevice.Play();
         }
@@ -162,11 +95,9 @@ namespace PiggyAudioPlayer.Infrastructure
                 return;
 
             _stoppedBeforeEnd = true; // flag is checked in OnPlaybackStopped
-            _cachedLength = 0; // reset cache
-
             _outputDevice?.Stop();
 
-            DisposeDevices();
+            //DisposeDevices();
         }
 
         #endregion
@@ -182,7 +113,10 @@ namespace PiggyAudioPlayer.Infrastructure
                 AudioEnded?.Invoke(this, null);
             }
             else
+            {
                 _stoppedBeforeEnd = false;
+                DisposeDevices();
+            }
         }
 
         /// <summary>

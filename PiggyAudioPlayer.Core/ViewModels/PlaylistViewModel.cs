@@ -167,8 +167,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _eventService.RequestPreviousTrackEvent += OnRequestPreviousTrackEvent;
             _eventService.RequestRandomTrackEvent += OnRequestRandomTrackEvent;
 
-            _debounceTimer = new Timer { Interval = 50, AutoReset = false };
-            _debounceTimer.Elapsed += TimerCallback;
+            //_debounceTimer = new Timer { Interval = 50, AutoReset = false };
+            //_debounceTimer.Elapsed += TimerCallback;
             _callFlag = true;
         }
 
@@ -198,7 +198,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _loadedItem = PlaylistItems[0];
             _loadedIndex = 0;
 
-            _audioProvider.LoadedAudioPath = _loadedItem.Path;
+            _audioProvider.AudioFile = _loadedItem.GetModel();
         }
 
         private void OnRequestNextTrackEvent()
@@ -228,9 +228,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
             //_debounceTimer.Start();
 
             // uncomment this if _debounceTimer is not used:
-            _audioProvider.LoadedAudioPath = _loadedItem is null
-                ? String.Empty
-                : _loadedItem.Path;
+            _audioProvider.AudioFile = _loadedItem is null
+                ? default
+                : _loadedItem.GetModel();
         }
 
         private void OnRequestPreviousTrackEvent()
@@ -262,9 +262,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
             //_debounceTimer.Start();
 
             // uncomment this if _debounceTimer is not used:
-            _audioProvider.LoadedAudioPath = _loadedItem is null
-                ? String.Empty
-                : _loadedItem.Path;
+            _audioProvider.AudioFile = _loadedItem is null
+                ? default
+                : _loadedItem.GetModel();
         }
 
         private void OnRequestRandomTrackEvent()
@@ -287,9 +287,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
             //_debounceTimer.Start();
 
             // uncomment this if _debounceTimer is not used:
-            _audioProvider.LoadedAudioPath = _loadedItem is null
-                ? String.Empty
-                : _loadedItem.Path;
+            _audioProvider.AudioFile = _loadedItem is null
+                ? default
+                : _loadedItem.GetModel();
         }
 
         #endregion
@@ -316,7 +316,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
             _loadedItem = DoubleClickedItem;
 
-            _audioProvider.LoadedAudioPath = _loadedItem.Path;
+            _audioProvider.AudioFile = _loadedItem.GetModel();
         }
 
         /// <summary>
@@ -335,17 +335,17 @@ namespace PiggyAudioPlayer.Core.ViewModels
         /// <summary>
         ///     Loads next track path into provider.
         /// </summary>
-        private void TimerCallback(object? sender, ElapsedEventArgs e)
-        {
-            if (!_callFlag)
-                return;
+        //private void TimerCallback(object? sender, ElapsedEventArgs e)
+        //{
+        //    if (!_callFlag)
+        //        return;
 
-            _audioProvider.LoadedAudioPath = _loadedItem is null
-                ? string.Empty
-                : _loadedItem.Path;
+        //    _audioProvider.AudioFile = _loadedItem is null
+        //        ? default
+        //        : _loadedItem.GetModel();
 
-            _callFlag = false;
-        }
+        //    _callFlag = false;
+        //}
 
         /// <summary>
         ///     Clean up.

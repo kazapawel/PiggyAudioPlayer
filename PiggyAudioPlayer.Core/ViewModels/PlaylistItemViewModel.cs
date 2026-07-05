@@ -23,6 +23,9 @@ namespace PiggyAudioPlayer.Core.ViewModels
                 ? (_model.FileName ?? _model.Path) 
                 : (_model.Metadata.Title ?? _model.FileName ?? _model.Path);
         
+        /// <summary>
+        ///     I heard you like riddles.
+        /// </summary>
         public string Artist => IsCorrupted
             ? _errorMessage ?? "Unknown error"
             : _model.Metadata is null 
@@ -31,11 +34,12 @@ namespace PiggyAudioPlayer.Core.ViewModels
                     ? _model.FileName ?? _model.Path
                     : $"{_model.Metadata.Artist}{(_model.Metadata.Album != null ? $" - {_model.Metadata.Album}" : "")}" ?? _model.FileName ?? "-");
 
-        //public string Album => _model?.Metadata?.Album ?? string.Empty;
         public string Path => _model.Path;
         public string TimeTotal => $"{_model.Metadata?.Duration.Hours * 60 + _model.Metadata?.Duration.Minutes}:{_model.Metadata?.Duration.Seconds:D2}";
         public bool IsCorrupted { get; }
         
+        internal AudioFile GetModel() => _model;
+
         /// <summary>
         ///     Flag for icon display.
         /// </summary>

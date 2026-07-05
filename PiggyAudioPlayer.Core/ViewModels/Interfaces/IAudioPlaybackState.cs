@@ -1,6 +1,4 @@
-﻿using PiggyAudioPlayer.Core.ViewModels;
-
-namespace PiggyAudioPlayer.Core.ViewModels.Interfaces
+﻿namespace PiggyAudioPlayer.Core.ViewModels.Interfaces
 {
     public interface IAudioPlaybackState
     {

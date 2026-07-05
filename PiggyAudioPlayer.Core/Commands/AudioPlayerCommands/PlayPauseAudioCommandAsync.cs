@@ -10,13 +10,13 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
     {
         private readonly IAudioPlaybackState _audioPlaybackState;
         private readonly IAudioPlayerService _audioPlayerService;
-        private readonly IAudioPathProvider _audioProvider;
+        private readonly IAudioFileProvider _audioProvider;
         private readonly AudioPlayerEventService _eventService;
 
         public PlayPauseAudioCommandAsync(
             IAudioPlaybackState audioPlaybackState,
             IAudioPlayerService audioPlayerService,
-            IAudioPathProvider audioProvider,
+            IAudioFileProvider audioProvider,
             AudioPlayerEventService eventService
         )
         {
@@ -28,7 +28,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
         public override async Task ExecuteAsync(object parameter)
         {
-            if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
+            if (_audioProvider == default)
             {
                 _eventService.PublishRequestFirstTrackEvent();
                 return;
@@ -62,7 +62,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
 
             _audioPlaybackState.AudioPlayerState = AudioPlayerState.Playing;
 
-            await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);
+            await _audioPlayerService.LoadAudioAsync(_audioProvider.AudioFile.Path);
             _audioPlayerService.PlayAudio();
 
             _eventService.PublishAudioPlaybackStarted();

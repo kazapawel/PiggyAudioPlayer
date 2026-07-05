@@ -16,8 +16,8 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
             
-            var audioPathProvider = new Mock<IAudioPathProvider>();
-            audioPathProvider.SetupProperty(x => x.LoadedAudioPath, "default_path");
+            var audioPathProvider = new Mock<IAudioFileProvider>();
+            audioPathProvider.SetupProperty(x => x.AudioFile, "default_path");
 
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Playing);
@@ -43,8 +43,8 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
             
-            var audioPathProvider = new Mock<IAudioPathProvider>();
-            audioPathProvider.SetupProperty(x => x.LoadedAudioPath, "default_path");
+            var audioPathProvider = new Mock<IAudioFileProvider>();
+            audioPathProvider.SetupProperty(x => x.AudioFile, "default_path");
 
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Paused);
@@ -70,8 +70,8 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
 
-            var audioPathProvider = new Mock<IAudioPathProvider>();
-            audioPathProvider.SetupProperty(x => x.LoadedAudioPath, "default_path");
+            var audioPathProvider = new Mock<IAudioFileProvider>();
+            audioPathProvider.SetupProperty(x => x.AudioFile, "default_path");
             
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Stopped);

@@ -1,14 +1,15 @@
-﻿using PiggyAudioPlayer.Core.ViewModels.Interfaces;
+﻿using PiggyAudioPlayer.Core.Models;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
 namespace PiggyAudioPlayer.Core.ViewModels.Communication
 {
-    public class AudioProviderStore : IAudioPathProvider
+    public class AudioProviderStore : IAudioFileProvider
     {
-        private string _path;
+        private AudioFile _path;
 
         public event Action LoadedTrackChanged;
 
-        public string LoadedAudioPath
+        public AudioFile AudioFile
         {
             get => _path;
             set

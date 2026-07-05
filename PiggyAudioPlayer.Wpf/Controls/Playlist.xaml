@@ -44,6 +44,8 @@
                 </Style>
             </ListBox.ItemContainerStyle>
 
+            
+            
             <!--Style="{StaticResource PlaylistStyle}"
                  AllowDrop="True"
                  FocusVisualStyle="{x:Null}">-->

@@ -165,7 +165,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
                 _eventService.PublishAudioPlaybackStopped();
             }
 
-            if (string.IsNullOrWhiteSpace(_audioProvider.LoadedAudioPath))
+            if (_audioProvider.AudioFile == default)
                 return;
 
             _eventService.PublishAudioPlaybackStartedPreview();
@@ -173,7 +173,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
             // TO DO: create service responses if load or play failed
             AudioPlayerState = AudioPlayerState.Playing;
 
-            await _audioPlayerService.LoadAudioAsync(_audioProvider.LoadedAudioPath);
+            await _audioPlayerService.LoadAudioAsync(_audioProvider.AudioFile.Path);
+
             _audioPlayerService.PlayAudio();
 
             _eventService.PublishAudioPlaybackStarted();

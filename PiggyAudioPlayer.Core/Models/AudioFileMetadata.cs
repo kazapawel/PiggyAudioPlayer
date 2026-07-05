@@ -43,33 +43,5 @@
         public int AudioSampleRate { get; init; }
         public int AudioBitrate { get; init; }
         public int BitsPerSample { get; init; }
-
-        /// <summary>
-        ///     Default constructor.
-        /// </summary>
-        //public AudioFileMetadata(
-        //    string path,
-        //    string fileName,
-        //    string title,
-        //    string artist,
-        //    string album,
-        //    TimeSpan duration,
-        //    string description,
-        //    int audioChannels,
-        //    int audioSampleRate,
-        //    int audioBitrate,
-        //    int bitsPerSample
-        //)
-        //{
-        //    Title = title;
-        //    Artist = artist;
-        //    Album = album;
-        //    Duration = duration;
-        //    Description = description;
-        //    AudioChannels = audioChannels;
-        //    AudioSampleRate = audioSampleRate;
-        //    AudioBitrate = audioBitrate;
-        //    BitsPerSample = bitsPerSample;
-        //}
     }
 }
