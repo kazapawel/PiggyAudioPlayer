@@ -5,7 +5,6 @@ using PiggyAudioPlayer.Core.ViewModels.Communication;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
-using System.Timers;
 using System.Windows.Input;
 using Timer = System.Timers.Timer;
 
@@ -137,7 +136,6 @@ namespace PiggyAudioPlayer.Core.ViewModels
             IAudioFileService metadataRepository,
             IPlaylistSettingsProvider playlistSettings,
             AudioProviderStore audioProvider,
-            IFileEnumerator fileEnumerator,
             AudioPlayerEventService eventService
         )
         {
@@ -152,7 +150,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
-            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, fileEnumerator, _playlistSettings);
+            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, _playlistSettings);
             SavePlaylistCommand = new SavePlaylistAsyncCommand(this, _playlistRepository, _playlistSettings);
             AddItemsCommandAsync = new AddItemsCommandAsync(this, _metadataRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);

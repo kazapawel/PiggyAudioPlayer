@@ -5,16 +5,16 @@ namespace PiggyAudioPlayer.Core.ViewModels.Communication
 {
     public class AudioProviderStore : IAudioFileProvider
     {
-        private AudioFile _path;
+        private AudioFile _audioFile;
 
         public event Action LoadedTrackChanged;
 
         public AudioFile AudioFile
         {
-            get => _path;
+            get => _audioFile;
             set
             {
-                _path = value;
+                _audioFile = value;
                 LoadedTrackChanged?.Invoke();
             }
         }

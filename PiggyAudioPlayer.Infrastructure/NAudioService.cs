@@ -44,6 +44,7 @@ namespace PiggyAudioPlayer.Infrastructure
         public async Task<bool> LoadAudioAsync(string path)
         {
             var result = true;
+            
             await Task.Run(() =>
             {
                 try

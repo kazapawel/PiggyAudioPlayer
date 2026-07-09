@@ -20,7 +20,6 @@ namespace PiggyAudioPlayer.Wpf
             var metadataRepository = new AudioFileService();
             var eventService = new AudioPlayerEventService();
             var audioProvider = new AudioProviderStore();
-            var fileEnumarotr = new FileEnumerator();
             var userSettingsService = new UserSettingsService();
 
             // viewmodels:
@@ -37,7 +36,6 @@ namespace PiggyAudioPlayer.Wpf
                 metadataRepository, 
                 userSettingsService,
                 audioProvider,
-                fileEnumarotr,
                 eventService 
             );
 
