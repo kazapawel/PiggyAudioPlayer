@@ -2,6 +2,7 @@
 using PiggyAudioPlayer.Core.Commands.Base;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
+using static PiggyAudioPlayer.Core.Models.AudioFileResult;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
@@ -9,19 +10,19 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IPlaylistRepository _playlistRepository;
-        private readonly IAudioFileService _metadataService;
+        private readonly IAudioFileService _audioFileService;
         private readonly IPlaylistSettingsProvider _playlistSettings;
 
         public LoadPlaylistAsyncCommand(
             PlaylistViewModel viewModel,
             IPlaylistRepository playlistRepository,
-            IAudioFileService metadataService,
+            IAudioFileService audioFileService,
             IPlaylistSettingsProvider playlistSettings
         )
         {
             _playlistViewModel = viewModel;
             _playlistRepository = playlistRepository;
-            _metadataService = metadataService;
+            _audioFileService = audioFileService;
             _playlistSettings = playlistSettings;
         }
 
@@ -32,29 +33,35 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                 _playlistViewModel.IsBusy = true;
 
                 if (string.IsNullOrWhiteSpace(_playlistSettings.PlaylistPath)
-                    || !File.Exists(_playlistSettings.PlaylistPath))
+                    || !File.Exists(_playlistSettings.PlaylistPath)
+                )
                 {
                     _playlistSettings.PlaylistPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "default_piggy_playlist.txt");
                     return;
                 }
 
-                //var playlist = await _playlistRepository.GetPlaylistByPathAsync(_playlistSettings.PlaylistPath);
+                var playlist = await _playlistRepository.GetPlaylistByPathAsync(_playlistSettings.PlaylistPath);
 
-                //var allFiles = await _fileEnumerator.GetSupportedFilesAsync(playlist.Items);
-
-                //var audioFiles = await Task.Run(() => _metadataService
-                //.GetAudioFiles(allFiles));
-
-                //foreach (var item in audioFiles)
-                //{
-                //    var itemViewModel = item.IsSuccess
-                //        ? new PlaylistItemViewModel(item.Data)
-                //        : new PlaylistItemViewModel(
-                //            path: item.Data.Path
-                //        );
-
-                //    _playlistViewModel.PlaylistItems.Add(itemViewModel);
-                //}
+                var results = await Task.Run(() => _audioFileService.GetAudioFiles(playlist.Items));
+                
+                foreach (var item in results)
+                {
+                    if (item.IsSuccess)
+                    {
+                        _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(item.Data));
+                    }
+                    else
+                    {
+                        if (item.FailureContext.Reason != AudioFileMetadataFailureReason.FileTypeNotSupported)
+                        {
+                            _playlistViewModel.PlaylistItems.Add(new PlaylistItemViewModel(
+                                item.Data,
+                                isCorrupted: true,
+                                item.FailureContext.Error
+                            ));
+                        }
+                    }
+                }
             }
             catch (Exception)
             {

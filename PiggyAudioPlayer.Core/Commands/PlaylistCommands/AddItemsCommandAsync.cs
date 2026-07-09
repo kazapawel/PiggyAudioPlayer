@@ -9,15 +9,15 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
     public class AddItemsCommandAsync : CommandBaseAsync
     {
         private readonly IPlaylist<PlaylistItemViewModel> _playlistViewModel;
-        private readonly IAudioFileService _metadataService;
+        private readonly IAudioFileService _audioFileService;
 
         public AddItemsCommandAsync(
             IPlaylist<PlaylistItemViewModel> playlistViewModel,
-            IAudioFileService metadataService
+            IAudioFileService audioFileService
         )
         {
             _playlistViewModel = playlistViewModel;
-            _metadataService = metadataService;
+            _audioFileService = audioFileService;
         }
 
         public override async Task ExecuteAsync(object parameter)
@@ -31,7 +31,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             {
                 _playlistViewModel.IsBusy = true;
 
-                var results = await Task.Run(() => _metadataService.GetAudioFiles(paths));
+                var results = await Task.Run(() => _audioFileService.GetAudioFiles(paths));
 
                 foreach (var item in results)
                 {
