@@ -6,14 +6,14 @@ using static PiggyAudioPlayer.Core.Models.AudioFileResult;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
-    public class LoadPlaylistAsyncCommand : CommandBaseAsync
+    public class LoadPlaylistCommandAsync : CommandBaseAsync
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IPlaylistRepository _playlistRepository;
         private readonly IAudioFileService _audioFileService;
         private readonly IPlaylistSettingsProvider _playlistSettings;
 
-        public LoadPlaylistAsyncCommand(
+        public LoadPlaylistCommandAsync(
             PlaylistViewModel viewModel,
             IPlaylistRepository playlistRepository,
             IAudioFileService audioFileService,
@@ -63,10 +63,9 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception e)
             {
                 // TO DO: error service
-                throw;
             }
             finally
             {

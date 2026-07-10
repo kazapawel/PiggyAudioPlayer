@@ -6,13 +6,13 @@ using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
 namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
 {
-    public class SavePlaylistAsyncCommand : CommandBaseAsync
+    public class SavePlaylistCommandAsync : CommandBaseAsync
     {
         private readonly PlaylistViewModel _playlistViewModel;
         private readonly IPlaylistRepository _playlistRepository;
         private readonly IPlaylistSettingsProvider _playlistSettings;
 
-        public SavePlaylistAsyncCommand(
+        public SavePlaylistCommandAsync(
             PlaylistViewModel playlistViewModel,
             IPlaylistRepository playlistRepository,
             IPlaylistSettingsProvider playlistSettings

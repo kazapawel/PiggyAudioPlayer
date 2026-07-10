@@ -150,8 +150,8 @@ namespace PiggyAudioPlayer.Core.ViewModels
             PlaylistItems = [];
             PlaylistItems.CollectionChanged += OnPlaylistItemsChanged;
 
-            LoadPlaylistCommand = new LoadPlaylistAsyncCommand(this, _playlistRepository, _metadataRepository, _playlistSettings);
-            SavePlaylistCommand = new SavePlaylistAsyncCommand(this, _playlistRepository, _playlistSettings);
+            LoadPlaylistCommand = new LoadPlaylistCommandAsync(this, _playlistRepository, _metadataRepository, _playlistSettings);
+            SavePlaylistCommand = new SavePlaylistCommandAsync(this, _playlistRepository, _playlistSettings);
             AddItemsCommandAsync = new AddItemsCommandAsync(this, _metadataRepository);
             RemoveItemsCommand = new RemoveItemsCommand(this);
             ClearPlaylistCommand = new ClearPlaylistCommand(this);
