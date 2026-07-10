@@ -39,8 +39,7 @@ namespace PiggyAudioPlayer.Wpf
                 eventService 
             );
 
-            var audioFileViewModel = new AudioFileViewModel(
-                metadataRepository, 
+            var audioFileDetailsViewModel = new AudioFileDetailsViewModel(
                 audioProvider,
                 eventService
             );
@@ -50,7 +49,7 @@ namespace PiggyAudioPlayer.Wpf
             var mainViewModel = new MainViewModel(
                 audioPlayerViewModel,
                 playlistViewModel,
-                audioFileViewModel,
+                audioFileDetailsViewModel,
                 settingsViewModel
             );
 
