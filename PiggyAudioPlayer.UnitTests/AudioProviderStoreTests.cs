@@ -7,7 +7,7 @@ namespace PiggyAudioPlayer.UnitTests
         [Fact]
         public void SetLoadedAudioPath_ShouldRaiseLoadedTrackChangedEvent()
         {
-            var store = new AudioProviderStore();
+            var store = new AudioFileStore();
 
             var raised = false;
             store.LoadedTrackChanged += () => raised = true;
@@ -20,7 +20,7 @@ namespace PiggyAudioPlayer.UnitTests
         [Fact]
         public void EachAssignment_ShouldRaiseLoadedTrackChangedEvent()
         {
-            var store = new AudioProviderStore();
+            var store = new AudioFileStore();
 
             var counter = 0;
             store.LoadedTrackChanged += () => counter++;
@@ -35,7 +35,7 @@ namespace PiggyAudioPlayer.UnitTests
         [Fact]
         public void LoadedTrackChanged_EventIsRaisedAfterPathIsUpdated()
         {
-            var store = new AudioProviderStore();
+            var store = new AudioFileStore();
 
             string testPath = null;
 

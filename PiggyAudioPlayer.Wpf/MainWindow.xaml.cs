@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using PiggyAudioPlayer.Core.ViewModels;
+using System.Windows;
 
 namespace PiggyAudioPlayer.Wpf
 {
@@ -7,9 +8,11 @@ namespace PiggyAudioPlayer.Wpf
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        public MainWindow(MainViewModel viewModel)
         {
             InitializeComponent();
+
+            this.DataContext = viewModel;
 
             Drop += playlist.OnWindowDrop; // redirects drop event to playlist control so user can drop files anywhere
             KeyDown += playlist.OnWindowKeyDown;

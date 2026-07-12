@@ -18,7 +18,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private readonly IAudioFileService _metadataRepository;
         private readonly IPlaylistSettingsProvider _playlistSettings;
         private readonly AudioPlayerEventService _eventService;
-        private readonly AudioProviderStore _audioProvider;
+        private readonly AudioFileStore _audioProvider;
 
         /// <summary>
         ///     Random track index generating
@@ -135,7 +135,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             IPlaylistRepository playlistRepository,
             IAudioFileService metadataRepository,
             IPlaylistSettingsProvider playlistSettings,
-            AudioProviderStore audioProvider,
+            AudioFileStore audioProvider,
             AudioPlayerEventService eventService
         )
         {

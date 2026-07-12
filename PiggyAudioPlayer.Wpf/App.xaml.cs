@@ -1,5 +1,8 @@
-﻿using PiggyAudioPlayer.Core.ViewModels;
+﻿using Microsoft.Extensions.DependencyInjection;
+using PiggyAudioPlayer.Core.Abstractions;
+using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Communication;
+using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using PiggyAudioPlayer.Infrastructure;
 using PiggyAudioPlayer.Wpf.UserSettings;
 using System.Windows;
@@ -13,47 +16,24 @@ namespace PiggyAudioPlayer.Wpf
     {
         protected override void OnStartup(StartupEventArgs e)
         {
-            // services:
-
-            var audioPlayerService = new NAudioService();
-            var playlistRepository = new PlaylistRepository();
-            var metadataRepository = new AudioFileService();
-            var eventService = new AudioPlayerEventService();
-            var audioProvider = new AudioProviderStore();
-            var userSettingsService = new UserSettingsService();
-
-            // viewmodels:
+            var services = new ServiceCollection();
             
-            var audioPlayerViewModel = new AudioPlayerViewModel(
-                audioPlayerService, 
-                userSettingsService,
-                audioProvider, 
-                eventService
-            );
+            services.AddScoped<IAudioPlayerService, NAudioService>();
+            services.AddScoped<IPlaylistRepository, PlaylistRepository>();
+            services.AddScoped<IAudioFileService, AudioFileService>();
+            services.AddSingleton<AudioPlayerEventService>();
+            services.AddScoped<AudioFileStore>();
+            services.AddSingleton<IAudioPlayerSettingsProvider, UserSettingsService>();
+            services.AddSingleton<IPlaylistSettingsProvider, UserSettingsService>();
 
-            var playlistViewModel = new PlaylistViewModel(
-                playlistRepository, 
-                metadataRepository, 
-                userSettingsService,
-                audioProvider,
-                eventService 
-            );
+            services.AddSingleton<MainWindow>();
+            services.AddSingleton<MainViewModel>();
+            services.AddSingleton<AudioPlayerViewModel>();
+            services.AddSingleton<PlaylistViewModel>();
+            services.AddSingleton<AudioFileDetailsViewModel>();
 
-            var audioFileDetailsViewModel = new AudioFileDetailsViewModel(
-                audioProvider,
-                eventService
-            );
-            
-            var settingsViewModel = new SettingsViewModel();
-
-            var mainViewModel = new MainViewModel(
-                audioPlayerViewModel,
-                playlistViewModel,
-                audioFileDetailsViewModel,
-                settingsViewModel
-            );
-
-            MainWindow = new MainWindow { DataContext = mainViewModel };
+            var provider = services.BuildServiceProvider();
+            MainWindow = provider.GetRequiredService<MainWindow>();
             MainWindow.Show();
 
             base.OnStartup(e);

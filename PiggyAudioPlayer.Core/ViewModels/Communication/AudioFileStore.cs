@@ -1,9 +1,8 @@
 ﻿using PiggyAudioPlayer.Core.Models;
-using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 
 namespace PiggyAudioPlayer.Core.ViewModels.Communication
 {
-    public class AudioProviderStore : IAudioFileProvider
+    public class AudioFileStore
     {
         private AudioFile _audioFile;
 

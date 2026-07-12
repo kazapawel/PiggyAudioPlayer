@@ -27,7 +27,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private readonly IAudioPlayerService _audioPlayerService;
         private readonly IAudioPlayerSettingsProvider _audioPlayerSettingsProvider;
 
-        private readonly AudioProviderStore _audioProvider;
+        private readonly AudioFileStore _audioFileStore;
         private readonly AudioPlayerEventService _eventService;
 
         private readonly AudioPlayerUpdateService _timerService;
@@ -123,17 +123,17 @@ namespace PiggyAudioPlayer.Core.ViewModels
         public AudioPlayerViewModel(
             IAudioPlayerService audioPlayerService,
             IAudioPlayerSettingsProvider audioPlayerSettingsProvider,
-            AudioProviderStore audioProvider,
+            AudioFileStore audioFileStore,
             AudioPlayerEventService eventService
         )
         {
             _audioPlayerService = audioPlayerService;
             _audioPlayerSettingsProvider = audioPlayerSettingsProvider;
-            _audioProvider = audioProvider;
+            _audioFileStore = audioFileStore;
             _eventService = eventService;
             _timerService = new AudioPlayerUpdateService(this);
 
-            PlayPauseAudioCommand = new PlayPauseAudioCommandAsync(this, _audioPlayerService, _audioProvider, _eventService);
+            PlayPauseAudioCommand = new PlayPauseAudioCommandAsync(this, _audioPlayerService, _audioFileStore, _eventService);
             StopAudioCommand = new StopAudioCommand(this, _audioPlayerService, _eventService);
             GoNextCommad = new GoNextCommand(this, _eventService);
             GoPreviousCommad = new GoPreviousCommand(this, _eventService);
@@ -144,7 +144,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _eventService.AudioPlaybackPaused += OnAudioPlaybackPaused;
             _eventService.AudioPlaybackStopped += OnAudioPlaybackStopped;
             _audioPlayerService.AudioEnded += OnAudioEnded;
-            _audioProvider.LoadedTrackChanged += OnLoadedTrackChanged;
+            _audioFileStore.LoadedTrackChanged += OnLoadedTrackChanged;
         }
 
         private void OnLoadedTrackChanged()
@@ -164,12 +164,12 @@ namespace PiggyAudioPlayer.Core.ViewModels
                 _eventService.PublishAudioPlaybackStopped();
             }
 
-            if (_audioProvider.AudioFile == default)
+            if (_audioFileStore.AudioFile == default)
                 return;
 
             _eventService.PublishAudioPlaybackStartedPreview();
 
-            var initResult = await _audioPlayerService.LoadAudioAsync(_audioProvider.AudioFile.Path);
+            var initResult = await _audioPlayerService.LoadAudioAsync(_audioFileStore.AudioFile.Path);
 
             if (!initResult)
             {
@@ -219,7 +219,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _eventService.AudioPlaybackPaused -= OnAudioPlaybackPaused;
             _eventService.AudioPlaybackStopped -= OnAudioPlaybackStopped;
             _eventService.AudioPlaybackEnded -= OnAudioEnded;
-            _audioProvider.LoadedTrackChanged -= OnLoadedTrackChanged;
+            _audioFileStore.LoadedTrackChanged -= OnLoadedTrackChanged;
 
             base.Dispose();
         }
