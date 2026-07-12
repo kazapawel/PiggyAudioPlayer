@@ -18,7 +18,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
         private readonly IAudioFileService _metadataRepository;
         private readonly IPlaylistSettingsProvider _playlistSettings;
         private readonly AudioPlayerEventService _eventService;
-        private readonly AudioFileStore _audioProvider;
+        private readonly AudioFileStore _audioFileStore;
 
         /// <summary>
         ///     Random track index generating
@@ -135,14 +135,14 @@ namespace PiggyAudioPlayer.Core.ViewModels
             IPlaylistRepository playlistRepository,
             IAudioFileService metadataRepository,
             IPlaylistSettingsProvider playlistSettings,
-            AudioFileStore audioProvider,
+            AudioFileStore audioFileStore,
             AudioPlayerEventService eventService
         )
         {
             _playlistRepository = playlistRepository;
             _metadataRepository = metadataRepository;
             _playlistSettings = playlistSettings;
-            _audioProvider = audioProvider;
+            _audioFileStore = audioFileStore;
             _eventService = eventService;
 
             _random = new Random();
@@ -196,7 +196,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             _loadedItem = PlaylistItems[0];
             _loadedIndex = 0;
 
-            _audioProvider.AudioFile = _loadedItem.GetModel();
+            _audioFileStore.AudioFile = _loadedItem.GetModel();
         }
 
         private void OnRequestNextTrackEvent()
@@ -226,7 +226,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             //_debounceTimer.Start();
 
             // uncomment this if _debounceTimer is not used:
-            _audioProvider.AudioFile = _loadedItem is null
+            _audioFileStore.AudioFile = _loadedItem is null
                 ? default
                 : _loadedItem.GetModel();
         }
@@ -260,7 +260,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             //_debounceTimer.Start();
 
             // uncomment this if _debounceTimer is not used:
-            _audioProvider.AudioFile = _loadedItem is null
+            _audioFileStore.AudioFile = _loadedItem is null
                 ? default
                 : _loadedItem.GetModel();
         }
@@ -285,7 +285,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
             //_debounceTimer.Start();
 
             // uncomment this if _debounceTimer is not used:
-            _audioProvider.AudioFile = _loadedItem is null
+            _audioFileStore.AudioFile = _loadedItem is null
                 ? default
                 : _loadedItem.GetModel();
         }
@@ -314,7 +314,7 @@ namespace PiggyAudioPlayer.Core.ViewModels
 
             _loadedItem = DoubleClickedItem;
 
-            _audioProvider.AudioFile = _loadedItem.GetModel();
+            _audioFileStore.AudioFile = _loadedItem.GetModel();
         }
 
         /// <summary>
