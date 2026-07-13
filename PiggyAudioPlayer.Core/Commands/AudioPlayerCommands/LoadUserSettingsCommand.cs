@@ -17,7 +17,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
             _audioPlayerSettingsProvider = audioPlayerSettingsProvider;
         }
 
-        public override void Execute(object parameter)
+        public override void Execute(object parameter = default)
         {
             _viewModel.Volume = _audioPlayerSettingsProvider.Volume;
         }

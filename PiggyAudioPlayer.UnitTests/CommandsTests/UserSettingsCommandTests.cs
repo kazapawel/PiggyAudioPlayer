@@ -22,7 +22,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             );
 
             // act
-            command.Execute(null);
+            command.Execute();
 
             // assert
             Assert.Equal(settingsProvider.Object.Volume, viewModel.Object.Volume);
@@ -45,7 +45,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             );
 
             // act
-            command.Execute(null);
+            command.Execute();
 
             // assert
             Assert.Equal(viewModel.Object.Volume, settingsProvider.Object.Volume);
