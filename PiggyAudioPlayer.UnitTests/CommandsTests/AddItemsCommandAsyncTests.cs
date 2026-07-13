@@ -1,17 +1,10 @@
 ﻿using Moq;
 using PiggyAudioPlayer.Core.Abstractions;
 using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
-using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
+using PiggyAudioPlayer.Core.Models;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
-using PiggyAudioPlayer.Infrastructure;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
@@ -35,31 +28,33 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
                 0
             },
         };
-        
+
         [Fact]
         public async Task Execute_WhenParameterIsNotIEnumerableString_DoesNothing()
         {
             // arrange
-            var repository = new Mock<IAudioFileService>();
-            var fileEnumerator = new Mock<IFileEnumerator>();
-            var extensionProvider = new Mock<ISupportedFileExtensionProvider>();
+            var audioFileService = new Mock<IAudioFileService>();
 
-            var item1 = new PlaylistItemViewModel(new AudioFileMetadata("path1", "file1"));
-            var item2 = new PlaylistItemViewModel(new AudioFileMetadata("path2", "file2"));
-            var item3 = new PlaylistItemViewModel(new AudioFileMetadata("path3", "file3"));
+            var item1 = new PlaylistItemViewModel(new AudioFile("path1", "file1"));
+            var item2 = new PlaylistItemViewModel(new AudioFile("path2", "file2"));
+            var item3 = new PlaylistItemViewModel(new AudioFile("path3", "file3"));
 
             var playlistItems = new ObservableCollection<PlaylistItemViewModel> { item1, item2, item3 };
             var playlist = new Mock<IPlaylist<PlaylistItemViewModel>>();
             playlist.SetupProperty(x => x.PlaylistItems, playlistItems);
 
-            var command = new AddItemsAsyncCommand(
+            var command = new AddItemsCommandAsync(
                 playlistViewModel: playlist.Object,
-                metadataRepository: repository.Object,
-                fileEnumerator: fileEnumerator.Object,
-                extensionProvider: extensionProvider.Object
+                audioFileService: audioFileService.Object
             );
 
-            var parameter = new Dictionary<string, string> { { "one", "one" } };
+            var item4 = new PlaylistItemViewModel(new AudioFile("path4", "file4"));
+            var item5 = new PlaylistItemViewModel(new AudioFile("path5", "file6"));
+            var parameter = new Dictionary<long, PlaylistItemViewModel>
+            {
+                { 1, item4 },
+                { 2, item5 }
+            };
 
             // act
             await command.ExecuteAsync(parameter);
@@ -69,41 +64,30 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             Assert.Contains(item1, playlist.Object.PlaylistItems);
             Assert.Contains(item2, playlist.Object.PlaylistItems);
             Assert.Contains(item3, playlist.Object.PlaylistItems);
-        }
-
-        public void Execute_WhenAddingFilesToPlaylist_ShouldChangeState()
-        {
-
+            Assert.DoesNotContain(item4, playlist.Object.PlaylistItems);
+            Assert.DoesNotContain(item5, playlist.Object.PlaylistItems);
         }
 
         [Theory]
         [MemberData(nameof(Input))]
-        public async Task Execute_WhenCorrectPathsAreAdded_ShouldAddItemsToPlaylist(
+        public async Task Execute_WhenFilesHaveSupportedExtensions_ShouldAddItemsToPlaylist(
             string[] inputPaths,
             string[] supportedExtensions,
             int totalCount
         )
         {
             // arrange
-            var fileEnumerator = new Mock<IFileEnumerator>();
-            fileEnumerator.Setup(x => x.GetAllFilesPaths(It.IsAny<IEnumerable<string>>())).Returns(inputPaths);
-            
-            var extensionProvider = new Mock<ISupportedFileExtensionProvider>();
-            extensionProvider.Setup(x => x.SupportedFileExtensions).Returns(supportedExtensions);
-
-            var metadataRepository = new Mock<IAudioFileService>();
-            metadataRepository.Setup(x => x.GetAudioFilesAsync(It.IsAny<IEnumerable<string>>()))
-                .ReturnsAsync((IEnumerable<string> paths) => paths.Select(p => new AudioFileMetadata(path: p, fileName: "ech")).ToList());
+            var audioFileService = new Mock<IAudioFileService>();
+            audioFileService.Setup(x => x.GetAudioFiles(inputPaths))//It.IsAny<IEnumerable<string>>()))
+                .Returns((IEnumerable<string> paths) => paths.Select(p => new AudioFile(Path: p, FileName: p)).ToList());
 
             var playlistViewModel = new Mock<IPlaylist<PlaylistItemViewModel>>();
             var playlistItems = new ObservableCollection<PlaylistItemViewModel>();
             playlistViewModel.SetupProperty(x => x.PlaylistItems, playlistItems);
 
-            var command = new AddItemsAsyncCommand(
+            var command = new AddItemsCommandAsync(
                 playlistViewModel: playlistViewModel.Object,
-                metadataRepository: metadataRepository.Object,
-                fileEnumerator: fileEnumerator.Object,
-                extensionProvider: extensionProvider.Object
+                audioFileService: audioFileService.Object
             );
 
             // act
