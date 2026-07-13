@@ -26,7 +26,7 @@ namespace PiggyAudioPlayer.Core.Commands.AudioPlayerCommands
             _eventService = eventService;
         }
 
-        public override async Task ExecuteAsync(object parameter)
+        public override async Task ExecuteAsync(object parameter = default)
         {
             if (_audioFileStore.AudioFile == default)
             {

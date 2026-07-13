@@ -13,7 +13,7 @@ namespace PiggyAudioPlayer.Core.Commands.PlaylistCommands
             _playlist = playlist;
         }
 
-        public override void Execute(object parameter)
+        public override void Execute(object parameter = default)
         {
             _playlist.PlaylistItems.Clear();
         }

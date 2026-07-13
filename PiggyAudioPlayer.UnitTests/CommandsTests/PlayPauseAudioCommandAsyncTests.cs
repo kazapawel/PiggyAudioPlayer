@@ -29,7 +29,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             );
 
             // act
-            await command.ExecuteAsync(null);
+            await command.ExecuteAsync();
 
             // assert
             Assert.Equal(AudioPlayerState.Paused, audioPlaybackState.Object.AudioPlayerState);
@@ -55,7 +55,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             );
 
             // act
-            await command.ExecuteAsync(null);
+            await command.ExecuteAsync();
 
             // assert
             Assert.Equal(AudioPlayerState.Playing, audioPlaybackState.Object.AudioPlayerState);
@@ -81,7 +81,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             );
 
             // act
-            await command.ExecuteAsync(null);
+            await command.ExecuteAsync();
 
             // assert
             Assert.Equal(AudioPlayerState.Playing, audioPlaybackState.Object.AudioPlayerState);

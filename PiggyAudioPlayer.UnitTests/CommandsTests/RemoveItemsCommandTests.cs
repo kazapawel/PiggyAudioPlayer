@@ -1,6 +1,6 @@
 ﻿using Moq;
 using PiggyAudioPlayer.Core.Commands.PlaylistCommands;
-using PiggyAudioPlayer.Core.Models.AudioFileMetadata;
+using PiggyAudioPlayer.Core.Models;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using System.Collections.ObjectModel;
@@ -13,9 +13,9 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         public void Execute_WhenParameterIsNotIList_DoesNothing()
         {
             // arrange
-            var item1 = new PlaylistItemViewModel(new AudioFileMetadata("path1", "file1"));
-            var item2 = new PlaylistItemViewModel(new AudioFileMetadata("path2", "file2"));
-            var item3 = new PlaylistItemViewModel(new AudioFileMetadata("path3", "file3"));
+            var item1 = new PlaylistItemViewModel(new AudioFile("path1", "file1"));
+            var item2 = new PlaylistItemViewModel(new AudioFile("path2", "file2"));
+            var item3 = new PlaylistItemViewModel(new AudioFile("path3", "file3"));
 
             var playlistItems = new ObservableCollection<PlaylistItemViewModel> { item1, item2, item3 };
 
@@ -44,9 +44,9 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         public void Execute_WhenSelectedItemsExists_RemovesThemFromPlaylist()
         {
             // arrange
-            var item1 = new PlaylistItemViewModel(new AudioFileMetadata("path1", "file1"));
-            var item2 = new PlaylistItemViewModel(new AudioFileMetadata("path2", "file2"));
-            var item3 = new PlaylistItemViewModel(new AudioFileMetadata("path3", "file3"));
+            var item1 = new PlaylistItemViewModel(new AudioFile("path1", "file1"));
+            var item2 = new PlaylistItemViewModel(new AudioFile("path2", "file2"));
+            var item3 = new PlaylistItemViewModel(new AudioFile("path3", "file3"));
 
             var playlistItems = new ObservableCollection<PlaylistItemViewModel> { item1, item2, item3 };
             
@@ -70,10 +70,10 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         public void Execute_WhenSelectedItemIsNotInPlaylist_DoesNothing()
         {
             // arrange
-            var item1 = new PlaylistItemViewModel(new AudioFileMetadata("path1", "file1"));
-            var item2 = new PlaylistItemViewModel(new AudioFileMetadata("path2", "file2"));
-            var item3 = new PlaylistItemViewModel(new AudioFileMetadata("path3", "file3"));
-            var item4 = new PlaylistItemViewModel(new AudioFileMetadata("path4", "file4"));
+            var item1 = new PlaylistItemViewModel(new AudioFile("path1", "file1"));
+            var item2 = new PlaylistItemViewModel(new AudioFile("path2", "file2"));
+            var item3 = new PlaylistItemViewModel(new AudioFile("path3", "file3"));
+            var item4 = new PlaylistItemViewModel(new AudioFile("path4", "file4"));
 
             var playlistItems = new ObservableCollection<PlaylistItemViewModel> { item1, item2, item3 };
 

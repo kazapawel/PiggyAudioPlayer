@@ -25,7 +25,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var command = new ClearPlaylistCommand(viewModel.Object);
 
             // act
-            command.Execute(null);
+            command.Execute();
 
             // assert
             Assert.Empty(viewModel.Object.PlaylistItems);
