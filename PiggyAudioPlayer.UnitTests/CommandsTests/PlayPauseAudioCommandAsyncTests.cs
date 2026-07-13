@@ -15,17 +15,16 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
-            
-            var audioPathProvider = new Mock<IAudioFileProvider>();
-            audioPathProvider.SetupProperty(x => x.AudioFile, "default_path");
 
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Playing);
 
+            var audioFileStore = new Mock<AudioFileStore>();
+            
             var command = new PlayPauseAudioCommandAsync(
                 audioPlaybackState: audioPlaybackState.Object,
                 audioPlayerService: audioPlayerService.Object,
-                audioProvider: audioPathProvider.Object,
+                audioFileStore: audioFileStore.Object,
                 eventService: eventService.Object
             );
 
@@ -42,9 +41,8 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             // arrange
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
-            
-            var audioPathProvider = new Mock<IAudioFileProvider>();
-            audioPathProvider.SetupProperty(x => x.AudioFile, "default_path");
+
+            var audioFileStore = new Mock<AudioFileStore>();
 
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Paused);
@@ -52,7 +50,7 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var command = new PlayPauseAudioCommandAsync(
                 audioPlaybackState: audioPlaybackState.Object,
                 audioPlayerService: audioPlayerService.Object,
-                audioProvider: audioPathProvider.Object,
+                audioFileStore: audioFileStore.Object,
                 eventService: eventService.Object
             );
 
@@ -70,16 +68,15 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
             var audioPlayerService = new Mock<IAudioPlayerService>();
             var eventService = new Mock<AudioPlayerEventService>();
 
-            var audioPathProvider = new Mock<IAudioFileProvider>();
-            audioPathProvider.SetupProperty(x => x.AudioFile, "default_path");
-            
+            var audioFileStore = new Mock<AudioFileStore>();
+
             var audioPlaybackState = new Mock<IAudioPlaybackState>();
             audioPlaybackState.SetupProperty(x => x.AudioPlayerState, AudioPlayerState.Stopped);
 
             var command = new PlayPauseAudioCommandAsync(
                 audioPlaybackState: audioPlaybackState.Object,
                 audioPlayerService: audioPlayerService.Object,
-                audioProvider: audioPathProvider.Object,
+                audioFileStore: audioFileStore.Object,
                 eventService: eventService.Object
             );
 
