@@ -87,6 +87,7 @@
         <controls:TrackAndFileInfoDisplay
             Grid.Row="3"
             x:Name="infoDisplay"
-            DataContext="{Binding AudioFileDetailsViewModel}"/>
+            DataContext="{Binding AudioFileDetailsViewModel}"
+            Margin="10,0,10,5"/>
     </Grid>
 </Window>
