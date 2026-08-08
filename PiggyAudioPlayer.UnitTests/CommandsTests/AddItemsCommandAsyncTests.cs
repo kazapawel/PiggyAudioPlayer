@@ -5,6 +5,7 @@ using PiggyAudioPlayer.Core.Models;
 using PiggyAudioPlayer.Core.ViewModels;
 using PiggyAudioPlayer.Core.ViewModels.Interfaces;
 using System.Collections.ObjectModel;
+using System.IO;
 
 namespace PiggyAudioPlayer.UnitTests.CommandsTests
 {
@@ -78,8 +79,24 @@ namespace PiggyAudioPlayer.UnitTests.CommandsTests
         {
             // arrange
             var audioFileService = new Mock<IAudioFileService>();
-            audioFileService.Setup(x => x.GetAudioFiles(inputPaths))//It.IsAny<IEnumerable<string>>()))
-                .Returns((IEnumerable<string> paths) => paths.Select(p => new AudioFile(Path: p, FileName: p)).ToList());
+
+            audioFileService.Setup(x => x.GetAudioFiles(It.IsAny<IEnumerable<string>>()))
+                .Returns((IEnumerable<string> paths) => paths
+                    .Select(path => supportedExtensions.Contains(Path.GetExtension(path))
+                        ? AudioFileResult.Success(new AudioFile(
+                            Path: path,
+                            FileName: path
+                        ))
+                        : AudioFileResult.Failure(
+                            data: new AudioFile(
+                                Path: path,
+                                FileName: Path.GetFileName(path)
+                            ),
+                            context: new AudioFileResult.AudioFileFailureContext(
+                                Reason: AudioFileResult.AudioFileMetadataFailureReason.FileTypeNotSupported,
+                                Error: "File type not supported.")
+                        )
+                        ).ToList());
 
             var playlistViewModel = new Mock<IPlaylist<PlaylistItemViewModel>>();
             var playlistItems = new ObservableCollection<PlaylistItemViewModel>();

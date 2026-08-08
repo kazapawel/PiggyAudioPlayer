@@ -4,11 +4,11 @@ namespace PiggyAudioPlayer.Core.ViewModels.Communication
 {
     public class AudioFileStore
     {
-        private AudioFile _audioFile;
+        private AudioFile? _audioFile;
 
-        public event Action LoadedTrackChanged;
+        public event Action? LoadedTrackChanged;
 
-        public AudioFile AudioFile
+        public AudioFile? AudioFile
         {
             get => _audioFile;
             set

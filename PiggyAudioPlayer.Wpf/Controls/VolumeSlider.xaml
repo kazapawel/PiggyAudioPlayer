@@ -32,7 +32,6 @@
             TickFrequency="100"
             Minimum="0"
             Maximum="100"
-            Margin="10"
             MouseMove="OnMouseMove"
             MouseLeftButtonUp="OnMouseLeftButtonUp"
             VerticalAlignment="Center"/>

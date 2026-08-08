@@ -1,4 +1,5 @@
-﻿using PiggyAudioPlayer.Core.ViewModels.Communication;
+﻿using PiggyAudioPlayer.Core.Models;
+using PiggyAudioPlayer.Core.ViewModels.Communication;
 
 namespace PiggyAudioPlayer.UnitTests
 {
@@ -12,7 +13,7 @@ namespace PiggyAudioPlayer.UnitTests
             var raised = false;
             store.LoadedTrackChanged += () => raised = true;
 
-            store.LoadedAudioPath = "test value";
+            store.AudioFile = new AudioFile("test_path", "test_name");
 
             Assert.True(raised);
         }
@@ -25,28 +26,28 @@ namespace PiggyAudioPlayer.UnitTests
             var counter = 0;
             store.LoadedTrackChanged += () => counter++;
 
-            store.LoadedAudioPath = "test value";
-            store.LoadedAudioPath = "test value";
-            store.LoadedAudioPath = "test value2";
-
+            store.AudioFile = new AudioFile("test_path", "test_name");
+            store.AudioFile = new AudioFile("test_path", "test_name");
+            store.AudioFile = new AudioFile("test_path2", "test_name2");
+            
             Assert.Equal(3, counter);
         }
 
         [Fact]
-        public void LoadedTrackChanged_EventIsRaisedAfterPathIsUpdated()
+        public void LoadedTrackChanged_EventIsRaisedAfterPropertyIsUpdated()
         {
             var store = new AudioFileStore();
 
-            string testPath = null;
+            AudioFile audioFile = default;
 
             store.LoadedTrackChanged += () =>
             {
-                testPath = store.LoadedAudioPath;
+                audioFile = store.AudioFile;
             };
 
-            store.LoadedAudioPath = "hello there";
+            store.AudioFile = new AudioFile("test_path", "test_name");
 
-            Assert.Equal("hello there", testPath);
+            Assert.Equal(store.AudioFile, audioFile);
         }
     }
 }

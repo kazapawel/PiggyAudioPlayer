@@ -13,6 +13,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <!-- Buttons and volume slider -->
@@ -24,7 +25,7 @@
                 <ColumnDefinition Width="auto"/>    <!-- Next track button -->
                 <ColumnDefinition Width="auto"/>    <!-- Stopp button -->
                 <ColumnDefinition Width="auto"/>    <!-- Shuffle button -->
-                <ColumnDefinition Width="auto"/>    <!-- Volume button -->
+                <ColumnDefinition Width="auto"/>    <!-- Volume slider -->
             </Grid.ColumnDefinitions>
 
             <!-- LOOP button -->
@@ -81,36 +82,37 @@
 
             <!-- VOLUME slider -->
             <controls:VolumeSlider
-                Grid.Column="6"/>
+                Grid.Column="6"
+                Margin="10,0,5,0"/>
         </Grid>
 
-        <!-- Position / time -->
-        <Grid Grid.Row="1"
-              Margin="5">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="auto"/>    <!-- Current time -->
-                <ColumnDefinition Width="*"/>       <!-- Time slider -->
-                <ColumnDefinition Width="auto"/>    <!-- Total time / Remaining time -->
-            </Grid.ColumnDefinitions>
+        <!-- POSITION slider-->
+        <controls:PositionSlider
+            Grid.Row="1"
+            x:Name="audioPositionSlider"
+            Value="{Binding Position, Mode=TwoWay}"
+            ThumbEnabled="{Binding IsNotStopped}"
+            Margin="15,5,15,5"/>
+
+        <!-- Time -->
+        <Grid Grid.Row="2">
 
             <!-- CURRENT TIME textblock -->
             <TextBlock 
                 Grid.Column="0"
                 Style="{StaticResource TimeTextblock}" 
-                Text="{Binding TimeCurrent, Mode=OneWay, TargetNullValue=--:--}"/>
-            
-            <!-- POSITION slider-->
-            <controls:PositionSlider
-                Grid.Column="1"
-                x:Name="audioPositionSlider"
-                Value="{Binding Position, Mode=TwoWay}"
-                ThumbEnabled="{Binding IsNotStopped}"/>
+                Text="{Binding TimeCurrent, Mode=OneWay, TargetNullValue=--:--}"
+                HorizontalAlignment="Left"
+                Margin="15,0,0,5"/>
 
             <!-- TOTAL TIME textblock -->
             <TextBlock 
                 Grid.Column="2"
                 Style="{StaticResource TimeTextblock}" 
-                Text="{Binding TimeTotal, Mode=OneWay, TargetNullValue=--:--}"/>
+                Text="{Binding TimeTotal, Mode=OneWay, TargetNullValue=--:--}"
+                HorizontalAlignment="Right"
+                Margin="0,0,15,0"/>
         </Grid>
+        
     </Grid>
 </UserControl>
