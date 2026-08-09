@@ -6,3 +6,5 @@ The project follows the MVVM pattern without using an MVVM framework.
 External resources:
 * [NunitoSans](https://fonts.google.com/specimen/Nunito+Sans)
 * [Icons8](https://icons8.com/)
+
+<img width="368" height="478" alt="piggy3" src="https://github.com/user-attachments/assets/47e82a6c-60e7-49d0-a121-69d246812168" />
